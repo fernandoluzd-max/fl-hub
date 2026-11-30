@@ -408,7 +408,7 @@
         .then(function (j) { clearTimeout(tm); ok(j); }, function (e) { clearTimeout(tm); falha(e); });
     });
   }
-  function avisa(nome) { try { if (API.EVENTO && token && navigator.sendBeacon) { var o = { token: token, pagina: (D && D.pagina) || PAGINA, event: nome }; for (var k in UTM) o[k] = UTM[k]; navigator.sendBeacon(API.EVENTO, new Blob([JSON.stringify(o)], { type: "application/json" })); } } catch (e) {} }
+  function avisa(nome) { try { if (API.EVENTO && token && navigator.sendBeacon) { var o = { token: token, pagina: (D && D.pagina) || PAGINA, event: nome }; for (var k in UTM) o[k] = UTM[k]; navigator.sendBeacon(API.EVENTO, new Blob([JSON.stringify(o)], { type: "text/plain;charset=UTF-8" })); } } catch (e) {} }
 
   // prévia local (só com PREVIA: true): ?perfil=0..3 ou ?motivo=sem_token|ja_completo|...
   function simulado() {
