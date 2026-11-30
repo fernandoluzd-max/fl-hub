@@ -115,6 +115,7 @@ td.n,th.n{text-align:right}
         <section class="box"><h2>Do envio até a venda</h2><p class="d">Quantas pessoas chegaram em cada etapa.</p><div class="funil" id="bFunil"></div></section>
         <section class="box"><h2>Movimento minuto a minuto</h2><p class="d">Visitas e idas ao checkout, de 10 em 10 minutos (últimas 6 horas).</p><div id="bSerie"></div><div class="leg"><span><i style="background:var(--vis)"></i>Visitaram</span><span><i style="background:var(--buy)"></i>Foram para o checkout</span></div></section>
       </div>
+      <section class="box" style="margin-bottom:12px"><h2>Pelo suporte (robô do WhatsApp)</h2><p class="d">Link pessoal da Black Friday enviado pelo robô quando o aluno pergunta (marca utm_medium=suporte).</p><div class="kpis" style="margin:0"><div class="k" style="--c:var(--grupo)"><span>Visitaram</span><b id="bSupVis">—</b></div><div class="k" style="--c:var(--buy)"><span>Foram para o checkout</span><b id="bSupCli">—</b></div><div class="k" style="--c:var(--ok)"><span>Vendas</span><b id="bSupVen">—</b></div><div class="k" style="--c:var(--ok)"><span>Receita</span><b id="bSupRec">—</b></div></div></section>
       <section class="box" style="margin-bottom:12px"><h2>Por mensagem</h2><p class="d">Quem comprou não recebe a mensagem seguinte. A venda conta para a última mensagem que a pessoa recebeu antes de comprar.</p><div id="bOndas"></div></section>
       <div class="grid2">
         <section class="box"><h2>Por faixa de oferta</h2><p class="d">Cada aluno recebeu o preço da faixa dele (quantos pacotes extras já tinha).</p><div id="bFaixas"></div></section>
@@ -233,6 +234,7 @@ td.n,th.n{text-align:right}
     $('bVis').textContent = n(vis); $('bVisPc').textContent = env ? pc(vis, env) + ' das enviadas' : ' ';
     $('bCli').textContent = n(bf.cliques_comprar); $('bCliPc').textContent = vis ? n(cli) + ' pessoas · ' + pc(cli, vis) + ' de quem visitou' : ' ';
     $('bRec').textContent = r(rec);
+    const sp = bf.suporte || {}; $('bSupVis').textContent = n(sp.visitantes); $('bSupCli').textContent = n(sp.checkout); $('bSupVen').textContent = n(sp.vendas); $('bSupRec').textContent = r(Number(sp.receita) || 0);
     const etB = [['Mensagens enviadas', env, 'var(--vis)'], ['Visitaram a página', vis, 'var(--grupo)'], ['Foram para o checkout', cli, 'var(--buy)'], ['Pedidos feitos', bf.pedidos, 'var(--acc2)'], ['Vendas pagas', ven, 'var(--ok)']];
     const maxB = Math.max(1, ...etB.map(e => Number(e[1]) || 0));
     $('bFunil').innerHTML = etB.map((e, i) => { const v = Number(e[1]) || 0, prev = i ? Number(etB[i - 1][1]) || 0 : 0;
