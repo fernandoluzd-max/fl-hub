@@ -426,6 +426,106 @@
       "instalar_windows_zip": "https://basefl.com/captions/obrigado/",
       "instalar_mac": "https://basefl.com/captions/obrigado/",
       "instalar_mac_intel": "https://basefl.com/captions/obrigado/"
+    },
+    "blackfriday": {
+      "nome": "Black Friday Base FL 2026 (Complete sua Base FL)",
+      "apelidos": [
+        "black friday",
+        "black",
+        "blackfriday",
+        "black fraude",
+        "bf",
+        "complete sua base",
+        "completar minha base",
+        "completar a minha base",
+        "oferta de aluno",
+        "condicao de aluno",
+        "condição de aluno",
+        "oferta exclusiva",
+        "promocao",
+        "promoção",
+        "oferta personalizada",
+        "minha oferta",
+        "ultimo dia",
+        "últimos dias"
+      ],
+      "tipo": "Oferta exclusiva para alunos que já têm o Base Captions",
+      "venda": "Preço personalizado conforme o que o aluno já tem: R$ 147, R$ 130, R$ 113 ou R$ 96. Pagamento único, acesso vitalício ao que entra nesta compra. Termina segunda, 30/11/2026, às 23h59 (horário de Brasília).",
+      "o_que_e": "Condição exclusiva para quem já é aluno e tem o Base Captions na conta: completa a Base FL com os produtos que a pessoa AINDA NÃO tem (Efeitos Sonoros, Base FL Assets, LUTs, Mood e Kit Freelancer), com acesso vitalício, num pagamento único. A pessoa não paga de novo pelo que já tem.",
+      "quem_pode": "Só quem tem o Base Captions ativo na conta (o mesmo e-mail do app). Quem não tem o Base Captions não tem esta condição. Quem já tem o Mood ou alguma ferramenta do Kit Freelancer não entra nas faixas automáticas: nesse caso, a equipe precisa ver (abra chamado). Quem já tem tudo não tem oferta (não há o que completar).",
+      "faixas": [
+        {
+          "aluno_ja_tem": "só o Base Captions (com ou sem Títulos Dinâmicos)",
+          "entra_na_compra": "Efeitos Sonoros, Base FL Assets, LUTs, Mood e Kit Freelancer",
+          "separado": "R$ 245",
+          "preco": "R$ 147",
+          "economia": "R$ 98 (40%)"
+        },
+        {
+          "aluno_ja_tem": "Base Captions + 1 destes: Efeitos Sonoros, Base FL Assets ou LUTs",
+          "entra_na_compra": "os 2 desses 3 que faltam + Mood + Kit Freelancer",
+          "separado": "R$ 228",
+          "preco": "R$ 130",
+          "economia": "R$ 98 (43%)"
+        },
+        {
+          "aluno_ja_tem": "Base Captions + 2 destes: Efeitos Sonoros, Base FL Assets ou LUTs",
+          "entra_na_compra": "o 1 que falta + Mood + Kit Freelancer",
+          "separado": "R$ 211",
+          "preco": "R$ 113",
+          "economia": "R$ 98 (46%)"
+        },
+        {
+          "aluno_ja_tem": "Base Captions + Efeitos Sonoros + Base FL Assets + LUTs",
+          "entra_na_compra": "Mood + Kit Freelancer",
+          "separado": "R$ 194",
+          "preco": "R$ 96",
+          "economia": "R$ 98 (51%)"
+        }
+      ],
+      "precos_separados_referencia": "Efeitos Sonoros R$ 17, Base FL Assets R$ 17, LUTs R$ 17, Mood R$ 97 (separado é 1 ano de acesso), Kit Freelancer R$ 97 (separado é 1 ano de acesso). Na Black Friday tudo o que entra é vitalício.",
+      "titulos_dinamicos": "Os Títulos Dinâmicos NÃO fazem parte desta oferta e não mudam o preço. Quem não tem os Títulos continua sem eles depois desta compra; eles são vendidos à parte.",
+      "vitalicio": "Tudo o que entra nesta compra fica vitalício, com as atualizações dessas ferramentas. O que a pessoa já tinha continua no prazo da compra original (o Base Captions segue com 12 meses a partir da compra dele; esta oferta NÃO torna o Base Captions vitalício).",
+      "kit_freelancer_inclui": "Gerador de Briefing, Quanto Cobrar?, Gerador de Contrato e Base Demandas.",
+      "onde_ver_a_oferta": "A oferta é pessoal: abre pelo botão da mensagem de Black Friday que a pessoa recebeu no WhatsApp, ou dentro do app Base FL (na lateral, em Black Friday). A página mostra o que a pessoa já tem, o que entra, o preço e o botão de pagamento. Sem o link pessoal, a página não mostra preço. O assistente NÃO tem como gerar esse link: oriente a abrir pelo app Base FL ou pela mensagem recebida.",
+      "prazo": "Termina segunda-feira, 30/11/2026, às 23h59 (horário de Brasília). Depois disso, a condição não volta com esse preço. Pix ou boleto gerado ANTES do prazo e pago depois continua valendo.",
+      "pagamento": "Pela Greenn, no checkout que abre pelo botão da página pessoal. As formas de pagamento e parcelas aparecem no próprio checkout (não prometa parcelas).",
+      "liberacao": "Automática depois do pagamento aprovado: os produtos novos aparecem na mesma conta (mesmo e-mail do app Base FL), vitalícios. Pix aprova em minutos; cartão na hora. Se a pessoa pagou com outro e-mail, o sistema tenta achar a conta pelo telefone; se não achar, a equipe libera à mão (abra chamado).",
+      "reembolso": "Garantia de 7 dias, como qualquer compra. O reembolso tira só o que esta compra liberou; o que a pessoa já tinha antes continua.",
+      "faq": [
+        {
+          "q": "Quanto fica para mim?",
+          "a": "Depende do que tu já tem: R$ 147 (só o Captions), R$ 130, R$ 113 ou R$ 96 (já tem Efeitos, Assets e LUTs). Teu valor exato aparece na tua página pessoal, pelo botão da mensagem de Black Friday ou pelo app Base FL, em Black Friday."
+        },
+        {
+          "q": "Já tenho alguns produtos, vou pagar de novo por eles?",
+          "a": "Não. Entra só o que tu ainda não tem, e o preço já desconta o resto."
+        },
+        {
+          "q": "É vitalício?",
+          "a": "Sim: tudo o que entra nesta compra é vitalício. O que tu já tinha segue no prazo da compra original."
+        },
+        {
+          "q": "Vem com os Títulos Dinâmicos?",
+          "a": "Não. Os Títulos são vendidos à parte e não fazem parte desta oferta."
+        },
+        {
+          "q": "Até quando vai?",
+          "a": "Até hoje, segunda, 30/11, às 23h59 (horário de Brasília)."
+        },
+        {
+          "q": "Não achei a minha oferta / o link não abre",
+          "a": "Abre o app Base FL e clica em Black Friday na lateral, ou usa o botão da mensagem de Black Friday que chegou no WhatsApp. O link é pessoal."
+        },
+        {
+          "q": "Comprei e não apareceu",
+          "a": "A liberação é automática na mesma conta do app. Fecha e abre o app Base FL de novo. Se pagou com outro e-mail ou não apareceu em alguns minutos, a equipe libera (abra chamado com o e-mail da compra)."
+        },
+        {
+          "q": "Não tenho o Base Captions, posso pegar?",
+          "a": "Essa condição é para quem já tem o Base Captions na conta."
+        }
+      ]
     }
   },
   "problemas": [
