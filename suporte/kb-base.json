@@ -499,11 +499,12 @@
           "a": "A liberação é automática na mesma conta do app. Fecha e abre o app Base FL de novo. Se pagou com outro e-mail ou não apareceu em alguns minutos, a equipe libera."
         },
         {
-          "q": "Não tenho o Base Captions, posso pegar?",
-          "a": "Essa oferta é só pra quem já tem o Base Captions."
+          "q": "Não sou aluno / nunca comprei nada. Tem promoção pra mim?",
+          "a": "Aguarda só um pouquinho que o Fernando vai te atender diretamente e explicar como funciona pra ti."
         }
       ],
-      "como_falar_do_preco": "NÃO cite valores nem faixa de preço. Explique a regra: a oferta é exclusiva de aluno, o valor depende de quantos produtos da Base FL a pessoa já comprou, cada aluno tem uma oferta diferente e quanto mais produtos já tem, maior o desconto. O valor dela aparece no app Base FL, no card Black Friday."
+      "como_falar_do_preco": "NÃO cite valores nem faixa de preço. Explique a regra: a oferta é exclusiva de aluno, o valor depende de quantos produtos da Base FL a pessoa já comprou, cada aluno tem uma oferta diferente e quanto mais produtos já tem, maior o desconto. O valor dela aparece no app Base FL, no card Black Friday.",
+      "quem_nao_e_aluno": "Quem nunca comprou nada da Base FL (não é aluno) e pergunta se tem promoção ou Black Friday para ele: NÃO ofereça nada nem cite valores. Diga para aguardar, que o Fernando vai atender diretamente e explicar como funciona, e deixe anotado para a equipe."
     }
   },
   "problemas": [
