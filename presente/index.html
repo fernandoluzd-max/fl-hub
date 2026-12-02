@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06120c">
+<title>Seu presente de Natal · Base FL</title>
+<!-- Link curto do canal de transmissão: basefl.com/presente. Leva para a página do presente com o rastreio já marcado.
+     ?c=nome troca só o utm_content (ex.: /presente/?c=lembrete). Qualquer utm_* informado na URL prevalece. -->
+<style>html{background:#06120c;color:#f7f0de;font-family:system-ui,-apple-system,sans-serif}body{min-height:100svh;margin:0;display:grid;place-items:center;text-align:center;padding:24px}a{color:#e8c46f}</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), d = new URLSearchParams();
+  var c = (q.get("c") || "").replace(/[^A-Za-z0-9_.~-]/g, "").slice(0, 40);
+  d.set("utm_source", q.get("utm_source") || "whatsapp");
+  d.set("utm_medium", q.get("utm_medium") || "canal-transmissao");
+  d.set("utm_campaign", q.get("utm_campaign") || "natal-presente");
+  d.set("utm_content", q.get("utm_content") || c || "link-unico");
+  if (q.get("utm_term")) d.set("utm_term", q.get("utm_term"));
+  location.replace("/natalalunos/presente/?" + d.toString());
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/natalalunos/presente/?utm_source=whatsapp&utm_medium=canal-transmissao&utm_campaign=natal-presente&utm_content=link-unico"></noscript>
+</head>
+<body><p>Abrindo o seu presente de Natal…<br><a href="/natalalunos/presente/?utm_source=whatsapp&utm_medium=canal-transmissao&utm_campaign=natal-presente&utm_content=link-unico">Toque aqui se não abrir sozinho</a></p></body>
+</html>
