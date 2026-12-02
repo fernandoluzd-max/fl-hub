@@ -1,0 +1,64 @@
+/* PROTÓTIPO · página de ofertas personalizada: só o que o template do natalalunos não tem (ecossistema, ancoragem, toast). */
+/* seu ecossistema hoje */
+.eco-meu{padding-top:56px}
+.eco-medidor{display:flex;gap:7px;justify-content:center;margin:34px auto 0;max-width:420px}
+.eco-medidor i{position:relative;flex:1;height:10px;border-radius:99px;background:rgba(232,196,111,.12);overflow:hidden}
+.eco-medidor i.on::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#b98a35,#f0d58f);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--out) calc(var(--i)*.12s + .2s)}
+.eco-medidor.in i.on::after,.rv.in .eco-medidor i.on::after{transform:none}
+.eco-cols{display:grid;gap:14px;margin:30px auto 0;max-width:760px}
+@media (min-width:700px){.eco-cols{grid-template-columns:1fr 1fr}}
+.eco-col{padding:22px 20px;border:1px solid var(--linha);border-radius:20px;background:linear-gradient(180deg,rgba(20,41,31,.7),rgba(10,25,18,.7))}
+.eco-k{margin-bottom:14px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--prata)}
+.eco-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.eco-col li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16.5px}
+.eco-col li svg{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--ouro);color:#2a1d02}
+.eco-falta li{color:var(--branco)}
+.eco-falta .mais{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(232,196,111,.7);color:var(--ouro);font-weight:800;line-height:1}
+.eco-col li.so-n{font-weight:600;color:var(--muted)}.eco-col li.so-n b{font-family:var(--display);font-stretch:80%;font-size:34px;color:var(--ouro);line-height:1;margin-right:8px}
+
+/* ancoragem de preço dentro do bloco da oferta */
+.of-ancora{margin:6px 0 4px;font-size:15.5px;line-height:1.5;color:var(--muted);text-align:center}
+.of-ancora b{color:var(--branco)}
+.of-eco{margin:10px 0 2px;text-align:center;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7bdc9a}
+.of-eco b{color:#a8f0bf}.of-eco span{opacity:.5;margin:0 4px}
+.of-seg{margin-top:12px;text-align:center;font-size:13px;line-height:1.5;color:var(--dim)}
+
+/* aviso do protótipo no checkout */
+.of-toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:120;width:min(440px,100% - 28px);transform:translate(-50%,16px);padding:14px 16px;border:1px dashed rgba(255,225,77,.6);border-radius:14px;background:rgba(14,16,15,.97);color:#ffe14d;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s var(--out)}
+.of-toast.on{opacity:1;transform:translate(-50%,0)}
+.of-proto-voltar{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:95;padding:7px 11px;border-radius:99px;border:1px dashed rgba(255,225,77,.55);background:rgba(20,22,21,.9);color:#ffe14d;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.eco-medidor i.on::after{transition:none;transform:none}}
+
+/* um bloco por ferramenta que falta */
+[data-rev-grade]{display:none!important}
+.ft-lista{display:grid;gap:16px;margin:30px auto 0;max-width:980px}
+.ft-bloco{display:grid;overflow:hidden;border:1px solid var(--linha-2);border-radius:22px;background:linear-gradient(180deg,#11251b,#0a1912)}
+.ft-midia{position:relative;display:block;background:#08160f;overflow:hidden}
+.ft-midia img,.ft-midia video{width:100%;height:100%;object-fit:cover}
+.ft-txt{padding:20px 20px 22px}
+.ft-tipo{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:99px;border:1px solid rgba(232,196,111,.38);background:rgba(232,196,111,.08);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--prata)}
+.ft-txt h3{font-family:var(--display);font-weight:800;font-stretch:78%;text-transform:uppercase;font-size:clamp(28px,7.4vw,40px);line-height:.98;letter-spacing:-.005em}
+.ft-serve{margin-top:8px;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.ft-txt ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ft-txt li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.42;font-weight:600}
+.ft-txt li svg{flex:none;width:20px;height:20px;margin-top:1px;padding:3px;border-radius:50%;background:var(--ouro);color:#2a1d02}
+.ft-usa{margin-top:16px;padding-top:12px;border-top:1px dashed var(--linha-2);font-size:13.5px;line-height:1.45;color:var(--muted)}
+.ft-usa i{display:block;margin-bottom:2px;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@media (min-width:760px){
+  .ft-bloco{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}
+  .ft-midia{align-self:stretch;display:flex;align-items:center}
+  .ft-txt{display:flex;flex-direction:column;justify-content:center;padding:28px 30px}
+  .ft-bloco:nth-child(even) .ft-midia{order:2}
+}
+
+/* preço por ferramenta (de riscado, por, % igual em todas) */
+.ft-preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(232,196,111,.3);background:rgba(232,196,111,.07)}
+.ft-preco .de{font-size:14px;color:var(--muted)}
+.ft-preco s{text-decoration-color:var(--vermelho);text-decoration-thickness:2px;color:var(--muted)}
+.ft-preco .por{font-size:14px;color:var(--muted)}
+.ft-preco .por b{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:28px;line-height:1;color:var(--ouro);margin-left:4px}
+.ft-preco em{margin-left:auto;font-style:normal;font:800 12px/1 var(--mono);letter-spacing:.08em;color:#7bdc9a;padding:5px 9px;border-radius:99px;background:rgba(123,220,154,.12)}
+.rev-lista .li-p{margin-left:auto;display:inline-flex;gap:10px;align-items:baseline;padding-left:12px;white-space:nowrap}
+.rev-lista .li-p s{font-size:13px;color:var(--dim);text-decoration-color:var(--vermelho)}
+.rev-lista .li-p b{font-family:var(--mono);font-size:14px;color:var(--ouro)}
+.rev-lista li{align-items:center}
