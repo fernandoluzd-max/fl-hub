@@ -17,7 +17,11 @@
       return j;
     });
   };
-  P.checkout = function (codigo) { return chama("checkout", { codigo: codigo }); };
+  /* RASTREIO: as UTMs do link divulgado (ex.: ?utm_source=whatsapp&utm_medium=canal-transmissao) são guardadas ao abrir a página e seguem para o checkout da Greenn */
+  var KO = "presente_origem", UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  (function () { try { var q = new URLSearchParams(location.search), o = {}, tem = false; UTMS.forEach(function (k) { var v = q.get(k); if (v) { o[k] = String(v).slice(0, 80); tem = true; } }); if (tem) sessionStorage.setItem(KO, JSON.stringify(o)); } catch (e) {} })();
+  P.origem = function () { try { return JSON.parse(sessionStorage.getItem(KO) || "{}"); } catch (e) { return {}; } };
+  P.checkout = function (codigo) { return chama("checkout", { codigo: codigo, origem: P.origem() }); };
   P.sessao = function () { try { return JSON.parse(sessionStorage.getItem(K) || "null"); } catch (e) { return null; } };
   P.limpa = function () { try { sessionStorage.removeItem(K); } catch (e) {} };
   P.reais = function (v) { var inteiro = Math.abs(v - Math.round(v)) < 1e-9, t = inteiro ? String(Math.round(v)) : v.toFixed(2).replace(".", ","); return "R$ " + t.replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
