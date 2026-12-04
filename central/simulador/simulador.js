@@ -141,14 +141,21 @@
         d.appendChild(el("div", "meta", "Respondeu: " + (a.resposta || "(nada)"))); if (a.ideal) d.appendChild(el("div", "meta", "Ideal: " + a.ideal));
         if (a.situacao === "anotada" && a.ideal) {
           var b = el("button", "bt", "Aprovar como sugestão para a base"); b.onclick = function () {
-            if (!confirm("Criar um item no rascunho da base (não confirmado)? Tu ainda revisas e publicas.")) return;
+            if (!confirm("Guardar como sugestão? Nada muda no atendimento: tu baixa as sugestões e revisa antes de pôr na base.")) return;
             Base.rpc("central_atd_sim_sugerir", { p_id: a.id, p_titulo: "Exemplo: " + a.pergunta.slice(0, 150), p_conteudo: "Quando o cliente disser: " + a.pergunta + "\nResponder assim: " + a.ideal })
-              .then(function () { $("aviso").textContent = "Sugestão criada no rascunho."; return lista(); }).catch(function (e) { falha(e, "Não criei a sugestão."); });
+              .then(function () { $("aviso").textContent = "Sugestão guardada."; return lista(); }).catch(function (e) { falha(e, "Não criei a sugestão."); });
           }; d.appendChild(b);
-        } else if (a.situacao === "virou_sugestao") d.appendChild(el("div", "meta", "Já virou sugestão no rascunho."));
+        } else if (a.situacao === "virou_sugestao") d.appendChild(el("div", "meta", "Já está nas sugestões."));
         box.appendChild(d);
       });
     }).catch(function (e) { falha(e, "Não carreguei as avaliações."); });
+  }
+  function baixaSugestoes() {
+    Base.rpc("central_atd_sim_sugestoes", {}).then(function (l) {
+      if (!l.length) { $("aviso").textContent = "Ainda não há sugestões."; return; }
+      var texto = l.map(function (x) { return "## " + x.titulo + "\n" + x.conteudo; }).join("\n\n");
+      var a = el("a"); a.href = URL.createObjectURL(new Blob([texto], { type: "text/markdown" })); a.download = "sugestoes-atendimento.md"; a.click(); URL.revokeObjectURL(a.href);
+    }).catch(function (e) { falha(e, "Não baixei as sugestões."); });
   }
   function usaLogica(l) { logica = l; $("logicaInfo").textContent = l ? "Versão " + l.versao + " · modelo atual do atendimento: " + l.modelo : "Nenhuma lógica carregada ainda: envie o arquivo logica.json."; if (l) { $("modeloA").value = l.modelo; nova(); } }
   function versoes() {
@@ -156,6 +163,7 @@
       ["baseA", "baseB"].forEach(function (i) { var s = $(i); s.replaceChildren(new Option("kb.json do site (a atual)", "")); ((b && b.versoes) || []).forEach(function (v) { s.add(new Option("Versão " + v.id + " · " + v.estado, v.id)); }); });
     });
   }
+  $("baixar").onclick = baixaSugestoes;
   $("arquivo").onchange = function () {
     var f = this.files[0]; this.value = ""; if (!f) return;
     f.text().then(function (t) { return Base.rpc("central_atd_sim_logica", { p_nova: JSON.parse(t) }); }).then(usaLogica).catch(function (e) { falha(e, "Arquivo não aceito."); });
