@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Simulador · Base FL</title>
+<link rel="icon" type="image/svg+xml" href="../icones/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../central.css?v=20261027d">
+<style>
+  input,select,textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;max-width:100%}
+  textarea{width:100%;box-sizing:border-box;min-height:64px}
+  .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .duas{display:grid;grid-template-columns:1fr minmax(260px,380px);gap:14px;align-items:start}
+  @media (max-width:760px){.duas{grid-template-columns:1fr}}
+  .msg{max-width:85%;margin:8px 0;padding:9px 12px;border-radius:14px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;cursor:default}
+  .msg.ia{margin-left:auto;border-color:#3a4a3f;cursor:pointer}.msg.ia.sel{border-color:var(--compra)}
+  .meta{color:var(--mute);font-size:13px}
+  table{border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  .crit{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:4px 0}.crit select{padding:4px 8px}
+  dt{font-size:12px;color:var(--mute);margin-top:8px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="porta" id="porta" hidden><h1>Simulador</h1><p id="portaTx">Entre com o seu e-mail.</p><button class="bt" id="entrar">Entrar</button></section>
+  <main id="app" hidden>
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>Simulador de atendimento</h1><div><a class="bt" href="../conhecimento/">Conhecimento</a> <a class="bt" href="../">Central</a> <button class="bt" id="sair">Sair</button></div></header>
+    <p class="meta">Ambiente isolado: nada é enviado a ninguém e nenhum dado de cliente é alterado.</p>
+    <div class="linha">
+      <label class="meta"><input type="radio" name="modo" value="gratis" checked> Gratuito (regras e fluxos)</label>
+      <label class="meta"><input type="radio" name="modo" value="real"> Real (usa a OpenAI e gasta orçamento)</label>
+    </div>
+    <div class="linha" id="orcamento" hidden><span class="meta" id="gasto"></span><label class="meta">Limite US$ <input id="limite" type="number" min="0" max="20" step="0.1" style="width:90px"></label><button class="bt" id="salvarLimite">Salvar limite</button></div>
+    <div class="linha">
+      <select id="cenario" aria-label="Cenário"></select>
+      <select id="perfil" aria-label="Perfil do cliente"><option value="">Pelo cenário</option><option value="novo">Novo lead</option><option value="aluno">Aluno com compra confirmada</option><option value="varios">Aluno com vários produtos</option><option value="pendente">Pagamento pendente</option></select>
+      <label class="meta">Data e hora <input id="quando" type="datetime-local"></label>
+      <label class="meta"><input id="oComercial" type="checkbox"> Preços da Central</label>
+    </div>
+    <div class="linha">
+      <label class="meta">Modelo <select id="modeloA"></select></label><label class="meta">Base <select id="baseA"></select></label>
+      <label class="meta"><input id="comparar" type="checkbox"> Comparar com</label>
+      <span id="ladoB" hidden><label class="meta">Modelo <select id="modeloB"></select></label> <label class="meta">Base <select id="baseB"></select></label></span>
+    </div>
+    <div class="linha"><button class="bt" id="reiniciar">Nova conversa</button><button class="bt" id="rodar">Rodar cenário</button><button class="bt" id="todos">Rodar os 14</button></div>
+    <p class="meta" id="aviso" role="status"></p>
+    <div class="duas">
+      <div class="bloco">
+        <div id="chat"></div>
+        <div class="linha"><select id="tipo" aria-label="Tipo"><option value="text">Texto</option><option value="audio">Áudio (escreva o que foi dito)</option><option value="image">Print (descreva o que aparece)</option></select><button class="bt" id="equipe">Equipe assume</button></div>
+        <label class="meta" id="rotArq" hidden>Áudio ou print de verdade (até 3 MB, sem dados de clientes) <input id="midia" type="file" accept="audio/*,image/png,image/jpeg,image/webp"></label>
+        <textarea id="entrada" placeholder="Escreva como o cliente"></textarea>
+        <details><summary class="meta">Resposta da IA para testar (opcional)</summary><textarea id="respIA" placeholder="Cole uma resposta para ver o que as travas fazem com ela"></textarea></details>
+        <div class="linha"><button class="bt" id="enviar">Enviar</button></div>
+      </div>
+      <div class="bloco">
+        <dl id="detalhe"><dd class="meta">Toque numa resposta para ver como ela foi montada.</dd></dl>
+        <div id="avaliar" hidden>
+          <div id="criterios"></div>
+          <textarea id="ideal" placeholder="Como deveria ter respondido (obrigatório para reprovar)"></textarea>
+          <div class="linha"><button class="bt" id="certa">Aprovar</button><button class="bt" id="errada">Reprovar</button></div>
+        </div>
+      </div>
+    </div>
+    <h2>Evolução da qualidade</h2><div id="historico" style="overflow-x:auto"></div>
+    <h2>Avaliações</h2><div id="avaliacoes"></div>
+    <details class="bloco"><summary class="meta">Atualizar a lógica do simulador</summary><p class="meta" id="logicaInfo"></p><input id="arquivo" type="file" accept="application/json"></details>
+  </main>
+</div>
+<script src="/base.js"></script>
+<script src="motor.js"></script>
+<script src="simulador.js"></script>
+</body>
+</html>
