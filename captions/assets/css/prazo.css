@@ -1,0 +1,25 @@
+/* Relógio regressivo da oferta (vermelho) */
+:root{--ph:44px}
+.prazo-fixo{position:fixed;left:0;right:0;top:calc(var(--fh) + env(safe-area-inset-top,0px));z-index:79;height:var(--ph);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 10px;background:linear-gradient(180deg,#e0162f,#b50d22);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.prazo-fixo[hidden],.prazo[hidden],.prazo-espaco{display:none}
+html.com-prazo .prazo-espaco{display:block;height:var(--ph)}
+html.com-prazo [id]{scroll-margin-top:calc(var(--fh) + var(--ph) + 14px)}
+@media (min-width:980px){html.com-prazo .of .rev-oferta{top:calc(var(--fh) + var(--ph) + 20px)}}
+.prazo-t{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.prazo-t svg{width:17px;height:17px;flex:none}
+.prazo-n{display:flex;gap:6px}
+.prazo-n span{display:flex;align-items:baseline;justify-content:center;gap:3px}
+.prazo-n b{font-family:var(--display);font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.prazo-n small{font-family:var(--mono);text-transform:uppercase}
+.prazo-fixo .prazo-n span{min-width:46px;padding:5px 6px;border-radius:7px;background:rgba(0,0,0,.32)}
+.prazo-fixo .prazo-n b{font-size:18px}
+.prazo-fixo .prazo-n small{font-size:8.5px;color:rgba(255,255,255,.8)}
+@media (max-width:400px){.prazo-fixo{gap:8px}.prazo-fixo .prazo-t{font-size:10px;letter-spacing:.04em}.prazo-fixo .prazo-t svg{display:none}.prazo-fixo .prazo-n{gap:4px}.prazo-fixo .prazo-n span{min-width:40px;padding:5px 4px}.prazo-fixo .prazo-n b{font-size:16px}}
+/* relógio junto do preço */
+.prazo{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto 14px;text-align:center}
+.prazo .prazo-n{gap:7px}
+.prazo .prazo-n span{flex-direction:column;align-items:center;gap:4px;min-width:58px;padding:8px 6px 6px;border-radius:10px;background:linear-gradient(180deg,#e0162f,#b50d22)}
+.prazo .prazo-n b{font-size:24px}
+.prazo .prazo-n small{font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.85)}
+.prazo .prazo-t svg{color:#ff4b5a}
+.prazo-s{font-size:13px;color:var(--prata);line-height:1.3}

@@ -30,8 +30,10 @@
 <link rel="stylesheet" href="selo.css?v=2">
 <link rel="stylesheet" href="assets/css/captions.css?v=v2-2111">
 <link rel="stylesheet" href="assets/css/contador.css?v=2">
+<link rel="stylesheet" href="assets/css/prazo.css?v=2">
 <script src="assets/js/config.js?v=v2-2111"></script>
 <script src="assets/js/captions.js?v=v2-2111" defer></script>
+<script src="assets/js/prazo.js?v=2" defer></script>
 <script src="assets/js/contador.js?v=2" defer></script>
 <script src="pixel.js"></script>
 <script src="https://metrics.basefl.com/t.js" data-key="pk_live_c3392e6c67a34797baf70e0604f3fa4f" data-endpoint="https://metrics.basefl.com" data-reserva="https://edge.central.automatizesolucoes.com" data-dominios="basefl.com,reelsacademy.com.br,ofernandoluz.com" data-endpoints="basefl.com=https://metrics.basefl.com,reelsacademy.com.br=https://metrics.reelsacademy.com.br,ofernandoluz.com=https://metrics.ofernandoluz.com" defer></script>
@@ -67,6 +69,12 @@
   <div class="fl-trilho" data-faixa-trilho aria-hidden="true"></div>
 </div>
 <div class="faixa-espaco" data-faixa-espaco aria-hidden="true"></div>
+<!-- RELÓGIO DA OFERTA (fixo, acompanha a rolagem) -->
+<div class="prazo-fixo" data-prazo hidden>
+  <p class="prazo-t"><svg aria-hidden="true"><use href="#i-relogio"/></svg>Oferta acaba em</p>
+  <div class="prazo-n" role="timer"><span><b data-p="d">00</b><small>dias</small></span><span><b data-p="h">00</b><small>h</small></span><span><b data-p="m">00</b><small>min</small></span><span><b data-p="s">00</b><small>seg</small></span></div>
+</div>
+<div class="prazo-espaco" aria-hidden="true"></div>
 
 <!-- ====================================================================== TOPO -->
 <header class="topo">
@@ -525,6 +533,11 @@
         <p class="rev-de">De <s class="risca">R$ <em>388</em></s></p>
         <p class="rev-por"><small>por</small><span>R$</span><b data-preco>47</b></p>
         <p class="of-pg">pagamento único · 12x no cartão ou à vista no Pix</p>
+        <div class="prazo" data-prazo hidden>
+          <p class="prazo-t"><svg aria-hidden="true"><use href="#i-relogio"/></svg>Essa oferta acaba em</p>
+          <div class="prazo-n" role="timer"><span><b data-p="d">00</b><small>dias</small></span><span><b data-p="h">00</b><small>horas</small></span><span><b data-p="m">00</b><small>min</small></span><span><b data-p="s">00</b><small>seg</small></span></div>
+          <p class="prazo-s">Depois, o preço sobe.</p>
+        </div>
         <a class="btn btn-xl" data-checkout data-cta="oferta" href="#oferta"><svg aria-hidden="true"><use href="#i-carrinho"/></svg><span>Quero o Base Captions</span></a>
         <p class="of-acesso">Acesso ao produto por 12 meses.</p>
         <p class="cta-nota of-seguro"><svg aria-hidden="true"><use href="#i-cadeado"/></svg>Compra segura pela <b>Greenn</b></p>
