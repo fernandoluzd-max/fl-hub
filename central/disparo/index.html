@@ -94,10 +94,32 @@ td.n,th.n{text-align:right}
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st aberta" id="estado"><i></i><span>ao vivo</span></span><button class="bt sec" id="atualiza">Atualizar</button></div>
     </header>
     <nav class="abas" role="tablist">
-      <button class="aba" role="tab" id="abaBf" aria-selected="true">Black Friday <span class="bf">AO VIVO</span></button>
+      <button class="aba" role="tab" id="abaUm" aria-selected="true">Último mês R$ 47 <span class="bf">AO VIVO</span></button>
+      <button class="aba" role="tab" id="abaBf" aria-selected="false">Black Friday</button>
       <button class="aba" role="tab" id="abaCap" aria-selected="false">Lançamento Base Captions</button>
     </nav>
-    <div id="vBf">
+    <div id="vUm">
+      <p class="sub" style="margin:-6px 0 14px">Base Captions por R$ 47, 1 ano de acesso · disparo de 09/12 às 20h</p>
+      <section class="kpis">
+        <div class="k" style="--c:var(--vis)"><span>Mensagens enviadas</span><b id="uEnv">—</b><small id="uEnvS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--grupo)"><span>Visitaram a página</span><b id="uVis">—</b><small id="uVisPc">&nbsp;</small></div>
+        <div class="k" style="--c:var(--buy)"><span>Foram para o checkout</span><b id="uCli">—</b><small id="uCliPc">&nbsp;</small></div>
+        <div class="k" id="uCard" style="--c:var(--ok)"><span>Vendas</span><b id="uVen">—</b><small id="uVenS">&nbsp;</small></div>
+      </section>
+      <section class="kpis">
+        <div class="k" style="--c:var(--ok)"><span>Receita</span><b id="uRec">—</b><small>vendas pagas de quem recebeu</small></div>
+        <div class="k" style="--c:var(--dim)"><span>Gasto estimado</span><b id="uCusto">—</b><small id="uCustoS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--acc)"><span>ROAS</span><b id="uRoas">—</b><small>receita ÷ gasto</small></div>
+        <div class="k" style="--c:var(--vis)"><span>Custo por venda</span><b id="uCpv">—</b><small>gasto ÷ vendas</small></div>
+      </section>
+      <section class="box" style="margin-bottom:12px"><h2>Por grupo</h2><p class="d">Quem respondeu melhor.</p><div id="uGrupos" style="overflow-x:auto"></div></section>
+      <div class="grid2">
+        <section class="box"><h2>Do envio até a venda</h2><p class="d">Quantas pessoas chegaram em cada etapa.</p><div class="funil" id="uFunil"></div></section>
+        <section class="box"><h2>Vendas</h2><p class="d">Compras do Base Captions feitas depois da mensagem.</p><div id="uVendas"></div></section>
+      </div>
+      <p class="sub" style="margin-top:14px">Venda conta quando quem recebeu compra depois do envio (pelo e-mail ou telefone). Visitas contam quem entrou pelo botão da mensagem. Gasto estimado = enviadas × preço de marketing.</p>
+    </div>
+    <div id="vBf" hidden>
       <p class="sub" id="bfInfo" style="margin:-6px 0 14px">Oferta "Complete sua Base FL", personalizada por aluno · mensagens sábado, domingo e segunda às 11h · termina 30/11 às 23h59</p>
       <section class="kpis">
         <div class="k" style="--c:var(--vis)"><span>Mensagens enviadas</span><b id="bEnv">—</b><small id="bEnvS">&nbsp;</small></div>
@@ -259,10 +281,34 @@ td.n,th.n{text-align:right}
         aviso((novas.length === 1 ? 'Nova venda da Black Friday! ' : novas.length + ' novas vendas da Black Friday! ') + r(tot), novas.map(v => nomeF[v.faixa]).join(', '));
         $('bCard').classList.remove('pulso'); void $('bCard').offsetWidth; $('bCard').classList.add('pulso'); confete(rc.left + rc.width / 2, rc.top + rc.height / 2); } }
   }
-  function aba(qual) { const b = qual !== 'cap'; $('vBf').hidden = !b; $('vCap').hidden = b; $('abaBf').setAttribute('aria-selected', b); $('abaCap').setAttribute('aria-selected', !b); try { history.replaceState(null, '', b ? '#bf' : '#captions'); } catch (e) {} }
-  $('abaBf').onclick = () => aba('bf'); $('abaCap').onclick = () => aba('cap'); aba(location.hash === '#captions' ? 'cap' : 'bf');
+  let um = null, vistasUm = null;
+  function desenhaUm() {
+    if (!um) return;
+    const env = um.enviados || 0, vis = um.visitantes || 0, cli = um.pessoas_comprar || 0, ven = um.vendas || 0, rec = Number(um.receita) || 0, custo = Number(um.custo) || 0;
+    $('uEnv').textContent = n(env); $('uEnvS').textContent = um.falhas ? n(um.falhas) + ' falharam' : 'nenhuma falha';
+    $('uVis').textContent = n(vis); $('uVisPc').textContent = env ? pc(vis, env) + ' das enviadas' : ' ';
+    $('uCli').textContent = n(cli); $('uCliPc').textContent = vis ? pc(cli, vis) + ' de quem visitou' : ' ';
+    $('uVen').textContent = n(ven); $('uVenS').textContent = (env ? pc(ven, env) + ' das enviadas' : '') + (um.pix_aguardando ? ' · ' + n(um.pix_aguardando) + ' Pix aguardando' : '');
+    $('uRec').textContent = r(rec); $('uCusto').textContent = r(custo); $('uCustoS').textContent = 'R$ ' + (Number(um.custo_msg) || 0).toFixed(3).replace('.', ',') + ' por mensagem';
+    $('uRoas').textContent = custo > 0 ? (rec / custo).toFixed(1).replace('.', ',') + 'x' : '—';
+    $('uCpv').textContent = ven > 0 ? r(custo / ven) : '—';
+    $('uGrupos').innerHTML = '<table class="fxt"><thead><tr><th>Grupo</th><th class="n">Enviadas</th><th class="n">Visitaram</th><th class="n">Checkout</th><th class="n">Vendas</th><th class="n">Conv.</th><th class="n">Receita</th></tr></thead><tbody>' +
+      (um.por_grupo || []).map(x => '<tr><td>' + esc(x.nome) + '</td><td class="n">' + n(x.enviados) + '</td><td class="n">' + n(x.visitantes) + '</td><td class="n">' + n(x.checkout) + '</td><td class="n">' + n(x.vendas) + '</td><td class="n">' + (x.enviados ? pc(x.vendas, x.enviados) : '—') + '</td><td class="n">' + r(x.receita) + '</td></tr>').join('') + '</tbody></table>';
+    const et = [['Mensagens enviadas', env, 'var(--vis)'], ['Visitaram a página', vis, 'var(--grupo)'], ['Foram para o checkout', cli, 'var(--buy)'], ['Pedidos feitos', um.pedidos, 'var(--acc2)'], ['Vendas pagas', ven, 'var(--ok)']];
+    const max = Math.max(1, ...et.map(e => Number(e[1]) || 0));
+    $('uFunil').innerHTML = et.map(e => { const v = Number(e[1]) || 0; return '<div class="fx"><span>' + e[0] + '</span><div class="barra"><i style="--c:' + e[2] + ';width:' + (v / max * 100) + '%"></i></div><em>' + n(v) + '</em></div>'; }).join('');
+    const vs = um.vendas_lista || [];
+    $('uVendas').innerHTML = vs.length ? '<table><tbody>' + vs.slice(0, 15).map(v => '<tr><td>' + new Date(v.em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + (v.grupo === 'A' ? 'checkout' : 'Títulos') + '</td><td class="n">' + r(v.valor) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Ainda sem vendas.</p>';
+    const ks = new Set(vs.map(v => v.em + '|' + v.valor));
+    if (vistasUm === null) vistasUm = ks; else { const novas = vs.filter(v => !vistasUm.has(v.em + '|' + v.valor)); vistasUm = ks;
+      if (novas.length && !$('vUm').hidden) { const tot = novas.reduce((s, v) => s + (Number(v.valor) || 0), 0), rc = $('uCard').getBoundingClientRect();
+        aviso((novas.length === 1 ? 'Nova venda! ' : novas.length + ' novas vendas! ') + r(tot), 'Último mês R$ 47');
+        $('uCard').classList.remove('pulso'); void $('uCard').offsetWidth; $('uCard').classList.add('pulso'); confete(rc.left + rc.width / 2, rc.top + rc.height / 2); } }
+  }
+  function aba(qual) { const q = qual === 'cap' || qual === 'bf' ? qual : 'um'; $('vUm').hidden = q !== 'um'; $('vBf').hidden = q !== 'bf'; $('vCap').hidden = q !== 'cap'; $('abaUm').setAttribute('aria-selected', q === 'um'); $('abaBf').setAttribute('aria-selected', q === 'bf'); $('abaCap').setAttribute('aria-selected', q === 'cap'); try { history.replaceState(null, '', q === 'bf' ? '#bf' : q === 'cap' ? '#captions' : '#ultimo'); } catch (e) {} }
+  $('abaUm').onclick = () => aba('um'); $('abaBf').onclick = () => aba('bf'); $('abaCap').onclick = () => aba('cap'); aba(location.hash === '#captions' ? 'cap' : location.hash === '#bf' ? 'bf' : 'um');
   async function carrega() {
-    try { const [a, b, c] = await Promise.allSettled([Base.rpc('central_disparo', { p_src: 'venda-disparo' }), Base.rpc('central_followup', {}), Base.rpc('central_disparo_bf', {})]); if (a.status === 'rejected') throw a.reason; d = a.value; f = b.status === 'fulfilled' ? b.value : null; if (c.status === 'fulfilled') { bf = c.value; desenhaBf(); } desenha(); }
+    try { const [a, b, c, u] = await Promise.allSettled([Base.rpc('central_disparo', { p_src: 'venda-disparo' }), Base.rpc('central_followup', {}), Base.rpc('central_disparo_bf', {}), Base.rpc('central_disparo_um', {})]); if (u.status === 'fulfilled') { um = u.value; desenhaUm(); } if (a.status === 'rejected') throw a.reason; d = a.value; f = b.status === 'fulfilled' ? b.value : null; if (c.status === 'fulfilled') { bf = c.value; desenhaBf(); } desenha(); }
     catch (e) { $('atual').textContent = /sem_acesso/.test(e.message) ? 'Este e-mail não tem acesso ao painel.' : 'Não consegui carregar agora (' + e.message + ').'; }
   }
   $('atualiza').onclick = carrega;
