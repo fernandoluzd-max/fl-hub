@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base Captions — Veja como funciona na prática</title>
+<meta name="description" content="Conheça por dentro a ferramenta que automatiza suas legendas e entrega projetos editáveis no CapCut Desktop.">
+<meta name="theme-color" content="#0b0c0c">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://basefl.com/demonstracao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Base Captions">
+<meta property="og:url" content="https://basefl.com/demonstracao/">
+<meta property="og:title" content="Base Captions — Veja como funciona na prática">
+<meta property="og:description" content="Conheça por dentro a ferramenta que automatiza suas legendas e entrega projetos editáveis no CapCut Desktop.">
+<meta property="og:image" content="https://basefl.com/demonstracao/assets/og-demonstracao.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Base Captions: demonstração oficial da interface do aplicativo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base Captions — Veja como funciona na prática">
+<meta name="twitter:description" content="Conheça por dentro a ferramenta que automatiza suas legendas e entrega projetos editáveis no CapCut Desktop.">
+<meta name="twitter:image" content="https://basefl.com/demonstracao/assets/og-demonstracao.jpg">
+<link rel="icon" href="../captions/assets/img/marca/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../captions/assets/img/marca/apple-touch-icon.png">
+<link rel="preload" href="../captions/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../captions/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/capa.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="demo.css?v=1">
+<script src="config.js?v=1"></script>
+<script src="/pixel.js"></script>
+<script src="https://metrics.basefl.com/t.js" data-key="pk_live_c3392e6c67a34797baf70e0604f3fa4f" data-endpoint="https://metrics.basefl.com" data-reserva="https://edge.central.automatizesolucoes.com" data-dominios="basefl.com,reelsacademy.com.br,ofernandoluz.com" data-endpoints="basefl.com=https://metrics.basefl.com,reelsacademy.com.br=https://metrics.reelsacademy.com.br,ofernandoluz.com=https://metrics.ofernandoluz.com" defer></script>
+</head>
+<body>
+
+<!-- fita de urgência (compacta): some sozinha quando o prazo acaba -->
+<div class="fita" data-prazo hidden>
+  <span class="fita-t"><i class="ponto"></i><b data-cfg="FAIXA_TITULO">ÚLTIMO MÊS DE PREÇO DE LANÇAMENTO</b></span>
+  <span class="fita-c" aria-hidden="true"><span data-p="d">00</span>d <span data-p="h">00</span>h <span data-p="m">00</span>m <span data-p="s">00</span>s</span>
+</div>
+
+<header class="topo">
+  <a class="marca" href="/captions/" data-link-vendas aria-label="Base Captions">
+    <img src="../captions/assets/img/bc/icone.svg" alt="" width="34" height="34">
+    <span>BASE <b>CAPTIONS</b></span>
+  </a>
+  <p class="selo"><i class="ponto"></i><span data-cfg="SELO">DEMONSTRAÇÃO OFICIAL</span></p>
+</header>
+
+<main>
+  <section class="intro">
+    <h1 data-cfg="TITULO">Conheça o Base Captions por dentro.</h1>
+    <p class="sub" data-cfg="SUBTITULO">Veja na prática como criar legendas profissionais em poucos minutos e continuar editando diretamente no CapCut Desktop.</p>
+  </section>
+
+  <!-- ===================== PLAYER ===================== -->
+  <section class="palco" aria-label="Vídeo de demonstração do Base Captions">
+    <div class="player" id="player" data-estado="capa" tabindex="-1">
+      <!-- vídeo principal: só lê os metadados até a pessoa dar play (Range requests) -->
+      <video class="vid" id="vid" playsinline webkit-playsinline preload="none" poster="assets/capa.jpg" disablepictureinpicture controlslist="nodownload noremoteplayback" x-webkit-airplay="allow"></video>
+
+      <!-- capa com prévia animada -->
+      <div class="capa" id="capa">
+        <img class="capa-img" src="assets/capa.jpg" alt="" width="1280" height="723" fetchpriority="high" decoding="async">
+        <video class="capa-previa" id="previa" muted loop playsinline webkit-playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+        <div class="capa-grade" aria-hidden="true"></div>
+        <button class="capa-play" id="capaPlay" type="button" aria-label="Assistir à demonstração do Base Captions">
+          <span class="play-anel" aria-hidden="true"></span>
+          <span class="play-bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.9.9 0 0 0 1.37.77l11-6.8a.9.9 0 0 0 0-1.54l-11-6.8A.9.9 0 0 0 8 5.2Z"/></svg></span>
+        </button>
+        <div class="capa-txt">
+          <b data-cfg="PLAYER_TITULO">Veja como funciona na prática.</b>
+          <span data-cfg="PLAYER_SUB">Toque para assistir à demonstração.</span>
+        </div>
+        <span class="capa-dur" id="capaDur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="capaDurT">8:29</span></span>
+      </div>
+
+      <!-- camadas do player -->
+      <div class="gestos" id="gestos" aria-hidden="true"></div>
+      <div class="salto" id="saltoE" aria-hidden="true"><span>−10s</span></div>
+      <div class="salto d" id="saltoD" aria-hidden="true"><span>+10s</span></div>
+      <div class="espera" id="espera" hidden aria-live="polite"><i class="giro"></i><span class="sr">Carregando</span></div>
+      <div class="erro" id="erro" hidden role="alert">
+        <p><b>Não foi possível carregar o vídeo.</b><span>Verifique sua conexão e tente novamente.</span></p>
+        <button type="button" id="erroBtn" class="btn-sec">Tentar de novo</button>
+      </div>
+      <button class="sair-pseudo" id="sairPseudo" type="button" hidden aria-label="Sair da tela cheia">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Sair
+      </button>
+
+      <!-- controles -->
+      <div class="ctl" id="ctl" aria-label="Controles do vídeo">
+        <div class="barra" id="barra" role="slider" tabindex="0" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 de 8:29">
+          <div class="barra-trilho"><i class="barra-buf" id="buf"></i><i class="barra-ok" id="ok"></i><i class="barra-bola" id="bola"></i></div>
+          <span class="dica" id="dica" aria-hidden="true">0:00</span>
+        </div>
+        <div class="linha">
+          <button type="button" class="b" id="bPlay" aria-label="Reproduzir">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.9.9 0 0 0 1.37.77l11-6.8a.9.9 0 0 0 0-1.54l-11-6.8A.9.9 0 0 0 8 5.2Z"/></svg>
+            <svg class="i-pausa" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>
+          </button>
+          <button type="button" class="b b-seek" id="bVolta" aria-label="Voltar 10 segundos"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><em>10</em></button>
+          <button type="button" class="b b-seek" id="bAvanca" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><em>10</em></button>
+          <div class="vol" id="vol">
+            <button type="button" class="b" id="bMudo" aria-label="Silenciar">
+              <svg class="i-som" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5H4Z" fill="currentColor"/><path class="o1" d="M15 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="o2" d="M17.4 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <svg class="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5H4Z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </button>
+            <input type="range" id="volR" min="0" max="1" step="0.02" value="1" aria-label="Volume">
+          </div>
+          <span class="tempo" id="tempo" aria-live="off"><span id="tAtual">0:00</span><i>/</i><span id="tTotal">8:29</span></span>
+          <span class="folga"></span>
+          <div class="vel" id="vel">
+            <button type="button" class="b b-vel" id="bVel" aria-haspopup="true" aria-expanded="false" aria-label="Velocidade de reprodução: 1x"><span id="velT">1x</span></button>
+            <ul class="vel-menu" id="velMenu" role="menu" hidden></ul>
+          </div>
+          <button type="button" class="b b-fs" id="bFs" aria-label="Tela cheia"><svg class="i-ent" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-sai" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- orientação: celular girando -> tela cheia (só em celular/tablet, some quando não é mais necessária) -->
+    <aside class="girar" id="girar" hidden>
+      <div class="cel" aria-hidden="true"><span class="cel-corpo"><i class="cel-tela"></i></span><svg class="cel-seta" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.4 3.6v4h-4M6.6 20.4v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="girar-t"><b data-cfg="GIRAR_TITULO">Melhore sua experiência.</b><span data-cfg="GIRAR_TEXTO">Ative a tela cheia e vire seu celular para visualizar todos os detalhes da ferramenta.</span></div>
+      <button type="button" class="btn btn-fs" id="girarBtn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cfg="GIRAR_BOTAO">ASSISTIR EM TELA CHEIA</span></button>
+    </aside>
+  </section>
+
+  <!-- ===================== CONVERSÃO ===================== -->
+  <section class="conv" id="conv">
+    <h2 data-cfg="CONVERSAO_TITULO">Menos tempo editando. Mais tempo criando.</h2>
+    <p class="conv-p" data-cfg="CONVERSAO_TEXTO">Crie legendas profissionais automaticamente e receba seu projeto totalmente editável no CapCut Desktop.</p>
+    <a class="btn btn-xl btn-compra" id="cta" data-link-vendas data-cta="principal" href="/captions/">
+      <span data-cfg="CTA_TEXTO">QUERO APROVEITAR O PREÇO DE LANÇAMENTO</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="cta-nota" data-cfg="CTA_COMPLEMENTO">O preço de lançamento termina em 31/12.</p>
+  </section>
+
+  <!-- ===================== FAIXA + CONTADOR ===================== -->
+  <section class="faixa" data-prazo hidden aria-label="Prazo do preço de lançamento">
+    <div class="faixa-txt">
+      <p class="faixa-k"><i class="ponto"></i><span data-cfg="FAIXA_TITULO">ÚLTIMO MÊS DE PREÇO DE LANÇAMENTO</span></p>
+      <p class="faixa-p" data-cfg="FAIXA_TEXTO">Dezembro é o último mês para adquirir o Base Captions pelo preço de lançamento.</p>
+    </div>
+    <div class="rel" role="timer" aria-label="Tempo restante do preço de lançamento">
+      <div class="rel-c"><span class="num" data-p="d">00</span><small>dias</small></div><i class="rel-sep">:</i>
+      <div class="rel-c"><span class="num" data-p="h">00</span><small>horas</small></div><i class="rel-sep">:</i>
+      <div class="rel-c"><span class="num" data-p="m">00</span><small>minutos</small></div><i class="rel-sep">:</i>
+      <div class="rel-c"><span class="num" data-p="s">00</span><small>segundos</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape"><p>Base Captions · Base FL</p></footer>
+
+<!-- barra fixa de conversão (celular) -->
+<div class="barra-cta" id="barraCta" aria-hidden="true">
+  <p class="bc-t" data-prazo hidden><b>Preço de lançamento</b><span>acaba em <span data-p="d">00</span>d <span data-p="h">00</span>h <span data-p="m">00</span>m</span></p>
+  <a class="btn btn-compra" data-link-vendas data-cta="barra_fixa" href="/captions/" tabindex="-1"><span data-cfg="CTA_BARRA">QUERO APROVEITAR</span></a>
+</div>
+
+<script src="demo.js?v=1" defer></script>
+</body>
+</html>
