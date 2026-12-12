@@ -20,12 +20,12 @@ for (const arq of ['pixel.js', 'captions/pixel.js', 'captions-teste/pixel.js']) 
     assert.ok(!/AAA|rrr|recovery/.test(r.enviados.map(e => e.dl).join()));
   });
   test(`${arq}: token_hash, passe, código e erro na query/hash saem`, () => {
-    for (const h of ['https://basefl.com/conheca/luts/?token_hash=xyz&type=magiclink', 'https://basefl.com/conheca/luts/#passe=abc123', 'https://basefl.com/?code=0f8fad5b-d9cb-469f-a165-70867728950e', 'https://basefl.com/#error=access_denied&error_code=otp_expired&error_description=x', 'https://basefl.com/?token=123456&email=a%40b.com']) {
-      const r = roda(arq, h); assert.ok(!/xyz|abc123|0f8fad5b|otp_expired|123456/.test(r.final + r.enviados.map(e => e.dl).join()), h);
+    for (const h of ['https://basefl.com/conheca/luts/?token_hash=xyz&type=magiclink', 'https://basefl.com/conheca/luts/#passe=abc123', 'https://basefl.com/?code=0f8fad5b-d9cb-469f-a165-70867728950e', 'https://basefl.com/#error=access_denied&error_code=otp_expired&error_description=x']) {
+      const r = roda(arq, h); assert.ok(!/xyz|abc123|0f8fad5b|otp_expired/.test(r.final + r.enviados.map(e => e.dl).join()), h);
     }
   });
   test(`${arq}: campanha e âncoras intactas`, () => {
-    for (const h of ['https://basefl.com/conheca/legendas/?utm_source=fb&utm_medium=cpc&utm_content=x&fbclid=IwAR1&de=email', 'https://basefl.com/captions/#planos', 'https://basefl.com/?code=NATAL10', 'https://basefl.com/presente/?c=app&t=abc']) {
+    for (const h of ['https://basefl.com/conheca/legendas/?utm_source=fb&utm_medium=cpc&utm_content=x&fbclid=IwAR1&de=email', 'https://basefl.com/captions/#planos', 'https://basefl.com/?code=NATAL10', 'https://basefl.com/presente/?c=app&t=abc', 'https://basefl.com/oferta/mood/?token=GREENN-1CLIQUE&sale_id=9&utm_source=greenn', 'https://basefl.com/completa/black-friday/1/?t=abc&error=x']) {
       const r = roda(arq, h); assert.equal(r.final, h); assert.equal(r.enviados[0].dl, h);
     }
   });

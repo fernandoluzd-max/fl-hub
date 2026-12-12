@@ -7,14 +7,14 @@
   // O Pixel da Meta envia o endereço completo (inclusive o que vem depois do #). UTMs, fbclid e demais parâmetros de campanha ficam intactos.
   (function () {
     function limpa() {
-    var SENS = /^(access_token|refresh_token|provider_token|provider_refresh_token|token|token_hash|otp|passe|expires_at|expires_in|token_type|error|error_code|error_description)$/i;
+    var SENS = /^(access_token|refresh_token|provider_token|provider_refresh_token|token_hash|passe|error_code|error_description)$/i;   // SÓ nomes do login do Supabase: ?token= é o 1 clique da Greenn nas ofertas e NÃO pode sair
     var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     try {
       var u = new URL(location.href), mudou = false, h = u.hash.replace(/^#/, '');
       Array.from(u.searchParams.keys()).forEach(function (k) {
         if (SENS.test(k) || (k.toLowerCase() === 'code' && UUID.test(u.searchParams.get(k) || ''))) { u.searchParams.delete(k); mudou = true; }
       });
-      if (h && /(^|&)(access_token|refresh_token|provider_token|token_hash|token|otp|passe|error_description|error_code)=/i.test(h)) { u.hash = ''; mudou = true; }
+      if (h && /(^|&)(access_token|refresh_token|provider_token|token_hash|passe|error_description|error_code)=/i.test(h)) { u.hash = ''; mudou = true; }
       if (mudou) history.replaceState(history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
     } catch (e) {}
     }
