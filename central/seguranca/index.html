@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Central de Segurança · Base FL</title>
+<link rel="icon" type="image/svg+xml" href="../icones/icon.svg">
+<meta name="theme-color" content="#0D0F0E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F0E;--card:#151816;--line:#262c28;--ink:#F4F0E4;--mute:#9A968A;--dim:#5f5c55;--acc:#F2A541;--acc2:#F7C27A;--ok:#7bd88f;--alto:#f27864;--medio:#F2A541;--baixo:#8fb3ff;--info:#5f5c55;
+  --f:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{background:var(--bg)}body{color:var(--ink);font:15px/1.45 var(--f);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;font-stretch:90%}.sub{color:var(--mute);font-size:13.5px;margin-top:2px}
+.bt{appearance:none;border:0;cursor:pointer;font:700 14px var(--f);padding:10px 14px;border-radius:12px;background:var(--acc);color:#17130B}
+.bt.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}.bt.mini{padding:6px 10px;font-size:12.5px;border-radius:9px}
+.bt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.aviso{background:#1a1d15;border:1px solid #3a3320;border-radius:14px;padding:12px 16px;font-size:13.5px;margin-bottom:12px}
+.chaves{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ch{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 8px 6px 12px;font-size:13px}
+.ch b{font-weight:800}.ch .est{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px;background:#1d211f;color:var(--mute)}
+.ch .est.on{background:rgba(123,216,143,.15);color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden}
+.k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--acc))}
+.k b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.k span{font-size:13px;color:var(--mute)}.k small{display:block;font-size:12px;color:var(--dim)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.box h2{font-size:15px;font-weight:800;margin-bottom:4px}.box p.d{font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select,input,textarea{font:600 13.5px var(--f);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0f1211;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--dim);font-weight:600;font-size:12px;text-align:left;padding:0 6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid #1d211f;vertical-align:top}
+tbody tr.cl{cursor:pointer}tbody tr.cl:hover{background:#1a1e1b}
+.r{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;color:#111}
+.r.alto{background:var(--alto)}.r.medio{background:var(--medio)}.r.baixo{background:var(--baixo)}.r.info{background:var(--info);color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;color:var(--mute);background:#1d211f;border-radius:6px;padding:1px 6px;margin:1px 4px 1px 0}
+.perf{font-weight:700}.vazio{color:var(--dim);font-size:13px;padding:12px 0}
+.lado{position:fixed;inset:0 0 0 auto;width:min(720px,100%);background:#101311;border-left:1px solid var(--line);overflow:auto;padding:20px;z-index:20;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.lado h2{font-size:19px;margin-bottom:2px}.lado h3{font-size:14px;margin:18px 0 8px}
+.lado .fecha{position:sticky;top:0;float:right}
+.oc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.oc .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.ev{font-size:12.5px;color:var(--mute);margin:6px 0}.ev code{color:var(--ink);font:600 12px ui-monospace,Menlo,monospace}
+.leg{font-size:12.5px;color:var(--mute);margin-top:6px}.hist{font-size:12px;color:var(--dim);margin-top:6px}
+.acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.porta{min-height:70vh;display:grid;place-items:center;text-align:center}.porta .cx{max-width:380px}.porta p{color:var(--mute);margin:8px 0 18px}
+.msg{font-size:13px;color:var(--mute);min-height:18px;margin-top:6px}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="porta" id="porta" hidden>
+    <div class="cx"><h1>Central de Segurança</h1><p>Área restrita a administradores autorizados.</p><button class="bt" id="entrar">Entrar</button></div>
+  </section>
+  <main id="app" hidden>
+    <header>
+      <div><h1>Central de Segurança</h1><p class="sub" id="atual">Carregando…</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="dias" aria-label="Período"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select>
+        <button class="bt sec" id="atualiza">Atualizar</button>
+      </div>
+    </header>
+    <p class="aviso"><b>Nada aqui age sozinho.</b> A Central não bloqueia, não suspende e não avisa cliente nenhum. Ela só aponta sinais para você revisar. Os e-mails aparecem só para administradores, e cada visualização fica registrada.</p>
+    <div class="chaves" id="chaves"></div>
+    <section class="kpis">
+      <div class="k" style="--c:var(--alto)"><span>Risco alto em aberto</span><b id="kAlto">—</b><small>revisar primeiro</small></div>
+      <div class="k" style="--c:var(--medio)"><span>Risco médio em aberto</span><b id="kMedio">—</b><small>revisar com calma</small></div>
+      <div class="k" style="--c:var(--baixo)"><span>Baixo / informativo</span><b id="kBaixo">—</b><small>não gera alerta</small></div>
+      <div class="k" style="--c:var(--ok)"><span>Contas com o app aberto (24 h)</span><b id="kMon">—</b><small>monitoradas sem guardar IP</small></div>
+    </section>
+
+    <section class="box">
+      <h2>Contas com sinais</h2>
+      <p class="d">Cada conta recebe um perfil: <b>possível exploração</b>, <b>divergência de licença</b>, <b>possível compartilhamento</b>, <b>uso sem direito</b> ou <b>legítimo/incomum</b>. Clique numa linha para ver as evidências, o histórico e registrar a sua decisão.</p>
+      <div class="filtros">
+        <select id="fPerfil" aria-label="Perfil"><option value="">Todos os perfis</option><option value="possivel_exploracao">Possível exploração</option><option value="divergencia_licenca">Divergência de licença</option><option value="possivel_compartilhamento">Possível compartilhamento</option><option value="uso_sem_direito">Uso sem direito</option><option value="legitimo_ou_incomum">Legítimo / incomum</option><option value="interna">Interna</option></select>
+        <select id="fRisco" aria-label="Risco"><option value="">Qualquer risco</option><option value="alto">Alto</option><option value="medio">Médio</option><option value="baixo">Baixo</option></select>
+        <select id="fEstado" aria-label="Estado"><option value="ativas">Abertas e em análise</option><option value="">Todas</option><option value="legitima">Marcadas como legítimas</option><option value="confirmada">Confirmadas</option><option value="arquivada">Arquivadas</option></select>
+        <input id="busca" type="search" placeholder="Buscar e-mail" aria-label="Buscar e-mail" style="min-width:220px">
+        <button class="bt sec mini" id="buscar">Abrir conta</button>
+      </div>
+      <div id="contas"></div>
+    </section>
+
+    <section class="box">
+      <h2>Origens suspeitas (IPs, sempre como código)</h2>
+      <p class="d">Sondagem da API, abuso do login e chamadas ao webhook de vendas vindas de lugar novo. Só aparecem com o módulo de logs ligado.</p>
+      <div id="ips"></div>
+    </section>
+
+    <section class="box">
+      <h2>Rotinas automáticas</h2>
+      <p class="d">Última execução de cada rotina. Se ficar parada por mais de um dia, o agendamento precisa ser conferido.</p>
+      <div id="exec"></div>
+    </section>
+
+    <section class="box">
+      <h2>Como ler os sinais</h2>
+      <p class="leg"><b>Compartilhamento:</b> o app aberto conta como sessão, mesmo parado. Duas sessões juntas costumam ser casa e trabalho, o que está dentro do limite de 2 computadores. O alerta começa em 3 sessões ao mesmo tempo por várias horas, ou em computadores acima do limite.<br>
+      <b>Uso sem direito:</b> o app aberto em vários dias sem licença, ou depois do reembolso. Uma abertura isolada não conta, porque o próprio app bloqueia.<br>
+      <b>Licença e pagamento:</b> licença sem venda paga, licença mudada sem evento de venda perto do horário, cliente que pagou e ficou sem acesso.<br>
+      <b>Exploração:</b> erros em série, ferramentas automáticas, muitos downloads, origem nova do webhook. Os padrões lentos são somados ao longo de 7, 14 e 30 dias.</p>
+    </section>
+  </main>
+</div>
+
+<aside class="lado" id="lado" hidden aria-modal="true" role="dialog" aria-labelledby="ladoTitulo"></aside>
+
+<script src="/catalogo.js"></script>
+<script src="/base.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const n = v => (Number(v) || 0).toLocaleString('pt-BR');
+  const dt = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+  const dd = t => t ? new Date(t + (String(t).length === 10 ? 'T12:00:00' : '')).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '—';
+  const PERFIL = { possivel_exploracao: 'Possível exploração', divergencia_licenca: 'Divergência de licença', possivel_compartilhamento: 'Possível compartilhamento', uso_sem_direito: 'Uso sem direito', legitimo_ou_incomum: 'Legítimo / incomum', interna: 'Interna' };
+  const REGRA = {
+    tres_sessoes_simultaneas: '3+ sessões do app juntas, em redes diferentes', tres_sessoes_recorrente: '3 sessões juntas em vários dias', rajada_sessoes: 'Muitas sessões novas em 24 h', rede_com_muitas_contas: 'Muitas contas na mesma rede', laco_renovacao: 'App repetindo chamadas (defeito)', pico_cadastros: 'Pico de cadastros numa hora', dois_locais_recorrente: '2 lugares ao mesmo tempo, com frequência', muitas_redes: 'Muitas redes diferentes em 30 dias',
+    dispositivos_acima_limite: 'Computadores acima do limite', dispositivos_simultaneos: 'Computadores abertos juntos', trocas_de_computador: 'Muitas trocas de computador',
+    app_sem_licenca: 'App aberto sem licença', uso_apos_reembolso: 'App usado após reembolso', licenca_sem_venda: 'Licença sem venda paga',
+    licenca_alterada_sem_evento: 'Licença ativada sem evento de venda', liberacao_manual: 'Liberação manual', manual_com_estorno: 'Licença manual com estorno',
+    pagou_sem_licenca: 'Pagou e ficou sem licença', sondagem_api: 'Sondagem da API', abuso_login: 'Abuso do login', downloads_excessivos: 'Downloads acima do normal', webhook_origem_nova: 'Webhook chamado de origem nova' };
+  const ESTADO = { aberta: 'Aberta', em_analise: 'Em análise', legitima: 'Legítima', confirmada: 'Confirmada', arquivada: 'Arquivada' };
+  const CHAVES = [['coleta', 'Coleta'], ['avaliacao', 'Regras'], ['alertas', 'Alertas por e-mail'], ['logs', 'Módulo de logs']];
+  const evid = e => Object.entries(e || {}).map(([k, v]) => '<code>' + esc(k.replace(/_/g, ' ')) + '</code>: ' + esc(typeof v === 'object' ? JSON.stringify(v) : v)).join(' · ');
+  let d = null;
+
+  function desenha() {
+    const r = d.resumo || {};
+    $('kAlto').textContent = n(r.abertas_alto); $('kMedio').textContent = n(r.abertas_medio); $('kBaixo').textContent = n(r.abertas_baixo); $('kMon').textContent = n(r.contas_monitoradas_hoje);
+    $('chaves').innerHTML = CHAVES.map(([k, nome]) => { const on = d.config && d.config[k] === true;
+      return '<span class="ch"><b>' + nome + '</b><span class="est' + (on ? ' on' : '') + '">' + (on ? 'ligado' : 'desligado') + '</span><button class="bt sec mini" data-ch="' + k + '" data-v="' + (!on) + '">' + (on ? 'Desligar' : 'Ligar') + '</button></span>'; }).join('');
+    document.querySelectorAll('[data-ch]').forEach(b => b.onclick = async () => {
+      const ligar = b.dataset.v === 'true';
+      if (ligar && !confirm('Ligar "' + b.parentNode.querySelector('b').textContent + '"? Confirme antes que a Política de Privacidade atualizada já está publicada.')) return;
+      try { await Base.rpc('seg_config_ligar', { p_chave: b.dataset.ch, p_valor: ligar }); carrega(); } catch (e) { alert('Não consegui mudar: ' + e.message); } });
+    const fp = $('fPerfil').value, fr = $('fRisco').value, fe = $('fEstado').value;
+    const cs = (d.contas || []).filter(c => (!fp || c.perfil === fp) && (!fr || c.risco === fr) &&
+      (fe === '' || c.ocorrencias.some(o => fe === 'ativas' ? (o.estado === 'aberta' || o.estado === 'em_analise') : o.estado === fe)));
+    $('contas').innerHTML = cs.length ? '<table><thead><tr><th>Conta</th><th>Perfil</th><th>Risco</th><th>Sinais</th><th>Último sinal</th></tr></thead><tbody>' + cs.map(c =>
+      '<tr class="cl" tabindex="0" data-u="' + esc(c.ref) + '"><td>' + esc(c.email || '(não encontrado)') + (c.sem_login ? ' <span class="tag">sem conta de login</span>' : '') + (c.disposicao ? ' <span class="tag">' + esc(c.disposicao.replace('_', ' ')) + '</span>' : '') + '</td><td class="perf">' + esc(PERFIL[c.perfil] || c.perfil) +
+      '</td><td><span class="r ' + c.risco + '">' + c.risco + '</span></td><td>' + c.ocorrencias.map(o => '<span class="tag">' + esc(REGRA[o.regra] || o.regra) + (o.dias > 1 ? ' · ' + o.dias + ' dias' : '') + '</span>').join('') +
+      '</td><td>' + dt(c.ocorrencias[0] && c.ocorrencias[0].ultima_em) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Nenhuma conta com esses filtros. Com a coleta desligada, nada aparece aqui.</p>';
+    document.querySelectorAll('tr[data-u]').forEach(tr => { tr.onclick = () => abreConta(tr.dataset.u); tr.onkeydown = e => { if (e.key === 'Enter') abreConta(tr.dataset.u); }; });
+    const ips = d.ips || [];
+    $('ips').innerHTML = ips.length ? '<table><thead><tr><th>Origem</th><th>Sinal</th><th>Risco</th><th>Evidências</th><th>Estado</th><th></th></tr></thead><tbody>' + ips.map(o =>
+      '<tr><td><code>' + esc(o.ip) + '</code></td><td>' + esc(REGRA[o.regra] || o.regra) + '</td><td><span class="r ' + o.risco + '">' + o.risco + '</span></td><td class="ev">' + evid(o.evidencias) + '</td><td>' + esc(ESTADO[o.estado]) + '</td><td>' + botoes(o.id) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Nenhuma origem suspeita no período.</p>';
+    ligaBotoes($('ips'));
+    const ex = d.ultimas_execucoes || [];
+    $('exec').innerHTML = ex.length ? '<table><thead><tr><th>Rotina</th><th>Início</th><th>Linhas</th><th>Erro</th></tr></thead><tbody>' + ex.map(e => '<tr><td>' + esc(e.rotina) + '</td><td>' + dt(e.inicio) + '</td><td>' + n(e.linhas) + '</td><td>' + esc(e.erro || '') + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Nenhuma execução ainda.</p>';
+    $('atual').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+  }
+
+  function botoes(id) {
+    return '<div class="acoes">' + [['em_analise', 'Em análise'], ['legitima', 'Legítima'], ['confirmada', 'Confirmar'], ['arquivada', 'Arquivar']].map(([e, t]) => '<button class="bt sec mini" data-oc="' + id + '" data-e="' + e + '">' + t + '</button>').join('') + '</div>';
+  }
+  function ligaBotoes(raiz, depois) {
+    raiz.querySelectorAll('[data-oc]').forEach(b => b.onclick = async () => {
+      const nota = prompt('Motivo (fica no histórico):', ''); if (nota === null) return;
+      try { await Base.rpc('seg_ocorrencia_mudar', { p_id: Number(b.dataset.oc), p_estado: b.dataset.e, p_nota: nota }); depois ? depois() : carrega(); } catch (e) { alert('Não consegui salvar: ' + e.message); } });
+  }
+
+  async function abreConta(u) {
+    const L = $('lado'); L.hidden = false; L.innerHTML = '<p class="sub">Carregando…</p>';
+    let c; try { c = await Base.rpc('seg_conta', { p_ref: u }); } catch (e) { L.innerHTML = '<button class="bt sec mini fecha" id="fecha">Fechar</button><p class="msg">Não consegui abrir: ' + esc(e.message) + '</p>'; $('fecha').onclick = fecha; return; }
+    const lic = c.licencas || [], dias = c.dias || [], disp = c.dispositivos || [], ocs = c.ocorrencias || [];
+    L.innerHTML = '<button class="bt sec mini fecha" id="fecha">Fechar</button><h2 id="ladoTitulo">' + esc(c.email) + '</h2><p class="sub">' + (c.user_id ? 'Conta criada em ' + dt(c.conta_criada_em) : 'Ainda sem conta de login (só compra ou licença)') +
+      (c.disposicao ? ' · marcada como <b>' + esc(c.disposicao.tipo.replace('_', ' ')) + '</b> por ' + esc(c.disposicao.por) + (c.disposicao.nota ? ' (“' + esc(c.disposicao.nota) + '”)' : '') : '') + '</p>' +
+      '<div class="acoes"><select id="dispTipo" aria-label="Marcar conta"><option value="">Marcar conta como…</option><option value="legitima_revisada">Legítima (revisada)</option><option value="interna">Interna (equipe/teste)</option><option value="observar">Observar</option><option value="remover">Tirar marcação</option></select><button class="bt sec mini" id="dispOk">Salvar</button></div>' +
+      '<h3>Ocorrências</h3>' + (ocs.length ? ocs.map(o => '<div class="oc"><div class="t"><b>' + esc(REGRA[o.regra] || o.regra) + '</b><span><span class="r ' + o.risco + '">' + o.risco + '</span> <span class="tag">' + esc(ESTADO[o.estado]) + '</span></span></div>' +
+        '<p class="ev">' + evid(o.evidencias) + '</p><p class="leg">Explicação legítima possível: ' + esc(o.explicacao || '—') + '</p><p class="leg">Primeira vez ' + dt(o.primeira_em) + ' · última ' + dt(o.ultima_em) + ' · ' + o.dias + ' dia(s)</p>' +
+        botoes(o.id) + '<p class="hist">' + (o.historico || []).map(h => dt(h.quando) + ' · ' + esc(h.quem) + ' · ' + esc(h.acao) + (h.para ? ' → ' + esc(h.para) : '') + (h.nota ? ' (“' + esc(h.nota) + '”)' : '')).join('<br>') + '</p></div>').join('') : '<p class="vazio">Nenhuma ocorrência.</p>') +
+      '<h3>Licenças</h3>' + (lic.length ? '<table><thead><tr><th>Pacote</th><th>Situação</th><th>Origem</th><th>Expira</th><th>Mudou em</th></tr></thead><tbody>' + lic.map(l => '<tr><td>' + esc(l.pack) + '</td><td>' + esc(l.status) + '</td><td>' + esc(l.origem) + '</td><td>' + (l.expira ? dd(String(l.expira).slice(0, 10)) : 'vitalícia') + '</td><td>' + dt(l.alterada_em) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Nenhuma licença.</p>') +
+      '<h3>Pagamentos</h3><p class="leg">' + n(c.pagamentos.pagas) + ' compras pagas · ' + n(c.pagamentos.estornadas) + ' estornadas</p>' + ((c.pagamentos.eventos || []).length ? '<table><tbody>' + c.pagamentos.eventos.map(e => '<tr><td>' + dt(e.quando) + '</td><td>' + esc(e.status) + '</td><td>' + esc(e.produto || '') + '</td></tr>').join('') + '</tbody></table>' : '') +
+      '<h3>Computadores</h3>' + (disp.length ? '<table><thead><tr><th>Plataforma</th><th>Versão</th><th>Primeiro uso</th><th>Último uso</th><th>Situação</th></tr></thead><tbody>' + disp.map(x => '<tr><td>' + esc(x.plataforma || '—') + (x.apelido ? ' <span class="tag">' + esc(x.apelido) + '</span>' : '') + '</td><td>' + esc(x.versao_app || '') + '</td><td>' + dt(x.primeiro_em) + '</td><td>' + dt(x.ultimo_em) + '</td><td>' + (x.ativo ? 'ativo' : 'desvinculado ' + dt(x.revogado_em)) + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Sem registro de computadores (o registro em modo observação ainda não foi ligado).</p>') +
+      '<h3>Uso do app por dia (60 dias)</h3>' + (dias.length ? '<table><thead><tr><th>Dia</th><th>Sessões</th><th>Horas</th><th>Horas c/ 2 juntas</th><th>Horas c/ 3+</th><th>2 redes juntas</th><th>Redes</th></tr></thead><tbody>' + dias.map(x => '<tr><td>' + dd(x.dia) + '</td><td>' + x.sessoes + '</td><td>' + x.horas_uso + '</td><td>' + x.horas_2 + '</td><td>' + x.horas_3 + '</td><td>' + x.horas_2_redes + '</td><td>' + x.redes24 + '</td></tr>').join('') + '</tbody></table>' : '<p class="vazio">Sem dados de uso no período.</p>') +
+      ((c.downloads || []).length ? '<h3>Pedidos de download</h3><table><tbody>' + c.downloads.map(x => '<tr><td>' + dd(x.dia) + '</td><td>' + x.pedidos + ' pedidos</td><td>' + x.pacotes + ' pacotes</td></tr>').join('') + '</tbody></table>' : '') +
+      '<p class="msg" id="ladoMsg"></p>';
+    $('fecha').onclick = fecha; $('fecha').focus();
+    ligaBotoes(L, () => abreConta(u));
+    $('dispOk').onclick = async () => { const t = $('dispTipo').value; if (!t) return; const nota = prompt('Nota (opcional):', '') ?? '';
+      try { await Base.rpc('seg_disposicao_definir', { p_ref: u, p_tipo: t === 'remover' ? null : t, p_nota: nota }); abreConta(u); carrega(); } catch (e) { $('ladoMsg').textContent = 'Não consegui salvar: ' + e.message; } };
+  }
+  function fecha() { $('lado').hidden = true; $('lado').innerHTML = ''; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('lado').hidden) fecha(); });
+
+  async function carrega() {
+    try { d = await Base.rpc('seg_painel', { p_dias: Number($('dias').value) }); desenha(); }
+    catch (e) { $('atual').textContent = /sem_acesso/.test(e.message) ? 'Este e-mail não tem acesso à Central de Segurança.' : 'Não consegui carregar agora (' + e.message + ').'; }
+  }
+  ['fPerfil', 'fRisco', 'fEstado'].forEach(id => $(id).onchange = () => d && desenha());
+  $('dias').onchange = carrega; $('atualiza').onclick = carrega;
+  $('buscar').onclick = async () => { const e = $('busca').value.trim(); if (!e) return;
+    try { const r = await Base.rpc('seg_buscar', { p_email: e }); if (r && r.ref) abreConta(r.ref); else alert('Nenhuma conta com esse e-mail.'); } catch (x) { alert('Não consegui buscar: ' + x.message); } };
+  function abre() { $('porta').hidden = true; $('app').hidden = false; carrega(); }
+  $('entrar').onclick = async () => { const ok = await Base.login(); if (ok || Base.sessao()) abre(); };
+  if (Base.sessao()) abre(); else $('porta').hidden = false;
+})();
+</script>
+</body>
+</html>
