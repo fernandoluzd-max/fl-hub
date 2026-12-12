@@ -3,6 +3,28 @@
    Marca: PageView (abriu a página), ViewContent (viu um produto) e InitiateCheckout (clicou para ir ao pagamento).
    A compra em si (Purchase) acontece no checkout da Greenn: é lá que o mesmo pixel precisa estar cadastrado. */
 (function () {
+  // [12/12 segurança] Antes de qualquer rastreador: tira do endereço tudo que for de login (token, código, passe, erros de autenticação).
+  // O Pixel da Meta envia o endereço completo (inclusive o que vem depois do #). UTMs, fbclid e demais parâmetros de campanha ficam intactos.
+  (function () {
+    function limpa() {
+    var SENS = /^(access_token|refresh_token|provider_token|provider_refresh_token|token|token_hash|otp|passe|expires_at|expires_in|token_type|error|error_code|error_description)$/i;
+    var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    try {
+      var u = new URL(location.href), mudou = false, h = u.hash.replace(/^#/, '');
+      Array.from(u.searchParams.keys()).forEach(function (k) {
+        if (SENS.test(k) || (k.toLowerCase() === 'code' && UUID.test(u.searchParams.get(k) || ''))) { u.searchParams.delete(k); mudou = true; }
+      });
+      if (h && /(^|&)(access_token|refresh_token|provider_token|token_hash|token|otp|passe|error_description|error_code)=/i.test(h)) { u.hash = ''; mudou = true; }
+      if (mudou) history.replaceState(history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
+    }
+    limpa();
+    // se o token entrar no endereço DEPOIS de a página abrir (troca de #, voltar/avançar), limpa de novo ANTES do Pixel:
+    // estes ouvintes são registrados antes do fbevents.js, então rodam primeiro no mesmo evento.
+    try { window.addEventListener('hashchange', limpa, true); window.addEventListener('popstate', limpa, true); } catch (e) {}
+    // mudança de endereço feita por código (pushState/replaceState): limpa logo depois, antes de o Pixel (que envolve estas funções depois) ler o endereço
+    try { ['pushState', 'replaceState'].forEach(function (m) { var o = history[m]; if (typeof o !== 'function') return; history[m] = function () { var r = o.apply(this, arguments); limpa(); return r; }; }); } catch (e) {}
+  })();
   var ID = '1933184040544551';
   if (window.FLPixel) return;
   var PRODUTOS = {
