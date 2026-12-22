@@ -18,6 +18,16 @@
   d.set("utm_campaign", q.get("utm_campaign") || "natal-presente");
   d.set("utm_content", q.get("utm_content") || c || "link-unico");
   if (q.get("utm_term")) d.set("utm_term", q.get("utm_term"));
+  /* Disparo de fim de ano (utm_campaign=urgencia_natal): conta o toque no link da mensagem. Falha em silencio e nunca atrasa o redirecionamento. */
+  try {
+    if (d.get("utm_campaign") === "urgencia_natal") {
+      var vid = localStorage.getItem("fl_vid");
+      if (!vid || !/^v[a-z0-9]{10,30}$/.test(vid)) { vid = "v" + (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + "0000000000").replace(/[^a-z0-9]/g, "").slice(0, 18); localStorage.setItem("fl_vid", vid); }
+      var K = "sb_publishable_bAaw1t6NpZEgH8ePBztQWg_tE4kDfQR";
+      fetch("https://otlaexuqyavpzxwzcsfo.supabase.co/rest/v1/rpc/captions_visita", { method: "POST", keepalive: true, headers: { "content-type": "application/json", apikey: K, Authorization: "Bearer " + K },
+        body: JSON.stringify({ p_tipo: "visita", p_visitante: vid, p_src: d.get("utm_source"), p_med: d.get("utm_medium"), p_camp: d.get("utm_campaign"), p_cont: d.get("utm_content") }) }).catch(function () {});
+    }
+  } catch (e) {}
   location.replace("/natalalunos/presente/?" + d.toString());
 })();
 </script>

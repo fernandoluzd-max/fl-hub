@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Central de fim de ano · Base FL</title>
+<link rel="icon" type="image/svg+xml" href="../icones/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../icones/apple-touch-icon-180.png">
+<meta name="theme-color" content="#0D0F0E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F0E;--card:#151816;--line:#262c28;--ink:#F4F0E4;--mute:#9A968A;--dim:#5f5c55;--acc:#F2A541;--acc2:#F7C27A;--ok:#7bd88f;--vis:#8fb3ff;--buy:#F2A541;--nat:#e8645a;
+  --f:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.45 var(--f);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;font-stretch:90%}
+.sub{color:var(--mute);font-size:13.5px;margin-top:2px}
+.st{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(123,216,143,.18)}
+.bt{appearance:none;border:0;cursor:pointer;font:700 14px var(--f);padding:11px 16px;border-radius:12px;background:var(--acc);color:#17130B}
+.bt.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bt:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.k b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;margin:8px 0 6px}
+.k span{font-size:13px;color:var(--mute)}
+.k small{display:block;font-size:12.5px;color:var(--dim);margin-top:4px;min-height:16px}
+.k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--acc))}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{font-size:15px;font-weight:800;margin-bottom:4px}
+.box p.d{font-size:12.5px;color:var(--mute);margin-bottom:14px}
+.funil{display:flex;flex-direction:column;gap:10px}
+.fx{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:10px;font-size:13.5px}
+.fx .barra{height:26px;background:#1d211f;border-radius:8px;overflow:hidden}
+.fx .barra i{display:block;height:100%;border-radius:8px;background:var(--c);min-width:2px;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.fx em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.fx .pc{display:block;font-size:11.5px;color:var(--dim);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--dim);font-weight:600;font-size:12px;text-align:left;padding:0 6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid #1d211f;font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+.cmp td:first-child{color:var(--mute)}.cmp tr.dest td{font-weight:800}.cmp td.nulo{color:var(--dim)}
+.tag{display:inline-block;font-size:11.5px;color:var(--mute);background:#1d211f;border-radius:6px;padding:1px 6px;margin-left:6px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px;border-bottom:1px solid var(--line)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.pair{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%;justify-content:center}
+.pair i{display:block;width:44%;max-width:18px;border-radius:4px 4px 0 0;min-height:2px}
+.pair i.a{background:var(--nat)}.pair i.b{background:var(--acc)}
+.lbl{display:flex;gap:6px}.lbl span{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--dim);padding-top:6px;white-space:nowrap;overflow:hidden}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.vazio{color:var(--dim);font-size:13px;padding:14px 0}
+.porta{min-height:70vh;display:grid;place-items:center;text-align:center}
+.porta .cx{max-width:360px}.porta h1{margin-bottom:8px}.porta p{color:var(--mute);margin-bottom:18px}
+#confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);z-index:70;background:var(--card);border:1px solid var(--ok);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:800;font-size:15px;box-shadow:0 10px 40px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.toast.on{transform:translate(-50%,0)}
+.toast small{display:block;font-weight:600;color:var(--mute);font-size:12.5px;margin-top:2px}
+.k.pulso{animation:pulso 1.4s ease-out 1}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(123,216,143,.7)}100%{box-shadow:0 0 0 26px rgba(123,216,143,0)}}
+.abas{display:flex;gap:6px;margin:-6px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.aba{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:700 14px var(--f);padding:10px 12px;cursor:pointer;margin-bottom:-1px}
+.aba[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.par{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.par div{background:#0f1211;border:1px solid var(--line);border-radius:12px;padding:12px}
+.par span{display:block;font-size:12px;color:var(--mute)}.par b{font-size:20px;font-variant-numeric:tabular-nums}
+.pos{color:var(--ok)}.neg{color:#ff7a90}
+.aviso{font-size:12.5px;color:var(--mute);margin-top:12px}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.par{grid-template-columns:1fr}.k b{font-size:30px}}
+@media (max-width:420px){.fx{grid-template-columns:104px 1fr 52px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.fx .barra i{transition:none}.k.pulso{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="confete" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="wrap">
+  <section class="porta" id="porta" hidden>
+    <div class="cx"><h1>Fim de ano · Base FL</h1><p>Entre com o seu e-mail para acompanhar ao vivo.</p><button class="bt" id="entrar">Entrar</button></div>
+  </section>
+  <main id="app" hidden>
+    <header>
+      <div><h1>Central de fim de ano</h1><p class="sub" id="atual">Carregando…</p></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st"><i></i><span>ao vivo</span></span><button class="bt sec" id="atualiza">Atualizar</button></div>
+    </header>
+    <nav class="abas" role="tablist">
+      <button class="aba" role="tab" id="abaG" aria-selected="true">Visão geral</button>
+      <button class="aba" role="tab" id="abaN" aria-selected="false">Oferta de Natal</button>
+      <button class="aba" role="tab" id="abaC" aria-selected="false">Últimos dias R$ 47</button>
+    </nav>
+
+    <div id="vG">
+      <section class="kpis">
+        <div class="k" style="--c:var(--vis)"><span>Mensagens enviadas</span><b id="gEnv">—</b><small id="gEnvS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--dim)"><span>Gasto estimado</span><b id="gCusto">—</b><small id="gCustoS">&nbsp;</small></div>
+        <div class="k" id="gCard" style="--c:var(--ok)"><span>Vendas</span><b id="gVen">—</b><small id="gVenS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--ok)"><span>Receita</span><b id="gRec">—</b><small id="gRecS">&nbsp;</small></div>
+      </section>
+      <section class="kpis">
+        <div class="k" style="--c:var(--acc)"><span>ROAS</span><b id="gRoas">—</b><small>receita ÷ gasto</small></div>
+        <div class="k" style="--c:var(--vis)"><span>Custo por venda</span><b id="gCpv">—</b><small>gasto ÷ vendas</small></div>
+        <div class="k" style="--c:var(--nat)"><span>Pediram para sair</span><b id="gSai">—</b><small id="gSaiS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--buy)"><span>Pix aguardando</span><b id="gPix">—</b><small>pedidos ainda não pagos</small></div>
+      </section>
+      <section class="box" style="margin-top:12px"><h2>As duas ofertas lado a lado</h2><p class="d">Qual está respondendo melhor.</p><div id="gCmp" style="overflow-x:auto"></div></section>
+      <div class="grid2">
+        <section class="box"><h2>Envios por hora</h2><p class="d">Quando as mensagens saíram.</p><div id="gHora"></div></section>
+        <section class="box"><h2>Parâmetros usados nas contas</h2><p class="d">Ficam no banco; dá para trocar depois sem mexer na página.</p><div class="par" id="gPar"></div></section>
+      </div>
+      <p class="aviso">Venda conta quando quem recebeu a mensagem compra depois do envio (pelo e-mail ou telefone), ou quando o pedido vem do link da mensagem. Gasto estimado = mensagens enviadas × preço de marketing da Meta.</p>
+    </div>
+
+    <div id="vN" hidden>
+      <p class="sub" style="margin:-6px 0 14px">Clientes quentes: clicaram na oferta de Natal no app ou chegaram ao checkout · "A oferta de Natal está acabando"</p>
+      <section class="kpis">
+        <div class="k" style="--c:var(--vis)"><span>Mensagens enviadas</span><b id="nEnv">—</b><small id="nEnvS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--nat)"><span>Abriram a página de Natal</span><b id="nAbr">—</b><small id="nAbrPc">&nbsp;</small></div>
+        <div class="k" style="--c:var(--buy)"><span>Geraram pedido</span><b id="nPed">—</b><small id="nPedS">&nbsp;</small></div>
+        <div class="k" id="nCard" style="--c:var(--ok)"><span>Vendas</span><b id="nVen">—</b><small id="nVenS">&nbsp;</small></div>
+      </section>
+      <section class="kpis">
+        <div class="k" style="--c:var(--ok)"><span>Receita</span><b id="nRec">—</b><small id="nRecS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--dim)"><span>Gasto estimado</span><b id="nCusto">—</b><small id="nCustoS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--acc)"><span>ROAS</span><b id="nRoas">—</b><small>receita ÷ gasto</small></div>
+        <div class="k" style="--c:var(--vis)"><span>Custo por venda</span><b id="nCpv">—</b><small>gasto ÷ vendas</small></div>
+      </section>
+      <div class="grid2">
+        <section class="box"><h2>Do envio até a venda</h2><p class="d">Quantas pessoas chegaram em cada etapa.</p><div class="funil" id="nFunil"></div></section>
+        <section class="box"><h2>Vendas</h2><p class="d">Compras depois da mensagem.</p><div id="nVendas"></div></section>
+      </div>
+    </div>
+
+    <div id="vC" hidden>
+      <p class="sub" style="margin:-6px 0 14px">Quem foi ao checkout do Base Captions e não comprou · R$ 47 vira R$ 97 em 1º de janeiro + Base FL completa a R$ 197</p>
+      <section class="kpis">
+        <div class="k" style="--c:var(--vis)"><span>Mensagens enviadas</span><b id="cEnv">—</b><small id="cEnvS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--nat)"><span>Visitaram o Base Captions</span><b id="cVis">—</b><small id="cVisPc">&nbsp;</small></div>
+        <div class="k" style="--c:var(--buy)"><span>Foram ao checkout (R$ 47)</span><b id="cChk">—</b><small id="cChkPc">&nbsp;</small></div>
+        <div class="k" id="cCard" style="--c:var(--ok)"><span>Vendas</span><b id="cVen">—</b><small id="cVenS">&nbsp;</small></div>
+      </section>
+      <section class="kpis">
+        <div class="k" style="--c:var(--ok)"><span>Receita</span><b id="cRec">—</b><small id="cRecS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--dim)"><span>Gasto estimado</span><b id="cCusto">—</b><small id="cCustoS">&nbsp;</small></div>
+        <div class="k" style="--c:var(--acc)"><span>ROAS</span><b id="cRoas">—</b><small>receita ÷ gasto</small></div>
+        <div class="k" style="--c:var(--vis)"><span>Custo por venda</span><b id="cCpv">—</b><small>gasto ÷ vendas</small></div>
+      </section>
+      <section class="box" style="margin-top:12px"><h2>O segundo botão: Base FL completa (R$ 197)</h2><p class="d">Quem preferiu o pacote de Natal em vez do Base Captions de R$ 47.</p>
+        <div class="kpis" style="margin-bottom:0"><div class="k" style="--c:var(--nat)"><span>Abriram a página</span><b id="cNatAbr">—</b><small>botão "Ver Base FL completa"</small></div><div class="k" style="--c:var(--ok)"><span>Vendas da Base FL completa</span><b id="cNatVen">—</b><small id="cNatRec">&nbsp;</small></div><div class="k" style="--c:var(--buy)"><span>Vendas do Base Captions</span><b id="cCapVen">—</b><small id="cCapRec">&nbsp;</small></div><div class="k" style="--c:var(--vis)"><span>Pedidos feitos</span><b id="cPed">—</b><small id="cPedS">&nbsp;</small></div></div></section>
+      <div class="grid2">
+        <section class="box"><h2>Do envio até a venda</h2><p class="d">Quantas pessoas chegaram em cada etapa.</p><div class="funil" id="cFunil"></div></section>
+        <section class="box"><h2>Vendas</h2><p class="d">Compras depois da mensagem.</p><div id="cVendas"></div></section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/catalogo.js"></script>
+<script src="/base.js"></script>
+<script src="/central/mfa.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const num = v => Number(v) || 0;
+  const n = v => num(v).toLocaleString('pt-BR');
+  const r = v => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const r0 = v => 'R$ ' + Math.round(num(v)).toLocaleString('pt-BR');
+  const pc = (a, b) => b > 0 ? (a / b * 100).toFixed(1).replace('.', ',') + '%' : '—';
+  const x1 = v => v.toFixed(1).replace('.', ',') + 'x';
+  const roas = (rec, custo) => custo > 0 ? x1(rec / custo) : '—';
+  const NOME = { '203539': 'Base Captions', '204547': 'Base FL completa' };
+  let d = null, vistas = null;
+  const reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function confete(x, y) {
+    if (reduz) return;
+    const cv = $('confete'), c = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; c.scale(dpr, dpr);
+    const cores = ['#F2A541', '#F7C27A', '#7bd88f', '#8fb3ff', '#F4F0E4', '#e8645a'];
+    const ps = Array.from({ length: 140 }, () => { const a = -Math.PI / 2 + (Math.random() - .5) * 3.2, v = 7 + Math.random() * 11;
+      return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .35, cor: cores[Math.random() * cores.length | 0] }; });
+    const t0 = performance.now();
+    (function quadro(t) {
+      const e = t - t0; c.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach(p => { p.vy += .22; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        c.save(); c.globalAlpha = Math.max(0, 1 - e / 3400); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.cor; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); });
+      if (e < 3400) requestAnimationFrame(quadro); else c.clearRect(0, 0, innerWidth, innerHeight);
+    })(t0);
+  }
+  let toastT = null;
+  function aviso(t, sub) { const el = $('toast'); el.textContent = t; if (sub) { const s = document.createElement('small'); s.textContent = sub; el.appendChild(s); } el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 6000); }
+  const funil = (id, et) => { const max = Math.max(1, ...et.map(e => num(e[1])));
+    $(id).innerHTML = et.map((e, i) => { const v = num(e[1]), prev = i ? num(et[i - 1][1]) : 0;
+      return '<div class="fx"><span>' + e[0] + (i ? '<span class="pc">' + pc(v, prev) + ' da etapa anterior</span>' : '') + '</span><div class="barra"><i style="--c:' + e[2] + ';width:' + (v / max * 100) + '%"></i></div><em>' + n(v) + '</em></div>'; }).join(''); };
+  function listaVendas(id, grupo) {
+    const vs = (d.vendas_lista || []).filter(v => !grupo || v.grupo === grupo).slice(0, 15);
+    const box = $(id); box.textContent = '';
+    if (!vs.length) { box.innerHTML = '<p class="vazio">Ainda sem vendas.</p>'; return; }
+    const t = document.createElement('table'), tb = document.createElement('tbody');
+    vs.forEach(v => { const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+      a.textContent = new Date(v.em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + (NOME[v.produto] || 'Produto');
+      b.className = 'n'; b.textContent = (v.estimado ? '~' : '') + r(v.valor); tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr); });
+    t.appendChild(tb); box.appendChild(t);
+  }
+  function checaNovas() {
+    const ks = new Set((d.vendas_lista || []).map(v => v.em + '|' + v.produto + '|' + v.valor));
+    if (vistas === null) { vistas = ks; return; }
+    const novas = (d.vendas_lista || []).filter(v => !vistas.has(v.em + '|' + v.produto + '|' + v.valor)); vistas = ks;
+    if (!novas.length) return;
+    const tot = novas.reduce((s, v) => s + num(v.valor), 0), card = $('gCard'), rc = card.getBoundingClientRect();
+    aviso((novas.length === 1 ? 'Nova venda! ' : novas.length + ' novas vendas! ') + r(tot), novas.map(v => NOME[v.produto] || 'Produto').filter((v, i, a) => a.indexOf(v) === i).join(' e '));
+    card.classList.remove('pulso'); void card.offsetWidth; card.classList.add('pulso'); confete(rc.left + rc.width / 2, rc.top + rc.height / 2);
+  }
+  function desenha() {
+    const N = d.grupos.N, C = d.grupos.C, cl = d.cliques, p = d.params;
+    const gN = { env: num(N.enviados), custo: num(N.custo), ven: num(N.vendas_natal) + num(N.vendas_captions), rec: num(N.receita_natal) + num(N.receita_captions), ped: num(N.pedidos), pix: num(N.pix_aguardando), est: num(N.natal_estimado) };
+    const gC = { env: num(C.enviados), custo: num(C.custo), ven: num(C.vendas_natal) + num(C.vendas_captions), rec: num(C.receita_natal) + num(C.receita_captions), ped: num(C.pedidos), pix: num(C.pix_aguardando), est: num(C.natal_estimado) };
+    const T = { env: gN.env + gC.env, custo: gN.custo + gC.custo, ven: gN.ven + gC.ven, rec: gN.rec + gC.rec, pix: gN.pix + gC.pix, est: gN.est + gC.est };
+    const ini = d.inicio ? new Date(d.inicio).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : null;
+    $('atual').textContent = ini ? 'Disparo iniciado em ' + ini + ' · atualiza sozinha a cada 8 segundos' : 'Nenhuma mensagem enviada ainda · atualiza sozinha a cada 8 segundos';
+    const est = T.est ? '~' : '';
+    $('gEnv').textContent = n(T.env); $('gEnvS').textContent = n(num(N.falhas) + num(C.falhas)) + ' falharam';
+    $('gCusto').textContent = r(T.custo); $('gCustoS').textContent = 'R$ ' + num(d.custo_msg).toFixed(3).replace('.', ',') + ' por mensagem';
+    $('gVen').textContent = n(T.ven); $('gVenS').textContent = T.env ? pc(T.ven, T.env) + ' das enviadas' : ' ';
+    $('gRec').textContent = est + r(T.rec); $('gRecS').textContent = T.est ? T.est + ' venda(s) de Natal com valor estimado' : 'valores reais';
+    $('gRoas').textContent = roas(T.rec, T.custo); $('gCpv').textContent = T.ven > 0 ? r(T.custo / T.ven) : '—';
+    $('gSai').textContent = n(d.saidas); $('gSaiS').textContent = T.env ? pc(d.saidas, T.env) + ' das enviadas' : ' ';
+    $('gPix').textContent = n(T.pix);
+    const lin = [['Mensagens enviadas', n(gN.env), n(gC.env), n(T.env)], ['Gasto estimado', r(gN.custo), r(gC.custo), r(T.custo)],
+      ['Abriram a página', n(cl.natal_clientes), n(cl.captions_visita) + ' + ' + n(cl.natal_pelo_checkout), n(num(cl.natal_clientes) + num(cl.captions_visita) + num(cl.natal_pelo_checkout))],
+      ['Pedidos feitos', n(gN.ped), n(gC.ped), n(gN.ped + gC.ped)], ['Vendas', n(gN.ven), n(gC.ven), n(T.ven)], ['Receita', r(gN.rec), r(gC.rec), r(T.rec)],
+      ['ROAS', roas(gN.rec, gN.custo), roas(gC.rec, gC.custo), roas(T.rec, T.custo)], ['Custo por venda', gN.ven ? r(gN.custo / gN.ven) : '—', gC.ven ? r(gC.custo / gC.ven) : '—', T.ven ? r(T.custo / T.ven) : '—']];
+    $('gCmp').innerHTML = '<table class="cmp"><thead><tr><th></th><th class="n">Oferta de Natal</th><th class="n">Últimos dias R$ 47</th><th class="n">Total</th></tr></thead><tbody>' +
+      lin.map((l, i) => '<tr' + ([4, 6].includes(i) ? ' class="dest"' : '') + '><td>' + l[0] + '</td><td class="n">' + l[1] + '</td><td class="n">' + l[2] + '</td><td class="n">' + l[3] + '</td></tr>').join('') + '</tbody></table>';
+    const h = d.envios_hora || [];
+    if (h.length) { const max = Math.max(1, ...h.map(x => Math.max(num(x.n), num(x.c))));
+      $('gHora').innerHTML = '<div class="chart">' + h.map(x => '<div class="col"><div class="pair"><i class="a" style="height:' + (num(x.n) / max * 100) + '%" title="Natal ' + n(x.n) + '"></i><i class="b" style="height:' + (num(x.c) / max * 100) + '%" title="R$ 47 ' + n(x.c) + '"></i></div></div>').join('') + '</div><div class="lbl">' + h.map(x => '<span>' + new Date(x.h).getHours() + 'h</span>').join('') + '</div><div class="leg"><span><i style="background:var(--nat)"></i>Natal</span><span><i style="background:var(--acc)"></i>R$ 47</span></div>';
+    } else $('gHora').innerHTML = '<p class="vazio">Sem envios ainda.</p>';
+    $('gPar').innerHTML = '<div><span>Valor médio da Base FL completa</span><b>' + r(p.valor_natal_medio) + '</b></div><div><span>Valor do Base Captions</span><b>' + r(p.valor_captions) + '</b></div><div><span>Custo por mensagem</span><b>R$ ' + num(p.custo_msg).toFixed(3).replace('.', ',') + '</b></div>';
+    $('nEnv').textContent = n(gN.env); $('nEnvS').textContent = n(N.falhas) + ' falharam';
+    $('nAbr').textContent = n(cl.natal_clientes); $('nAbrPc').textContent = gN.env ? pc(cl.natal_clientes, gN.env) + ' das enviadas' : ' ';
+    $('nPed').textContent = n(gN.ped); $('nPedS').textContent = gN.pix ? n(gN.pix) + ' aguardando pagamento' : ' ';
+    $('nVen').textContent = n(gN.ven); $('nVenS').textContent = gN.env ? pc(gN.ven, gN.env) + ' das enviadas' : ' ';
+    $('nRec').textContent = (gN.est ? '~' : '') + r(gN.rec); $('nRecS').textContent = gN.est ? 'valor médio estimado em ' + gN.est + ' venda(s)' : 'valores reais';
+    $('nCusto').textContent = r(gN.custo); $('nCustoS').textContent = 'R$ ' + num(d.custo_msg).toFixed(3).replace('.', ',') + ' por mensagem';
+    $('nRoas').textContent = roas(gN.rec, gN.custo); $('nCpv').textContent = gN.ven > 0 ? r(gN.custo / gN.ven) : '—';
+    funil('nFunil', [['Mensagens enviadas', gN.env, 'var(--vis)'], ['Abriram a página', cl.natal_clientes, 'var(--nat)'], ['Pedidos feitos', gN.ped, 'var(--buy)'], ['Vendas pagas', gN.ven, 'var(--ok)']]);
+    listaVendas('nVendas', 'N');
+    $('cEnv').textContent = n(gC.env); $('cEnvS').textContent = n(C.falhas) + ' falharam';
+    $('cVis').textContent = n(cl.captions_visita); $('cVisPc').textContent = gC.env ? pc(cl.captions_visita, gC.env) + ' das enviadas' : ' ';
+    $('cChk').textContent = n(cl.captions_comprar); $('cChkPc').textContent = num(cl.captions_visita) ? pc(cl.captions_comprar, cl.captions_visita) + ' de quem visitou' : ' ';
+    $('cVen').textContent = n(gC.ven); $('cVenS').textContent = gC.env ? pc(gC.ven, gC.env) + ' das enviadas' : ' ';
+    $('cRec').textContent = (gC.est ? '~' : '') + r(gC.rec); $('cRecS').textContent = 'Base Captions + Base FL completa';
+    $('cCusto').textContent = r(gC.custo); $('cCustoS').textContent = 'R$ ' + num(d.custo_msg).toFixed(3).replace('.', ',') + ' por mensagem';
+    $('cRoas').textContent = roas(gC.rec, gC.custo); $('cCpv').textContent = gC.ven > 0 ? r(gC.custo / gC.ven) : '—';
+    $('cNatAbr').textContent = n(cl.natal_pelo_checkout); $('cNatVen').textContent = n(C.vendas_natal); $('cNatRec').textContent = (gC.est ? '~' : '') + r(C.receita_natal);
+    $('cCapVen').textContent = n(C.vendas_captions); $('cCapRec').textContent = r(C.receita_captions);
+    $('cPed').textContent = n(gC.ped); $('cPedS').textContent = gC.pix ? n(gC.pix) + ' aguardando pagamento' : ' ';
+    funil('cFunil', [['Mensagens enviadas', gC.env, 'var(--vis)'], ['Visitaram o Base Captions', cl.captions_visita, 'var(--nat)'], ['Foram ao checkout', cl.captions_comprar, 'var(--buy)'], ['Pedidos feitos', gC.ped, 'var(--acc2)'], ['Vendas pagas', gC.ven, 'var(--ok)']]);
+    listaVendas('cVendas', 'C');
+    checaNovas();
+  }
+  function aba(q) { q = q === 'n' || q === 'c' ? q : 'g'; $('vG').hidden = q !== 'g'; $('vN').hidden = q !== 'n'; $('vC').hidden = q !== 'c';
+    $('abaG').setAttribute('aria-selected', q === 'g'); $('abaN').setAttribute('aria-selected', q === 'n'); $('abaC').setAttribute('aria-selected', q === 'c');
+    try { history.replaceState(null, '', q === 'n' ? '#natal' : q === 'c' ? '#47' : '#geral'); } catch (e) {} }
+  $('abaG').onclick = () => aba('g'); $('abaN').onclick = () => aba('n'); $('abaC').onclick = () => aba('c');
+  aba(location.hash === '#natal' ? 'n' : location.hash === '#47' ? 'c' : 'g');
+  async function carrega() {
+    try { d = await Base.rpc('central_fim_ano', {}); desenha(); }
+    catch (e) { $('atual').textContent = /sem_acesso/.test(e.message) ? 'Este e-mail não tem acesso ao painel.' : 'Não consegui carregar agora (' + e.message + ').'; }
+  }
+  $('atualiza').onclick = carrega;
+  function abre() { $('porta').hidden = true; $('app').hidden = false; carrega(); setInterval(carrega, 8000); }
+  $('entrar').onclick = async () => { const ok = await Base.login(); if (ok || Base.sessao()) abre(); };
+  if (Base.sessao()) abre(); else $('porta').hidden = false;
+})();
+</script>
+</body>
+</html>
