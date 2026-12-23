@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080a09">
+<title>Base Captions</title>
+<link rel="icon" href="/favicon.png">
+<!-- Link curto do conteúdo das legendas (direct do Instagram): leva à página de venda de teste com o pop-up de saída e o rastreio já marcado.
+     Qualquer parâmetro informado na URL prevalece (ex.: ?utm_content=outro-conteudo). -->
+<style>html,body{margin:0;height:100%;background:#080a09;color:#f4f0e4;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}a{color:#ffe14d}</style>
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    var padrao = { utm_source: "instagram", utm_medium: "direct", utm_campaign: "captions", utm_content: "conteudo-base-captions", src: "basefl-conteudo-base-captions" };
+    for (var k in padrao) if (!p.has(k)) p.set(k, padrao[k]);
+    location.replace("/captions/legendas.html?" + p.toString());
+  } catch (e) { location.replace("/captions/legendas.html"); }
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/captions/legendas.html?utm_source=instagram&amp;utm_medium=direct&amp;utm_campaign=captions&amp;utm_content=conteudo-base-captions&amp;src=basefl-conteudo-base-captions"></noscript>
+</head>
+<body><a href="/captions/legendas.html?utm_source=instagram&amp;utm_medium=direct&amp;utm_campaign=captions&amp;utm_content=conteudo-base-captions&amp;src=basefl-conteudo-base-captions">Abrir o Base Captions</a></body>
+</html>

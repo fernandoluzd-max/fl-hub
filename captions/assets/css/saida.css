@@ -1,0 +1,13 @@
+/* Pop-up de saída (teste só na página /captions/legendas.html): oferece o vídeo de demonstração. */
+.sd{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,6,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sd.on{display:flex;animation:sdIn .28s var(--out,ease) both}
+.sd-card{position:relative;width:min(100%,420px);padding:30px 24px 24px;border-radius:22px;background:var(--grafite,#171918);border:1px solid var(--linha-2,rgba(244,240,228,.16));box-shadow:0 30px 80px -20px rgba(0,0,0,.8);text-align:center;color:var(--branco,#f4f0e4)}
+.sd-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--prata,#b8bdc5);font-size:26px;line-height:1;cursor:pointer}
+.sd-x:hover{color:var(--branco,#f4f0e4)}
+.sd-k{display:inline-block;margin:0 0 12px;font-family:var(--mono,monospace);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--vermelho,#ffe14d)}
+.sd-t{margin:0 0 10px;font-family:var(--display,sans-serif);font-weight:800;font-size:26px;line-height:1.1;text-transform:uppercase}
+.sd-p{margin:0 0 22px;font-size:16px;line-height:1.5;color:var(--prata,#b8bdc5)}
+.sd-card .btn{width:100%}
+.sd-n{display:block;margin-top:14px;padding:10px;border:0;background:none;color:var(--dim,#7d828a);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+@keyframes sdIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sd.on{animation:none}}
