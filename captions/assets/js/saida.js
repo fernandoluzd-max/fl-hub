@@ -4,9 +4,10 @@
 (function () {
   var LINK = "https://basefl.com/demonstracao/?utm_source=instagram&utm_medium=popup-saida&utm_campaign=base_captions&utm_content=conteudo-base-captions&src=basefl-popup-saida";
   var K = "bc_saida_demo", ATRASO = 10000, PARADO = 35000;
+  var TESTE = /[?&]popup=teste\b/.test(location.search);   // ?popup=teste: mostra em 2 s e ignora o "uma vez por pessoa" (só para você conferir)
   var visto = false; try { visto = !!localStorage.getItem(K); } catch (e) {}
-  if (visto) return;
-  var inicio = Date.now(), aberto = false, caixa, ultimoFoco;
+  if (visto && !TESTE) return;
+  var inicio = Date.now() - (TESTE ? ATRASO : 0), aberto = false, caixa, ultimoFoco;
   function dl(o) { try { (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {} }
   function pronto() { return Date.now() - inicio >= ATRASO; }
   function ocupado() { return document.body.style.overflow === "hidden" || document.querySelector(".aviso.on,.av.on,[role=dialog]:not(.sd)[open]"); }
@@ -26,7 +27,7 @@
   }
   function mostra(motivo) {
     if (aberto || !pronto() || ocupado()) return;
-    try { if (localStorage.getItem(K)) return; localStorage.setItem(K, String(Date.now())); } catch (e) {}
+    if (!TESTE) { try { if (localStorage.getItem(K)) return; localStorage.setItem(K, String(Date.now())); } catch (e) {} }
     if (!caixa) monta();
     aberto = true; ultimoFoco = document.activeElement; caixa.classList.add("on");
     var b = caixa.querySelector("[data-sd=ir]"); if (b) b.focus();
@@ -37,14 +38,20 @@
   // computador: o mouse sai pela parte de cima da janela
   document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) mostra("mouse"); });
 
-  // celular: botão "voltar" (cria uma entrada de histórico extra; ao voltar, a pessoa continua na página e vê o aviso; o segundo "voltar" sai normalmente)
-  var tocou = false;
+  // celular: botão "voltar". A entrada extra de histórico é criada dentro de um toque real (senão o Chrome a ignora).
+  // Ao voltar, a pessoa continua na página e vê o aviso; se não der para mostrar, volta mais uma vez, para ela nunca ficar presa.
+  var armado = false;
   function arma() {
-    if (tocou) return; tocou = true;
-    try { history.pushState({ sd: 1 }, "", location.href); } catch (e) {}
-    window.addEventListener("popstate", function () { if (pronto() && !aberto) mostra("voltar"); else if (!pronto()) { try { history.back(); } catch (e) {} } });
+    if (armado || !pronto()) return; armado = true;
+    try { history.pushState({ sd: 1 }, "", location.href); } catch (e) { return; }
+    window.addEventListener("popstate", function () {
+      if (!armado) return;
+      armado = false;
+      if (pronto() && !aberto) { mostra("voltar"); if (!aberto) { try { history.back(); } catch (e) {} } }
+    });
   }
-  window.addEventListener("touchstart", function () { setTimeout(arma, ATRASO); }, { once: true, passive: true });
+  ["touchend", "click"].forEach(function (ev) { window.addEventListener(ev, arma, { passive: true }); });
+  if (TESTE) setTimeout(function () { mostra("teste"); }, 2000);
 
   // celular: parada longa sem mexer
   var t; function zera() { clearTimeout(t); if (!("ontouchstart" in window)) return; t = setTimeout(function () { if (!document.hidden) mostra("parado"); }, PARADO); }
