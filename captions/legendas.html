@@ -31,10 +31,10 @@
 <link rel="stylesheet" href="selo.css?v=2">
 <link rel="stylesheet" href="assets/css/captions.css?v=v2-1012b">
 <link rel="stylesheet" href="assets/css/contador.css?v=2">
-<link rel="stylesheet" href="assets/css/planos.css?v=r97-13">
+<link rel="stylesheet" href="assets/css/planos.css?v=r97-15">
 <link rel="stylesheet" href="assets/css/saida.css?v=1">
 <link rel="stylesheet" href="assets/css/audios.css?v=2">
-<script src="assets/js/config.js?v=r97-9"></script>
+<script src="assets/js/config.js?v=r97-15"></script>
 <script src="assets/js/captions.js?v=r97-9" defer></script>
 <script src="assets/js/saida.js?v=2" defer></script>
 <script src="assets/js/audios.js?v=2" defer></script>
@@ -249,8 +249,8 @@
       </div>
       <div class="ets" role="tablist" aria-label="As funções do Base Captions, na ordem">
         <div class="et-palco" aria-hidden="true">
-          <div class="et-quadro"><video class="et-v" data-v="cor" poster="assets/img/app/etapa-cor.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture data-recurso="cor-audio" hidden></video><video class="et-v" data-v="cortes" poster="assets/img/app/etapa-cortes.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video><video class="et-v" data-v="legendas" poster="assets/img/app/etapa-legendas.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video><video class="et-v" data-v="zoom" poster="assets/img/app/etapa-zoom.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
-            <span class="tres-zoom tz-cor" data-recurso="cor-audio" hidden data-tz-cor>Original</span><span class="tres-zoom tz-in">Zoom in</span><span class="tres-zoom tz-out">Zoom out</span>
+          <div class="et-quadro"><video class="et-v" data-v="cor" poster="assets/img/app/etapa-cor.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video><video class="et-v" data-v="legendas" poster="assets/img/app/etapa-legendas.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video><video class="et-v" data-v="zoom" poster="assets/img/app/etapa-zoom.jpg" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+            <span class="tres-zoom tz-cor" data-tz-cor>Original</span><span class="tres-zoom tz-in">Zoom in</span><span class="tres-zoom tz-out">Zoom out</span>
             <span class="et-barra"><i></i></span></div>
           <div class="tres-tl">
             <div class="tl-linha tl-txt"><em>T</em><div class="tl-pista"><i style="--x:2%;--w:13%"></i><i style="--x:17%;--w:10%"></i><i style="--x:30%;--w:15%"></i><i style="--x:48%;--w:9%"></i><i style="--x:60%;--w:14%"></i><i style="--x:77%;--w:11%"></i><i style="--x:90%;--w:8%"></i></div></div>
@@ -259,17 +259,11 @@
             <span class="tl-agulha"></span>
           </div>
         </div>
-        <button class="et" type="button" role="tab" id="et-cor" data-f="cor" aria-controls="ep-cor" aria-selected="false" tabindex="-1" data-recurso="cor-audio" hidden><span class="et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span class="et-c">Cor</span><span class="et-n">Correção de cor <i class="nat-mac">no Mac</i></span></button>
-        <div class="et-p" role="tabpanel" id="ep-cor" aria-labelledby="et-cor" data-recurso="cor-audio" hidden>
+        <button class="et" type="button" role="tab" id="et-cor" data-f="cor" aria-controls="ep-cor" aria-selected="false" tabindex="-1"><span class="et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span class="et-c">Cor</span><span class="et-n">Correção de cor <i class="nat-mac">no Mac</i></span></button>
+        <div class="et-p" role="tabpanel" id="ep-cor" aria-labelledby="et-cor">
           <h4>Correção de cor <i class="nat-mac">no Mac</i></h4>
           <p>Acerta a luz e a cor do seu vídeo. Este é o mesmo vídeo, antes e depois.</p>
-          <ul><li>Corrige a imagem sem você mexer em nenhum ajuste</li><li>Se quiser, aplica também um visual pronto</li><li>Por enquanto, só no Mac, com CapCut 10</li></ul>
-        </div>
-        <button class="et" type="button" role="tab" id="et-cortes" data-f="cortes" aria-controls="ep-cortes" aria-selected="false" tabindex="-1"><span class="et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.6"/><circle cx="6.5" cy="17.5" r="2.6"/><path d="M8.7 8L20 18M8.7 16L20 6"/></g></svg></span><span class="et-c">Decupagem</span><span class="et-n">Decupagem automática</span></button>
-        <div class="et-p" role="tabpanel" id="ep-cortes" aria-labelledby="et-cortes" hidden>
-          <h4>Decupagem automática</h4>
-          <p>Tira as pausas longas e mantém tudo o que você falou.</p>
-          <ul><li>Corte normal ou J-Cut, com áudio e imagem sincronizados</li><li>Repetiu a mesma frase? O app aponta e você decide se tira</li><li>Você revisa os cortes antes de enviar para o CapCut</li></ul>
+          <ul><li>Corrige a imagem sem você mexer em nenhum ajuste</li><li>Se quiser, aplica também um visual pronto</li><li>Chega na próxima atualização do app, para Mac com CapCut 10</li></ul>
         </div>
         <button class="et" type="button" role="tab" id="et-legendas" data-f="legendas" aria-controls="ep-legendas" aria-selected="false" tabindex="-1"><span class="et-ic"><svg aria-hidden="true"><use href="#i-texto"/></svg></span><span class="et-c">Legendas</span><span class="et-n">Legendas automáticas</span></button>
         <div class="et-p" role="tabpanel" id="ep-legendas" aria-labelledby="et-legendas" hidden>
@@ -559,11 +553,11 @@
       </div>
 
       <div class="of-col">
-        <div class="planos">
+        <div class="planos" id="card">
           <article class="rev-oferta of-preco plano plano-anual rv d1" aria-labelledby="pl-anual">
             <p class="pm-placa" data-so-anual>Acesso completo</p>
             <p class="pm-marca" data-so-anual><img src="assets/img/bc/icone.svg" alt="" width="52" height="52"><b>Base <em>Captions</em></b></p>
-            <p class="plano-tempo" id="pl-anual"><b>12</b><span>meses <br>de acesso</span></p>
+            <p class="plano-tempo" id="pl-anual"><b>1</b><span>ano <br>de acesso</span></p>
             <p class="rev-por"><span>12x de R$</span><b>9,97</b></p>
             <p class="of-pg">ou R$ <span data-preco="anual">97</span> à vista</p>
             <ul class="plano-l">
@@ -571,7 +565,7 @@
               <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Bônus, aulas, atualizações e suporte</span></li>
               <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Pagamento único: nada é cobrado sozinho depois</span></li>
             </ul>
-            <a class="btn btn-xl" data-checkout="anual" data-cta="oferta" href="#oferta"><svg aria-hidden="true"><use href="#i-carrinho"/></svg><span data-so-anual>Quero o Base Captions</span><span data-com-vitalicio hidden>Quero 12 meses</span></a>
+            <a class="btn btn-xl" data-checkout="anual" data-cta="oferta" href="#oferta"><svg aria-hidden="true"><use href="#i-carrinho"/></svg><span data-so-anual>Quero o Base Captions</span><span data-com-vitalicio hidden>Quero 1 ano</span></a>
             <p class="pm-gar" data-so-anual><svg aria-hidden="true"><use href="#i-cadeado"/></svg><span>Garantia de <span data-garantia>7</span> dias</span></p>
           </article>
           <article class="rev-oferta of-preco plano plano-vital rv d2" aria-labelledby="pl-vital" data-com-vitalicio hidden>
@@ -610,7 +604,7 @@
     <div class="faq-lista">
       <details class="rv"><summary>É pra computador ou celular?</summary><p>Computador. O Base Captions é para o CapCut no computador, no Windows ou no Mac. Ele não funciona no CapCut do celular.</p></details>
       <div id="faqSegunda"></div>
-      <details class="rv"><summary>Por quanto tempo terei acesso ao Base Captions?</summary><p><span data-so-anual>Por 12 meses, a partir da confirmação da compra. O pagamento é único: não tem mensalidade e nada é cobrado sozinho depois.</span><span data-com-vitalicio hidden>Depende do que você escolher. No de R$ <span data-preco="anual">97</span>, por 12 meses a partir da compra. No de R$ <span data-preco="vitalicio">197</span>, o acesso é vitalício: não tem data de vencimento enquanto o Base Captions estiver em operação. Os dois são pagamento único, sem mensalidade.</span></p></details>
+      <details class="rv"><summary>Por quanto tempo terei acesso ao Base Captions?</summary><p><span data-so-anual>Por 1 ano, a partir da confirmação da compra. O pagamento é único: não tem mensalidade e nada é cobrado sozinho depois.</span><span data-com-vitalicio hidden>Depende do que você escolher. No de R$ <span data-preco="anual">97</span>, por 1 ano a partir da compra. No de R$ <span data-preco="vitalicio">197</span>, o acesso é vitalício: não tem data de vencimento enquanto o Base Captions estiver em operação. Os dois são pagamento único, sem mensalidade.</span></p></details>
       <details class="rv" data-com-vitalicio hidden><summary>O vitalício tem algum recurso a mais?</summary><p>Não. Os recursos são os mesmos. O que muda é o tempo de acesso ao Base Captions. Os bônus CaseUp e ChronoCut têm 1 ano de acesso nas duas opções.</p></details>
       <details class="rv"><summary>Ele também corta o vídeo?</summary><p>Se você ligar a decupagem automática, ele tira as pausas longas e mostra as frases repetidas para você decidir o que sai. Ele não tira vícios de fala nem escolhe a melhor tomada por você.</p></details>
       <details class="rv" data-recurso="cor-audio" hidden><summary>Todos os recursos funcionam no Windows?</summary><p>Legendas, decupagem, zoom, efeito sonoro e projeto editável funcionam no Windows e no Mac. Correção de cor e tratamento de áudio, por enquanto, só no Mac.</p></details>
@@ -638,7 +632,7 @@
     <h2 class="h-final rv d1">No próximo vídeo, você pode passar uma hora fazendo legenda. <em>Ou clicar uma vez</em> e ir direto para a parte boa da edição.</h2>
     <div class="final-cta rv d3">
       <a class="btn btn-xl" data-checkout="anual" data-escolhe data-cta="final" href="#oferta"><svg aria-hidden="true"><use href="#i-carrinho"/></svg><span data-so-anual>Quero o Base Captions</span><span data-com-vitalicio hidden>Escolher meu acesso</span></a>
-      <p class="cta-nota"><span data-so-anual>R$ <span data-preco="anual">97</span> por 12 meses</span><span data-com-vitalicio hidden>R$ <span data-preco="anual">97</span> por 12 meses ou R$ <span data-preco="vitalicio">197</span> vitalício</span> · pagamento único · Compra segura pela Greenn</p>
+      <p class="cta-nota"><span data-so-anual>R$ <span data-preco="anual">97</span> por 1 ano</span><span data-com-vitalicio hidden>R$ <span data-preco="anual">97</span> por 1 ano ou R$ <span data-preco="vitalicio">197</span> vitalício</span> · pagamento único · Compra segura pela Greenn</p>
     </div>
   </div>
 </section>
@@ -660,7 +654,7 @@
 
 <!-- ====================================================================== BARRA FIXA (celular) -->
 <div class="barra" data-barra aria-hidden="true">
-  <a class="btn btn-barra" data-checkout="anual" data-escolhe data-cta="barra" href="#oferta" tabindex="-1"><span>Ver a oferta</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+  <a class="btn btn-barra" data-cta="barra" href="#card" tabindex="-1"><span>Ver a oferta</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
   <p class="barra-ct">Base Captions · CapCut Desktop</p>
 </div>
 

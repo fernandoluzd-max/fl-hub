@@ -6,7 +6,7 @@ window.PACK_CONFIG = {
   // AS DUAS OPÇÕES. Preço só com o número, sem "R$". Os botões de compra passam antes pelo aviso "só computador".
   // vitalicio.ativo: false = a página mostra só os 12 meses.
   PLANOS: {
-    anual:     { nome: "12 meses",  preco: "97",  url: "https://payfast.greenn.com.br/203539/offer/UcqxKE?ch_id=145200" },
+    anual:     { nome: "1 ano",  preco: "97",  url: "https://payfast.greenn.com.br/203539/offer/UcqxKE?ch_id=145200" },
     vitalicio: { nome: "Vitalício", preco: "197", ativo: false, url: "https://payfast.greenn.com.br/203539/offer/nJmxw4?ch_id=145200" }
   },
 
@@ -59,7 +59,7 @@ window.PACK_CONFIG = {
   VIDEO_COM_PACK: "assets/video/com-pack.mp4",
   // Bloco "Já vem dentro do app": um trecho da demonstração do Fernando por etapa.
   // Na cor, até VIDEO_COR_TROCA (segundos) é o original; depois, com a correção.
-  VIDEOS_ETAPAS: { cor: "assets/video/demo-cor.mp4", cortes: "assets/video/demo-cortes.mp4", legendas: "assets/video/demo-legenda.mp4", zoom: "assets/video/demo-zoom.mp4" },
+  VIDEOS_ETAPAS: { cor: "assets/video/demo-cor.mp4", legendas: "assets/video/demo-legenda.mp4", zoom: "assets/video/demo-zoom.mp4" },
   VIDEO_COR_TROCA: 3,
 
   // OS 15 ESTILOS DO APP. img = capa neutra do app (cartões pequenos); poster/video = o estilo aplicado no vídeo do Fernando pelo motor do app.

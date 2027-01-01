@@ -72,7 +72,7 @@
 .plano-nota b{color:var(--branco)}
 
 /* ---- "Já vem dentro do app": cor, decupagem, legendas e zoom, em sequência ---- */
-.ets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;text-align:left}
+.ets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;text-align:left}
 .ets:not(:has(#et-cor)){grid-template-columns:repeat(3,minmax(0,1fr))}
 .et{grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 0;color:var(--muted);font-size:13px;font-weight:700;line-height:1.2;-webkit-tap-highlight-color:transparent}
 .et-n{display:none}
@@ -201,3 +201,7 @@
 .pm-gar svg{flex:none;width:15px;height:15px;color:var(--acc)}
 @media (max-width:359px){.of .plano-anual:has(.pm-placa){padding-inline:18px}.plano-anual:has(.pm-placa) .rev-por span{font-size:19px}.plano-anual:has(.pm-placa) .rev-por b{font-size:76px}.of .plano-anual:has(.pm-placa) .btn{font-size:14.5px;padding-inline:12px}}
 @media (prefers-reduced-motion:reduce){.plano-anual:has(.pm-placa)::before,.plano-anual:has(.pm-placa) .btn::after{animation:none}}
+/* bloco com três etapas (cor, legendas, zoom): a linha do tempo não mostra pausas para cortar */
+.tres[data-m="cor"] .tl-clipes .s{flex-grow:0;opacity:0;margin:0 -1px;animation:none}
+@media (max-width:389px){.of .plano-anual:has(.pm-placa) .btn{font-size:16px;padding-inline:12px}}
+@media (max-width:359px){.of .plano-anual:has(.pm-placa) .btn{font-size:14.5px}}
