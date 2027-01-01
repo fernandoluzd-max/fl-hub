@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Base FL</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0D0F0E">
 <link rel="icon" href="/favicon.png">
 <!-- A campanha de Natal 2026 terminou em 31/12. Links antigos levam para /captions/, com as UTMs que já vinham. -->
-<script>location.replace("/captions/" + location.search);</script>
+<script>
+/* só parâmetros de campanha seguem adiante; códigos pessoais do link (?t=...) ficam para trás */
+(function () {
+  var q = new URLSearchParams(location.search), d = new URLSearchParams();
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "src", "sck"].forEach(function (k) { var v = q.get(k); if (v) d.set(k, v); });
+  var s = d.toString(); location.replace("/captions/" + (s ? "?" + s : ""));
+})();
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=/captions/"></noscript>
 <style>html,body{margin:0;height:100%;background:#0D0F0E;color:#F4F0E4;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}a{color:#FFE14D}</style>
 </head>
