@@ -2,7 +2,7 @@
 /* faixa em looping do topo (o mecanismo é o da captions.css; planos.css zera a altura na página atual) */
 html:root{--fh:32px}
 @media (min-width:900px){html:root{--fh:36px}}
-@media (prefers-reduced-motion:reduce){.fl-trilho{animation:none}}
+@media (prefers-reduced-motion:reduce){.fl-trilho{animation:flAnda 60s linear infinite}}   /* "Reduzir movimento" no celular: anda mais devagar, não para */
 /* aviso de compatibilidade, junto dos botões de compra */
 .so-pc{display:flex;gap:12px;align-items:center;max-width:440px;margin:18px auto 0;padding:13px 16px;border:1px solid rgba(255,225,77,.38);border-radius:14px;background:rgba(255,225,77,.07);font-size:14.5px;line-height:1.42;color:var(--prata);text-align:left}
 .so-pc svg{flex:none;width:24px;height:24px;color:var(--acc)}
