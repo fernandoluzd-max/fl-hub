@@ -329,9 +329,9 @@
         "esse de 97",
         "o de 97"
       ],
-      "o_que_e": "App para Mac e Windows. A pessoa escolhe o video, o app transcreve a fala e cria um projeto no CapCut Desktop com as legendas ja no estilo escolhido (8 estilos). Na etapa Extras ele tambem corta as pausas de silencio (Corte Normal ou J-Cut) e faz zoom dinamico. Depois abre no CapCut e edita como qualquer projeto.",
+      "o_que_e": "App para Mac e Windows. A pessoa escolhe o video, o app transcreve a fala e cria um projeto no CapCut Desktop com as legendas ja no estilo escolhido (15 estilos). Na etapa Extras ele tambem corta as pausas de silencio (Corte Normal ou J-Cut) e faz zoom dinamico. Depois abre no CapCut e edita como qualquer projeto.",
       "inclui": [
-        "8 estilos de legenda",
+        "15 estilos de legenda",
         "ajuste de fonte, tamanho, altura, largura e caracteres por bloco",
         "correção do texto antes de gerar",
         "projeto editável no CapCut Desktop",
@@ -411,102 +411,33 @@
         },
         {
           "q": "Quantos estilos de legenda vêm?",
-          "a": "8 estilos de legenda. Em todos dá para ajustar fonte, tamanho, cor e posição, e editar o texto antes de gerar."
+          "a": "15 estilos de legenda, e todo mês sai atualização com novidade. Em todos dá para ajustar fonte, tamanho, cor e posição, e editar o texto antes de gerar."
         },
         {
           "q": "Dá para adicionar estilos meus ou de fora?",
-          "a": "Não. Os 8 estilos são os do app. Dá para ajustar fonte, tamanho, cor e posição e editar no CapCut depois. Os Títulos Dinâmicos são outro produto e não entram dentro do Base Captions."
+          "a": "Não. Os 15 estilos são os do app. Dá para ajustar fonte, tamanho, cor e posição e editar no CapCut depois. Os Títulos Dinâmicos são outro produto e não entram dentro do Base Captions."
         },
         {
           "q": "Tem teste grátis?",
           "a": "Não tem teste grátis. Na página do Base Captions tem o app funcionando em vídeo, com os estilos aplicados, e a compra tem garantia de 7 dias."
+        },
+        {
+          "q": "Mas não era R$ 47?",
+          "a": "Era R$ 47 no preço de lançamento, até 31 de dezembro. Desde 1º de janeiro o valor é R$ 97 à vista ou 12x de R$ 9,97, com 1 ano de acesso."
+        },
+        {
+          "q": "Tem promoção, oferta ou cupom?",
+          "a": "Agora não tem nenhuma oferta ativa. O valor é R$ 97 à vista ou 12x de R$ 9,97, com 1 ano de acesso."
         }
       ],
       "onde_encontrar": "É uma ferramenta do Base FL com programa próprio. Quem comprou baixa pelo link de instalação do Base Captions ou pelo aplicativo Base FL (aviso no topo e cartão em 'Ferramentas novas', versão 0.10.32 ou mais nova) e entra com o mesmo e-mail da compra.",
-      "atualizar": "Quem já tinha o Base Captions não recebe aviso de atualização (a versão continua 1.0.0). Para esses, a resposta é sempre: baixar o link do instalador e instalar por cima, sem desinstalar. Em 18/11/2026 foi publicada a versão final (que continua com o número 1.0.0): todo download novo já é a versão corrigida. Priorize a página oficial de download e use o link direto só quando precisar resolver um problema específico.",
+      "atualizar": "A versão atual é a 1.0.26. Quando sai uma versão nova, o próprio app avisa: aparece o botão de atualizar dentro do Base Captions. Se o aviso não aparecer (versões bem antigas), é só baixar o instalador atual na página oficial https://basefl.com/captions/obrigado/ e instalar por cima, sem desinstalar e sem limpar nada.",
       "instalar_windows": "https://basefl.com/captions/obrigado/",
       "instalar_windows_zip": "https://basefl.com/captions/obrigado/",
       "instalar_mac": "https://basefl.com/captions/obrigado/",
-      "instalar_mac_intel": "https://basefl.com/captions/obrigado/"
-    },
-    "blackfriday": {
-      "nome": "Black Friday Base FL 2026 (Complete sua Base FL)",
-      "apelidos": [
-        "black friday",
-        "black",
-        "blackfriday",
-        "black fraude",
-        "bf",
-        "complete sua base",
-        "completar minha base",
-        "completar a minha base",
-        "oferta de aluno",
-        "condicao de aluno",
-        "condição de aluno",
-        "oferta exclusiva",
-        "promocao",
-        "promoção",
-        "oferta personalizada",
-        "minha oferta",
-        "ultimo dia",
-        "últimos dias"
-      ],
-      "tipo": "Oferta exclusiva para alunos que já têm o Base Captions",
-      "venda": "Oferta especial só para alunos. O valor depende de quantos produtos da Base FL a pessoa já comprou: cada aluno tem uma oferta diferente, e quanto mais produtos ela já tem, maior o desconto. Termina hoje, segunda 30/11/2026, às 23h59 (horário de Brasília). O valor exato aparece para cada aluno dentro do app Base FL, no card Black Friday.",
-      "o_que_e": "Condição exclusiva para quem já é aluno e tem o Base Captions na conta: completa a Base FL com os produtos que a pessoa AINDA NÃO tem (Efeitos Sonoros, Base FL Assets, LUTs, Mood e Kit Freelancer), com acesso vitalício, num pagamento único. A pessoa não paga de novo pelo que já tem.",
-      "quem_pode": "Só quem tem o Base Captions ativo na conta (o mesmo e-mail do app). Quem não tem o Base Captions não tem esta condição. Quem já tem o Mood ou alguma ferramenta do Kit Freelancer não entra nas faixas automáticas: nesse caso, a equipe precisa ver (abra chamado). Quem já tem tudo não tem oferta (não há o que completar).",
-      "titulos_dinamicos": "Os Títulos Dinâmicos NÃO fazem parte desta oferta e não mudam o preço. Quem não tem os Títulos continua sem eles depois desta compra; eles são vendidos à parte.",
-      "vitalicio": "Tudo o que entra nesta compra fica vitalício, com as atualizações dessas ferramentas. O que a pessoa já tinha continua no prazo da compra original (o Base Captions segue com 12 meses a partir da compra dele; esta oferta NÃO torna o Base Captions vitalício).",
-      "kit_freelancer_inclui": "Gerador de Briefing, Quanto Cobrar?, Gerador de Contrato e Base Demandas.",
-      "onde_ver_a_oferta": "Dentro do app Base FL, no card Black Friday (na lateral). Todo aluno com o Base Captions vê ali a oferta dele, com o que já tem, o que entra e o valor. O link da oferta NÃO é enviado pelo WhatsApp: se pedirem o link, diga com naturalidade que infelizmente não consegue passar o link por aqui, porque é uma oferta especial de aluno, e que ela está dentro do app Base FL, no card Black Friday.",
-      "prazo": "Termina segunda-feira, 30/11/2026, às 23h59 (horário de Brasília). Depois disso, a condição não volta com esse preço. Pix ou boleto gerado ANTES do prazo e pago depois continua valendo.",
-      "pagamento": "Pela Greenn, no checkout que abre pelo botão da página pessoal. As formas de pagamento e parcelas aparecem no próprio checkout (não prometa parcelas).",
-      "liberacao": "Automática depois do pagamento aprovado: os produtos novos aparecem na mesma conta (mesmo e-mail do app Base FL), vitalícios. Pix aprova em minutos; cartão na hora. Se a pessoa pagou com outro e-mail, o sistema tenta achar a conta pelo telefone; se não achar, a equipe libera à mão (abra chamado).",
-      "reembolso": "Garantia de 7 dias, como qualquer compra. O reembolso tira só o que esta compra liberou; o que a pessoa já tinha antes continua.",
-      "faq": [
-        {
-          "q": "Como funciona a Black Friday?",
-          "a": "É uma oferta especial só pra quem já é aluno, e termina hoje às 23h59. O valor depende de quantos produtos da Base FL tu já comprou: cada aluno tem uma oferta diferente, e quanto mais produtos tu já tem, maior o desconto. Tua oferta tá no app Base FL, no card Black Friday."
-        },
-        {
-          "q": "Me manda o link",
-          "a": "Infelizmente não consigo te passar o link por aqui, porque é uma oferta especial de aluno. Ela tá dentro do app Base FL, no card Black Friday: é só abrir o app que tu vê a tua."
-        },
-        {
-          "q": "Quanto fica para mim?",
-          "a": "Depende de quantos produtos da Base FL tu já tem: quanto mais tu já comprou, maior o desconto. O teu valor exato aparece no app Base FL, no card Black Friday."
-        },
-        {
-          "q": "Já tenho alguns produtos, vou pagar de novo por eles?",
-          "a": "Não. Entra só o que tu ainda não tem."
-        },
-        {
-          "q": "É vitalício?",
-          "a": "Sim: tudo o que entra nesta compra é vitalício. O que tu já tinha segue no prazo da compra original."
-        },
-        {
-          "q": "Vem com os Títulos Dinâmicos?",
-          "a": "Não. Os Títulos são vendidos à parte e não fazem parte desta oferta."
-        },
-        {
-          "q": "Até quando vai?",
-          "a": "Até hoje, segunda, 30/11, às 23h59 (horário de Brasília)."
-        },
-        {
-          "q": "Não achei o card Black Friday",
-          "a": "Abre o app Base FL com o e-mail da compra do Base Captions e olha na lateral o card Black Friday. Se não aparecer, me fala que a equipe confere."
-        },
-        {
-          "q": "Comprei e não apareceu",
-          "a": "A liberação é automática na mesma conta do app. Fecha e abre o app Base FL de novo. Se pagou com outro e-mail ou não apareceu em alguns minutos, a equipe libera."
-        },
-        {
-          "q": "Não sou aluno / nunca comprei nada. Tem promoção pra mim?",
-          "a": "Aguarda só um pouquinho que o Fernando vai te atender diretamente e explicar como funciona pra ti."
-        }
-      ],
-      "como_falar_do_preco": "NÃO cite valores nem faixa de preço. Explique a regra: a oferta é exclusiva de aluno, o valor depende de quantos produtos da Base FL a pessoa já comprou, cada aluno tem uma oferta diferente e quanto mais produtos já tem, maior o desconto. O valor dela aparece no app Base FL, no card Black Friday.",
-      "quem_nao_e_aluno": "Quem nunca comprou nada da Base FL (não é aluno) e pergunta se tem promoção ou Black Friday para ele: NÃO ofereça nada nem cite valores. Diga para aguardar, que o Fernando vai atender diretamente e explicar como funciona, e deixe anotado para a equipe."
+      "instalar_mac_intel": "https://basefl.com/captions/obrigado/",
+      "novidades_de_estilos": "Hoje são 15 estilos de legenda, e todo mês sai atualização com novidade. Não prometa data nem quantidade.",
+      "preco_antigo": "Se a pessoa disser que viu ou que era R$ 47: era R$ 47 no preço de lançamento, até 31 de dezembro de 2026. Desde 1º de janeiro de 2027 o valor é R$ 97 à vista ou 12x de R$ 9,97 no cartão, com 1 ano de acesso. Não dá para comprar pelo preço antigo."
     }
   },
   "problemas": [
@@ -1410,7 +1341,7 @@
         "Windows: https://basefl.com/captions/obrigado/ (se o antivírus bloquear, o compactado .zip: https://basefl.com/captions/obrigado/).",
         "Mac com chip Apple (M1, M2, M3...): https://basefl.com/captions/obrigado/",
         "Mac Intel (precisa de macOS 12 ou mais novo): https://basefl.com/captions/obrigado/",
-        "Quem já tinha o Base Captions NÃO recebe aviso de atualização (a versão continua 1.0.0): baixe o instalador atual e instale por cima, sem desinstalar e sem limpar nada.",
+        "Quem já tem o Base Captions: quando sai versão nova, o próprio app avisa com o botão de atualizar. Se o aviso não aparecer, baixe o instalador atual e instale por cima, sem desinstalar e sem limpar nada.",
         "Windows com o aviso \"O Windows protegeu o computador\": Mais informações > Executar assim mesmo (normal: o app ainda não tem certificado de assinatura)."
       ],
       "escalar_quando": "O instalador não baixa ou não abre mesmo seguindo os passos."
@@ -1535,6 +1466,7 @@
   ],
   "politicas_do_atendimento": [
     "PREÇO ATUAL do Base Captions desde 01/01/2027: R$ 97 à vista ou 12x de R$ 9,97, 1 ano de acesso. O preço de R$ 47 acabou em 31/12/2026: se qualquer outro trecho das instruções disser R$ 47 para o Base Captions, está desatualizado, use R$ 97. Os Títulos Dinâmicos continuam a R$ 47.",
+    "OFERTAS: nenhuma oferta está ativa. A Black Friday e a oferta de Natal já acabaram, e não há promoção nem cupom rodando. Se perguntarem, diga isso com naturalidade e passe o valor normal do produto. Não prometa oferta futura.",
     "Nunca peça senha, código de verificação, dados de cartão ou documento. Só o e-mail da compra quando precisar conferir.",
     "Nunca diga que liberou acesso, fez reembolso, trocou e-mail ou conferiu pagamento sem uma confirmação do sistema. Quando depender de pessoa, encaminhe para a equipe.",
     "Reembolso: a garantia de 7 dias é um direito, nunca dificulte. Pergunte o motivo uma vez e tente resolver uma vez quando a base tiver a solução; se a pessoa confirmar que quer, encaminhe para a equipe sem questionar mais.",
