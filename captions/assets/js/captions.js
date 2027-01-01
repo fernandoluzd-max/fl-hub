@@ -64,7 +64,10 @@
     if (!v) { v = "v" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); try { localStorage.setItem("fl_vis", v); } catch (e) {} }
     return v;
   }
+  // só o site no ar grava números; prévia, localhost e arquivo aberto no computador não gravam nada
+  var NO_AR = /(^|\.)basefl\.com$/.test(location.hostname);
   function registra(tipo) {
+    if (!NO_AR) return;
     try {
       fetch(RPC_VISITA, { method: "POST", keepalive: true, headers: { apikey: CHAVE_VISITA, "Content-Type": "application/json" },
         body: JSON.stringify({ p_tipo: tipo, p_visitante: visitante(), p_src: UTM.utm_source || "direto", p_med: UTM.utm_medium || "", p_camp: UTM.utm_campaign || "", p_cont: UTM.utm_content || "" }) }).catch(function () {});
@@ -78,9 +81,32 @@
     try { if (typeof window.fbq === "function") window.fbq("trackCustom", nome, extra || {}); } catch (e) {}
   }
 
+  /* ---------- 1b. Medição nova: aparelho, opção escolhida e onde a pessoa para. Só números, sem dado pessoal.
+     Depende da função captions_mede no Supabase; enquanto MEDICAO_NOVA for false, não envia nada. ---------- */
+  var RPC_MEDE = "https://otlaexuqyavpzxwzcsfo.supabase.co/rest/v1/rpc/captions_mede", medidos = {};
+  function aparelho() {
+    var ua = navigator.userAgent || "", toque = navigator.maxTouchPoints > 1;
+    if (/iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && toque) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "tablet";
+    if (/iPhone|iPod|Android|Mobile/i.test(ua)) return "celular";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/Macintosh/i.test(ua)) return "mac";
+    return "outro";
+  }
+  function mede(tipo, plano) {
+    var ch = tipo + "|" + (plano || ""); if (medidos[ch]) return; medidos[ch] = 1;      // uma vez por página aberta
+    if (!CFG.MEDICAO_NOVA || !NO_AR) return;
+    try {
+      fetch(RPC_MEDE, { method: "POST", keepalive: true, headers: { apikey: CHAVE_VISITA, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_tipo: tipo, p_visitante: visitante(), p_aparelho: aparelho(), p_plano: plano || null, p_src: UTM.utm_source || "direto", p_med: UTM.utm_medium || "", p_camp: UTM.utm_campaign || "", p_cont: UTM.utm_content || "" }) }).catch(function () {});
+    } catch (e) {}
+  }
+  window.BCMede = mede;
+
   /* ---------- 2. Configuração: checkout (com UTMs), preço, quantidade, garantia, FAQ, links ---------- */
-  function checkoutHref() {
-    var url = CFG.CHECKOUT_URL || "#";
+  var PL = CFG.PLANOS || {}, COM_VITALICIO = !!(PL.vitalicio && PL.vitalicio.ativo);
+  window.BCPlano = function (id) { var p = PL[id]; return p ? "Base Captions · " + p.nome + " · R$ " + p.preco : ""; };
+  function checkoutHref(id) {
+    var url = (PL[id] || PL.anual || {}).url || "#";
     if (!/^https?:/i.test(url)) return "#oferta";
     try {
       var u = new URL(url), inc = new URLSearchParams(location.search);
@@ -90,17 +116,30 @@
       if (!u.searchParams.has("utm_medium")) u.searchParams.set("utm_medium", de);
       if (!u.searchParams.has("utm_campaign")) u.searchParams.set("utm_campaign", "legendas");
       if (!u.searchParams.has("src")) u.searchParams.set("src", "basefl-" + de);
+      if (!u.searchParams.has("fl_vis")) u.searchParams.set("fl_vis", visitante());      // liga a venda à visita (código aleatório, sem dado pessoal)
       return u.toString();
     } catch (e) { return url; }
   }
   function config() {
-    var href = checkoutHref();
+    // o que aparece: com ou sem o vitalício, com ou sem cor e áudio (config.js)
+    $$("[data-com-vitalicio]").forEach(function (el) { if (COM_VITALICIO) el.hidden = false; else el.remove(); });
+    $$("[data-so-anual]").forEach(function (el) { if (COM_VITALICIO) el.remove(); });
+    $$('[data-recurso="cor-audio"]').forEach(function (el) { if (CFG.COR_E_AUDIO) el.hidden = false; else el.remove(); });
+    var of = $("[data-of]"); if (of) of.classList.toggle("dois", COM_VITALICIO);
     // os botões de compra guardam o checkout em data-destino: o aviso "só computador" abre antes e depois segue para lá
     $$("[data-checkout]").forEach(function (a) {
+      if (COM_VITALICIO && a.hasAttribute("data-escolhe")) {                       // com duas opções, estes botões levam até elas
+        a.removeAttribute("data-checkout"); a.setAttribute("href", "#oferta");
+        a.addEventListener("click", function () { evento("cta_escolher", { posicao: a.getAttribute("data-cta") }); });
+        return;
+      }
+      var id = a.getAttribute("data-checkout"), href = checkoutHref(id), plano = PL[id] || {};
       if (/^https?:/i.test(href)) { a.setAttribute("data-destino", href); a.setAttribute("href", "#oferta"); } else a.setAttribute("href", href);
-      a.addEventListener("click", function () { evento("cta_checkout", { posicao: a.getAttribute("data-cta") }); registra("checkout"); });
+      a.setAttribute("data-valor", String(plano.preco || "").replace(",", "."));
+      a.addEventListener("click", function () { evento("cta_checkout", { posicao: a.getAttribute("data-cta"), plano: id }); registra("checkout"); mede("checkout", id); });
     });
-    if (CFG.PRECO) $$("[data-preco]").forEach(function (el) { el.textContent = CFG.PRECO; });
+    $$("[data-preco]").forEach(function (el) { var p = PL[el.getAttribute("data-preco")]; if (p) el.textContent = p.preco; });
+    $$("[data-n-estilos]").forEach(function (el) { el.textContent = (CFG.ESTILOS || []).length; });
     if (CFG.QUANTIDADE_DE_PRESETS) $$("[data-qtd]").forEach(function (el) { el.textContent = CFG.QUANTIDADE_DE_PRESETS; });
     if (CFG.QUANTIDADE_EXATA) $$("[data-mais]").forEach(function (el) { el.remove(); });
     var gar = $("#garantia");
@@ -118,40 +157,6 @@
     });
     $$('[data-link="instagram"]').forEach(function (a) { if (CFG.LINK_INSTAGRAM) a.href = CFG.LINK_INSTAGRAM; });
     $$('[data-link="suporte"]').forEach(function (a) { if (CFG.LINK_SUPORTE) a.href = CFG.LINK_SUPORTE; });
-  }
-
-  /* ---------- 2b. Faixa de lançamento, fixa no topo: um trilho com o texto repetido, andando com transform (sem saltos no loop) ---------- */
-  function faixa() {
-    var f = $("[data-faixa]"), esp = $("[data-faixa-espaco]"), tr = $("[data-faixa-trilho]"); if (!f || !tr) return;
-    if (CFG.FAIXA_ATIVA === false) { f.remove(); if (esp) esp.remove(); html.style.setProperty("--fh", "0px"); return; }
-    var preco = String(CFG.PRECO || "67").replace(".", ",");
-    var itens = ['<span class="fl-i fl-forte"><i class="fl-ponto"></i>Oferta de lançamento</span>',
-      '<span class="fl-i">Base Captions por <b>R$ ' + preco + '</b> à vista</span>'];
-    if (CFG.FAIXA_PARCELAS) itens.push('<span class="fl-i fl-fraco">' + CFG.FAIXA_PARCELAS + "</span>");
-    itens.push(CFG.FAIXA_TEMPO_LIMITADO ? '<span class="fl-i">Condição especial por tempo limitado</span>' : '<span class="fl-i">Condição especial de lançamento</span>');
-    var sep = '<span class="fl-sep" aria-hidden="true"></span>', seq = itens.join(sep) + sep;
-    f.setAttribute("aria-label", "Oferta de lançamento: Base Captions por R$ " + preco + " à vista" + (CFG.FAIXA_PARCELAS ? ", " + CFG.FAIXA_PARCELAS : "") + (CFG.FAIXA_TEMPO_LIMITADO ? ". Condição especial por tempo limitado." : "."));
-    function monta() {
-      tr.innerHTML = '<div class="fl-grupo">' + seq + "</div>";
-      var g = tr.firstChild, n = 1, alvo = Math.max(window.innerWidth, 640) + 40;
-      while (g.scrollWidth < alvo && n < 8) { g.insertAdjacentHTML("beforeend", seq); n++; }   // um grupo sempre mais largo que a tela
-      tr.appendChild(g.cloneNode(true));                                                        // duas cópias iguais: anda 50% e volta sem salto
-      dur = Math.max(20, Math.round((g.scrollWidth || 1600) / 42)) * (calmoG ? 1.4 : 1);   // ~42 px por segundo (mais calmo com movimento reduzido)
-      tr.style.setProperty("--fdur", dur + "s"); tr.style.animationDuration = dur + "s";   // valor direto: o Safari não aceita bem calc() na duração
-      if (anim && anim.effect && anim.effect.updateTiming) anim.effect.updateTiming({ duration: dur * 1000 });
-    }
-    var dur = 40, anim = null;
-    monta();
-    // plano B: se em 1,5 s o trilho não saiu do lugar (navegador que ignora a animação CSS), anima pelo JavaScript
-    setTimeout(function () {
-      var m = getComputedStyle(tr).transform;
-      if (anim || !tr.animate || (m && m !== "none" && !/^matrix\(1, 0, 0, 1, 0, 0\)$/.test(m))) return;
-      tr.style.animation = "none";
-      anim = tr.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }], { duration: dur * 1000, iterations: Infinity });
-      evento("faixa_plano_b");
-    }, 1500);
-    var larg = window.innerWidth;
-    window.addEventListener("resize", function () { if (Math.abs(window.innerWidth - larg) > 80) { larg = window.innerWidth; monta(); } });
   }
 
   /* ---------- 3. Botões que levam a uma parte da página (com correção, porque a página muda de altura ao rolar) ---------- */
@@ -193,7 +198,7 @@
     var lista = $("[data-ev-lista]", box), quadro = $("[data-ev-quadro]", box), nome = $("[data-ev-nome]", box), num = $("[data-ev-num]", box), barra = $("[data-ev-barra]", box);
     var i = 0, timer = null, auto = true, visivel = false, camadas = [], token = 0, adiado = null, falhas = {};
     var primeira = $(".ev-capa", quadro); var lang = "pt";
-    function src(e, tipo) { return lang === "en" && e[tipo + "En"] ? e[tipo + "En"] : (e[tipo] || e.img); }          /* PT por padrão; EN usa a mesma amostra em inglês (se faltar, cai no PT) */
+    function src(e, tipo) { var suf = lang === "en" ? "En" : lang === "es" ? "Es" : ""; return e[tipo + suf] || e[tipo] || e.img; }          /* PT por padrão; EN e ES usam a mesma amostra traduzida (se faltar, cai no PT) */
     E.forEach(function (e, k) {
       var im = k === 0 ? primeira : document.createElement("div");
       if (k) {
@@ -312,49 +317,58 @@
   }
 
   /* ---------- 6. As três funções (legendas, cortes, zoom): passa sozinho até a pessoa tocar ---------- */
-  function tres() {
+  function tres() {          // "Já vem dentro do app": cor, decupagem, legendas e zoom, na ordem em que o vídeo fica pronto
     var box = $("[data-tres]"); if (!box) return;
-    var abas = $$("[role=tab]", box), paineis = $$(".tres-p", box), v = $(".tres-vid", box), i = 0, timer = null, volta = null, auto = true, visivel = false, DUR = 6500;
+    var abas = $$(".et", box), paineis = $$(".et-p", box), quadro = $(".et-quadro", box), tz = $("[data-tz-cor]", box), URLS = CFG.VIDEOS_ETAPAS || {};
+    var i = 0, timer = null, volta = null, auto = true, visivel = false, naTela = false, marca = 0, DUR = 6500;
+    function id(n) { return abas[n].getAttribute("data-f"); }
+    function video(n) { return $('.et-v[data-v="' + id(n) + '"]', box); }
+    $$(".et-v", box).forEach(function (v) { v.muted = true; v.defaultMuted = true; v.setAttribute("webkit-playsinline", ""); });
+    function carrega(n) { var v = video(n), u = URLS[id(n)]; if (v && u && !v.getAttribute("src")) { v.preload = "auto"; v.src = u; } return v; }
+    function toca(doInicio) {
+      cancelAnimationFrame(marca);
+      var v = video(i);
+      $$(".et-v", box).forEach(function (x) { if (x !== v) x.pause(); });
+      if (!v) return;
+      if (!naTela || document.hidden) { v.pause(); return; }
+      carrega(i);
+      if (doInicio) try { v.currentTime = 0; } catch (e) {}
+      var q = v.play(); if (q && q.catch) q.catch(function () { if (!v.error && video(i) === v) destrava(v, function () { return naTela && video(i) === v; }); });
+      if (id(i) === "cor" && tz) (function segue() {                              // a etiqueta acompanha o tempo do vídeo
+        var depois = v.currentTime >= CFG.VIDEO_COR_TROCA, t = depois ? "Com correção" : "Original";
+        if (tz.textContent !== t) tz.textContent = t;
+        tz.classList.toggle("on", depois); box.classList.toggle("com-cor", depois);
+        marca = requestAnimationFrame(segue);
+      })();
+    }
     function vai(k, manual) {
-      i = (k + 3) % 3;
-      box.removeAttribute("data-m"); void box.offsetWidth; box.setAttribute("data-m", i);
-      abas.forEach(function (b, n) { b.setAttribute("aria-selected", n === i ? "true" : "false"); b.tabIndex = n === i ? 0 : -1; });
+      i = (k + abas.length) % abas.length;
+      box.removeAttribute("data-m"); void box.offsetWidth; box.setAttribute("data-m", id(i));
+      abas.forEach(function (b, n) { b.setAttribute("aria-selected", n === i ? "true" : "false"); b.tabIndex = n === i ? 0 : -1; b.classList.toggle("feito", n < i); });
       paineis.forEach(function (p, n) { p.hidden = n !== i; });
-      box.style.setProperty("--tdur", DUR + "ms");
-      if (manual) { auto = false; box.classList.add("parado"); clearTimeout(timer); clearTimeout(volta); volta = setTimeout(function () { auto = true; box.classList.remove("parado"); agenda(); }, 10000); evento("funcao", { funcao: ["legendas", "cortes", "zoom"][i] }); }
+      $$(".et-v", box).forEach(function (v) { v.classList.toggle("on", v.getAttribute("data-v") === id(i)); });
+      box.style.setProperty("--tdur", DUR + "ms"); toca(true);
+      if (visivel) carrega((i + 1) % abas.length);                                // deixa o próximo trecho pronto
+      if (manual) { auto = false; box.classList.add("parado"); clearTimeout(timer); clearTimeout(volta); volta = setTimeout(function () { auto = true; box.classList.remove("parado"); vai(i + 1, false); }, 13000); evento("funcao", { funcao: id(i) }); }
       else agenda();
     }
     function agenda() { clearTimeout(timer); if (auto && visivel) timer = setTimeout(function () { vai(i + 1, false); }, DUR); }
-    abas.forEach(function (b, n) { b.addEventListener("click", function () { vai(n, true); }); });
-    $(".tres-abas", box).addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
-      e.preventDefault(); vai(i + d, true); abas[i].focus();
-    });
-    // o vídeo: sem som, em loop, visível embaixo da capa (o iPhone não deixa tocar sozinho um vídeo com opacidade 0).
-    // Começa a baixar pouco antes de aparecer, toca enquanto o quadro está na tela e pausa fora dela.
-    var quadroT = $(".tres-quadro", box) || box, videoNaTela = false;
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.setAttribute("autoplay", ""); v.setAttribute("webkit-playsinline", "");
-    function carrega() { if (!v.src && CFG.VIDEO_COM_PACK) { v.preload = "auto"; v.src = CFG.VIDEO_COM_PACK; } }
-    function toca() {
-      if (!videoNaTela || document.hidden) return;
-      carrega(); var q = v.play();
-      if (q && q.catch) q.catch(function () {
-        if (v.error) return;
-        destrava(v, function () { return videoNaTela; });
-        if (CFG.PREVIA_CORTES) animada($(".tres-poster", box), CFG.PREVIA_CORTES);
+    abas.forEach(function (b, n) {
+      b.addEventListener("click", function () { vai(n, true); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return;
+        e.preventDefault(); vai(i + d, true); abas[i].focus();
       });
-    }
-    v.addEventListener("playing", function () { box.classList.add("tocando"); });
-    v.addEventListener("error", function () { box.classList.remove("tocando"); });          // sem vídeo: a capa fica, nada preto
+    });
     vai(0, false);
-    if (!("IntersectionObserver" in window)) { visivel = videoNaTela = true; toca(); agenda(); return; }
-    new IntersectionObserver(function (en) { if (en[0].isIntersecting) carrega(); }, { rootMargin: "400px 0px" }).observe(quadroT);
-    new IntersectionObserver(function (en) { videoNaTela = en[0].isIntersecting; if (videoNaTela) toca(); else v.pause(); }, { threshold: .25 }).observe(quadroT);
+    if (!("IntersectionObserver" in window)) { visivel = naTela = true; vai(0, false); return; }
+    new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) carrega(i); }, { rootMargin: "400px 0px" }).observe(quadro);
+    new IntersectionObserver(function (en) { naTela = en[en.length - 1].isIntersecting; toca(false); }, { threshold: .25 }).observe(quadro);
     new IntersectionObserver(function (en) {
-      visivel = en[0].isIntersecting;
-      if (visivel) vai(i, false); else clearTimeout(timer);
+      visivel = en[en.length - 1].isIntersecting;
+      if (visivel && auto) vai(i, false); else clearTimeout(timer);
     }, { threshold: .15 }).observe(box);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else toca(); });
+    document.addEventListener("visibilitychange", function () { toca(false); });
   }
 
   /* ---------- 7. Tempo: a barra escolhe quantos vídeos; os dois cards mostram o total sem e com o Base Captions ---------- */
@@ -509,8 +523,8 @@
       tipos.forEach(function (t) { document.addEventListener(t, tenta, { capture: true, passive: true }); });
     }
     if (!("IntersectionObserver" in window)) { naTela = true; toca(); return; }
-    new IntersectionObserver(function (en) { if (en[0].isIntersecting) carrega(); }, { rootMargin: "300px 0px" }).observe(box);
-    new IntersectionObserver(function (en) { naTela = en[0].isIntersecting; if (naTela) toca(); else v.pause(); }, { threshold: .25 }).observe(box);
+    new IntersectionObserver(function (en) { if (en[0].isIntersecting) carrega(); }, { rootMargin: "1200px 0px" }).observe(box);
+    new IntersectionObserver(function (en) { naTela = en[en.length - 1].isIntersecting; if (naTela) toca(); else v.pause(); }, { rootMargin: "150px 0px" }).observe(box);   // já está rodando quando aparece
     document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else toca(); });
   }
 
@@ -666,7 +680,7 @@
       var q = v.play();                                                      // dentro do clique: o navegador libera o som
       if (q && q.then) q.then(function () { if (v.readyState >= 2) andando(); }, function () { if (v.error) falhou(); else { carregando(false); box.classList.add("pausado"); } });
       mudo.setAttribute("aria-label", "Tirar o som"); box.classList.remove("mudo");
-      evento("video_principal_play", { qualidade: url === HD ? "4k" : "1080p" });
+      mede("video"); evento("video_principal_play", { qualidade: url === HD ? "4k" : "1080p" });
     }
     cta.addEventListener("click", assiste);
     // o botão do fim leva para "o que está incluso" (a seção da oferta), não para o checkout. Se estiver em tela cheia, sai antes.
@@ -760,9 +774,11 @@
   function medicao() {
     evento("pagina_vista");
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { evento("secao", { secao: x.target.getAttribute("data-secao") }); io.unobserve(x.target); } }); }, { threshold: .35 });
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { var sec = x.target.getAttribute("data-secao"); evento("secao", { secao: sec });  io.unobserve(x.target); } }); }, { threshold: .35 });
       $$("[data-secao]").forEach(function (s) { io.observe(s); });
     }
+    var pls = $(".planos");                                                              // "chegou no preço": a seção é alta demais no celular para medir por ela
+    if (pls && "IntersectionObserver" in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { mede("oferta"); evento("viu_preco"); o.disconnect(); } }, { rootMargin: "0px 0px -35% 0px" }).observe(pls);
     var marcos = [25, 50, 75, 100], feitos = {}, pedido = 0;
     function mede() {
       pedido = 0;
@@ -780,10 +796,11 @@
     var win = $(".bcd-win", box), v = $(".bcd-cv video", box), cur = $(".bcd-cur", box), file = $(".bcd-file", box);
     var drop = $(".bcd-drop", box), cont = $(".bcd-cont", box), tiles = $$(".bcd-grade li", box), nav = $$(".bcd-nav li", box), passos = $$(".bcd-passos button", box);
     var nome = $(".bcd-nome", box), lLeg = $(".bcd-leg .bcd-row", box), lCor = $(".bcd-cor .bcd-row", box), opc = $$(".bcd-opc li", box), ext = $$(".bcd-cor .bcd-xr", box);
-    var DUR = [3700, 7800, 5200, 5600, 3600, 3400], NOMES = ["Fernando Luz Style", "Dynamic Bold", "Minimal Bold", "Smart Type", "Editorial Amarelo", "Mint Pop", "Coolvetica Yellow Glow"];
-    var pr = $$(".bcd-pr li", box), pct = $(".bcd-pct", box), pPT = $('.bcd-lang i[data-l="pt"]', box), pEN = $('.bcd-lang i[data-l="en"]', box), PCTS = ["8%", "30%", "55%", "80%", "100%"];
+    if (!CFG.COR_E_AUDIO) { tiles.forEach(function (t) { if (t.hasAttribute("data-novo")) t.remove(); }); tiles = $$(".bcd-grade li", box); }      // estilos da versão nova
+    var DUR = [3700, 8600, 5200, 5600, 3600, 3400], NOMES = tiles.map(function (t) { return $("b", t).textContent; });
+    var pr = $$(".bcd-pr li", box), pct = $(".bcd-pct", box), pPT = $('.bcd-lang i[data-l="pt"]', box), pEN = $('.bcd-lang i[data-l="en"]', box), pES = $('.bcd-lang i[data-l="es"]', box), PCTS = ["8%", "30%", "55%", "80%", "100%"];
     function idioma(l) {          /* PT / EN: a mesma troca do app (as amostras dos estilos mudam de idioma) */
-      liga(pPT, l === "pt"); liga(pEN, l === "en");
+      liga(pPT, l === "pt"); liga(pEN, l === "en"); liga(pES, l === "es");
       tiles.forEach(function (t) { var im = $("img", t), u = t.getAttribute("data-" + l); if (im && u && im.getAttribute("src") !== u) im.setAttribute("src", u); });
     }
     var e = 0, timer = null, subs = [], naTela = false, posto = false, larg = 0;
@@ -830,12 +847,13 @@
         idioma("pt");
         clica($(".tg", lLeg), 100, function () { liga(lLeg, true); });
         mira(tiles[1], 950, function () { foco(1); mostra(1); });
-        mira(tiles[5], 1800, function () { foco(5); mostra(5); });
+        mira(tiles[4], 1800, function () { foco(4); mostra(4); });
         clica(tiles[0], 2700, function () { foco(0); escolhe(0); mostra(0); });
         depois(3500, function () { foco(-1); });
-        clica(pEN, 3800, function () { idioma("en"); });
-        clica(pPT, 5000, function () { idioma("pt"); });
-        clica(cont, 6500);
+        clica(pEN, 3700, function () { idioma("en"); });
+        clica(pES, 4850, function () { idioma("es"); });
+        clica(pPT, 6000, function () { idioma("pt"); });
+        clica(cont, 7300);
       }
       if (n === 2) {                   // Extras: liga os cortes de silêncio (os silêncios somem da onda), escolhe o J-Cut e liga o zoom dinâmico
         clica($(".tg", lCor), 100, function () { liga(lCor, true); box.classList.add("cortou"); });
@@ -872,8 +890,8 @@
 
 
   function init() {
-    config(); faixa(); ancoras(); aparece(); riscas(); vsl(); grifos(); chips(); estilos(); tres(); tempo(); virada(); titulos(); aula(); barra(); demo();
-    setTimeout(medicao, 600);
+    config(); ancoras(); aparece(); riscas(); vsl(); grifos(); chips(); estilos(); tres(); tempo(); virada(); titulos(); aula(); barra(); demo();
+    mede("visita"); setTimeout(medicao, 600);
     try { if (!sessionStorage.getItem("bc_vis_ok")) { sessionStorage.setItem("bc_vis_ok", "1"); registra("visita"); } } catch (e) { registra("visita"); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

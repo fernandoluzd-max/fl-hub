@@ -3,19 +3,19 @@
    Mude aqui e a página inteira atualiza sozinha (botões, preço, links, vídeos).
    ========================================================================== */
 window.PACK_CONFIG = {
-  // Link do checkout (Greenn). Os botões de compra passam antes pelo aviso "só computador".
-  CHECKOUT_URL: "https://payfast.greenn.com.br/203539/offer/2Ibej2?ch_id=145200&b_id_1=195639&b_offer_1=NZxF1I&b_id_2=198176&b_offer_2=LSLxch&b_id_3=195814&b_offer_3=ZxTsRT&b_id_4=195812&b_offer_4=4mBBtQ",
+  // AS DUAS OPÇÕES. Preço só com o número, sem "R$". Os botões de compra passam antes pelo aviso "só computador".
+  // vitalicio.ativo: false = a página mostra só os 12 meses.
+  PLANOS: {
+    anual:     { nome: "12 meses",  preco: "97",  url: "https://payfast.greenn.com.br/203539/offer/UcqxKE?ch_id=145200" },
+    vitalicio: { nome: "Vitalício", preco: "197", ativo: false, url: "https://payfast.greenn.com.br/203539/offer/nJmxw4?ch_id=145200" }
+  },
 
-  // Preço (só o número, sem "R$")
-  PRECO: "47",
+  // CORREÇÃO DE COR E TRATAMENTO DE ÁUDIO. A versão publicada (1.0.26) não tem esses recursos. Só mude para true quando a
+  // versão com eles estiver disponível para download. Eles aparecem com o aviso "no Mac".
+  COR_E_AUDIO: false,
 
-  // FAIXA DE LANÇAMENTO, fixa no topo (passa devagar, sem parar). Deixe FAIXA_ATIVA: false para tirar.
-  // FAIXA_PARCELAS: condição real do checkout da Greenn (conferida em 15/11: 12x de R$ 4,83, com tarifa da Greenn).
-  //   Se a Greenn mudar a tarifa, atualize aqui. Vazio, a parcela não aparece.
-  // FAIXA_TEMPO_LIMITADO: deixe true só enquanto a condição de lançamento estiver valendo.
-  FAIXA_ATIVA: true,
-  FAIXA_PARCELAS: "ou 12x de R$ 4,83 no cartão",
-  FAIXA_TEMPO_LIMITADO: true,
+  // MEDIÇÃO NOVA (aparelho, opção escolhida, onde a pessoa para). Só mude para true depois de criar a função captions_mede no Supabase.
+  MEDICAO_NOVA: false,
 
   // Quantidade de títulos do pack. Enquanto QUANTIDADE_EXATA for false, a página escreve "+70".
   QUANTIDADE_DE_PRESETS: "70",
@@ -36,9 +36,11 @@ window.PACK_CONFIG = {
   // Prévia: alguns segundos da versão leve, sem som, em loop (PREVIA_INICIO a PREVIA_FIM, em segundos).
   // Começa sozinha assim que o player aparece (celular e computador). Se o navegador bloquear
   // (iPhone em modo de economia de energia, por exemplo), a capa fica em movimento lento e a prévia começa no primeiro toque.
+  // 31/12: o computador também usa a versão 1080p (14 MB). A 4K tem 175 MB para 51 segundos e o player tem cerca de 500 px de largura.
+  // Para voltar: VIDEO_PRINCIPAL = "https://aulas.basefl.com/4k.mp4".
   // No clique: o vídeo do início, com som. 4K no computador; no celular ou em rede lenta, a versão leve (1080p),
   // que é o mesmo arquivo da prévia: no celular o som entra sem recarregar o vídeo.
-  VIDEO_PRINCIPAL: "https://aulas.basefl.com/4k.mp4",
+  VIDEO_PRINCIPAL: "https://aulas.basefl.com/pagina%20de%20venda.mp4",
   VIDEO_PRINCIPAL_LEVE: "https://aulas.basefl.com/pagina%20de%20venda.mp4",
   PREVIA_INICIO: 0,
   PREVIA_FIM: 6,
@@ -50,22 +52,35 @@ window.PACK_CONFIG = {
   // PRÉVIAS ANIMADAS: imagens leves que se mexem sozinhas. Só carregam quando o celular bloqueia vídeo automático
   // (iPhone em modo de economia de energia). Assim nunca fica uma capa parada: a pessoa vê o vídeo "rodando" até tocar.
   PREVIA_ANIMADA: "assets/img/previas/vsl.webp",        // vídeo principal
-  PREVIA_CORTES: "assets/img/previas/cortes.webp",      // legendas, cortes e zoom
-  PREVIA_APP: "assets/img/previas/app.webp",            // o app no bloco das aulas
+  PREVIA_CORTES: "assets/img/previas/recursos.webp",      // legendas, cortes e zoom
+  PREVIA_APP: "assets/img/previas/aula-04.webp",            // o app no bloco das aulas
 
   // Vídeo gerado pelo Base Captions (estilo Contraponto): usado na demonstração e nas três funções.
   VIDEO_COM_PACK: "assets/video/com-pack.mp4",
+  // Bloco "Já vem dentro do app": um trecho da demonstração do Fernando por etapa.
+  // Na cor, até VIDEO_COR_TROCA (segundos) é o original; depois, com a correção.
+  VIDEOS_ETAPAS: { cor: "assets/video/demo-cor.mp4", cortes: "assets/video/demo-cortes.mp4", legendas: "assets/video/demo-legenda.mp4", zoom: "assets/video/demo-zoom.mp4" },
+  VIDEO_COR_TROCA: 3,
 
-  // OS ESTILOS ATUAIS do app (21/11/2026; Serif Bold fora da página). img/video = amostra em português; imgEn/videoEn = a mesma amostra em inglês (o app troca ao clicar em EN).
-  // poster/video/videoEn = o estilo aplicado no vídeo do Fernando (motor do app, ~9 s); img = capa neutra (usada nos cartões pequenos). Só carrega o vídeo quando a pessoa toca no estilo.
+  // OS 15 ESTILOS DO APP. img = capa neutra do app (cartões pequenos); poster/video = o estilo aplicado no vídeo do Fernando pelo motor do app.
+  // Sem sufixo = português, En = inglês, Es = espanhol. Só carrega o vídeo do estilo que está na tela.
+  // novo: true = chega com a versão 1.0.27: só aparece quando COR_E_AUDIO for true (é a mesma versão).
   ESTILOS: [
-    { nome: "Fernando Luz Style", img: "assets/img/estilos-novos/fernando-luz-style.jpg", imgEn: "assets/img/estilos-novos/fernando-luz-style-en.jpg", poster: "assets/img/estilos-video/fernando-luz-style.jpg", posterEn: "assets/img/estilos-video/fernando-luz-style-en.jpg", video: "assets/video/estilos-v2/fernando-luz-style.mp4", videoEn: "assets/video/estilos-v2/fernando-luz-style-en.mp4" },
-    { nome: "Dynamic Bold", img: "assets/img/estilos-novos/dynamic-bold.jpg", imgEn: "assets/img/estilos-novos/dynamic-bold-en.jpg", poster: "assets/img/estilos-video/dynamic-bold.jpg", posterEn: "assets/img/estilos-video/dynamic-bold-en.jpg", video: "assets/video/estilos-v2/dynamic-bold.mp4", videoEn: "assets/video/estilos-v2/dynamic-bold-en.mp4" },
-    { nome: "Minimal Bold", img: "assets/img/estilos-novos/minimal-bold.jpg", imgEn: "assets/img/estilos-novos/minimal-bold-en.jpg", poster: "assets/img/estilos-video/minimal-bold.jpg", posterEn: "assets/img/estilos-video/minimal-bold-en.jpg", video: "assets/video/estilos-v2/minimal-bold.mp4", videoEn: "assets/video/estilos-v2/minimal-bold-en.mp4" },
-    { nome: "Smart Type", img: "assets/img/estilos-novos/smart-type.jpg", imgEn: "assets/img/estilos-novos/smart-type-en.jpg", poster: "assets/img/estilos-video/smart-type.jpg", posterEn: "assets/img/estilos-video/smart-type-en.jpg", video: "assets/video/estilos-v2/smart-type.mp4", videoEn: "assets/video/estilos-v2/smart-type-en.mp4" },
-    { nome: "Editorial Amarelo", img: "assets/img/estilos-novos/editorial-amarelo.jpg", imgEn: "assets/img/estilos-novos/editorial-amarelo-en.jpg", poster: "assets/img/estilos-video/editorial-amarelo.jpg", posterEn: "assets/img/estilos-video/editorial-amarelo-en.jpg", video: "assets/video/estilos-v2/editorial-amarelo.mp4", videoEn: "assets/video/estilos-v2/editorial-amarelo-en.mp4" },
-    { nome: "Mint Pop", img: "assets/img/estilos-novos/mint-pop.jpg", imgEn: "assets/img/estilos-novos/mint-pop-en.jpg", poster: "assets/img/estilos-video/mint-pop.jpg", posterEn: "assets/img/estilos-video/mint-pop-en.jpg", video: "assets/video/estilos-v2/mint-pop.mp4", videoEn: "assets/video/estilos-v2/mint-pop-en.mp4" },
-    { nome: "Coolvetica Yellow Glow", img: "assets/img/estilos-novos/coolvetica.jpg", imgEn: "assets/img/estilos-novos/coolvetica-en.jpg", poster: "assets/img/estilos-video/coolvetica.jpg", posterEn: "assets/img/estilos-video/coolvetica-en.jpg", video: "assets/video/estilos-v2/coolvetica.mp4", videoEn: "assets/video/estilos-v2/coolvetica-en.mp4" }
+    { nome: "Fernando Luz Style", img: "assets/img/estilos-novos/fernando-luz-style.jpg", poster: "assets/img/estilos-video/fernando-luz-style.jpg", video: "assets/video/estilos-v2/fernando-luz-style.mp4", imgEn: "assets/img/estilos-novos/fernando-luz-style-en.jpg", posterEn: "assets/img/estilos-video/fernando-luz-style-en.jpg", videoEn: "assets/video/estilos-v2/fernando-luz-style-en.mp4", imgEs: "assets/img/estilos-novos/fernando-luz-style-es.jpg", posterEs: "assets/img/estilos-video/fernando-luz-style-es.jpg", videoEs: "assets/video/estilos-v2/fernando-luz-style-es.mp4" },
+    { nome: "Inter Black Motion", novo: true, img: "assets/img/estilos-novos/inter-black-motion.jpg", poster: "assets/img/estilos-video/inter-black-motion.jpg", video: "assets/video/estilos-v2/inter-black-motion.mp4", imgEn: "assets/img/estilos-novos/inter-black-motion-en.jpg", posterEn: "assets/img/estilos-video/inter-black-motion-en.jpg", videoEn: "assets/video/estilos-v2/inter-black-motion-en.mp4", imgEs: "assets/img/estilos-novos/inter-black-motion-es.jpg", posterEs: "assets/img/estilos-video/inter-black-motion-es.jpg", videoEs: "assets/video/estilos-v2/inter-black-motion-es.mp4" },
+    { nome: "Dual Editorial Red", novo: true, img: "assets/img/estilos-novos/dual-editorial-red.jpg", poster: "assets/img/estilos-video/dual-editorial-red.jpg", video: "assets/video/estilos-v2/dual-editorial-red.mp4", imgEn: "assets/img/estilos-novos/dual-editorial-red-en.jpg", posterEn: "assets/img/estilos-video/dual-editorial-red-en.jpg", videoEn: "assets/video/estilos-v2/dual-editorial-red-en.mp4", imgEs: "assets/img/estilos-novos/dual-editorial-red-es.jpg", posterEs: "assets/img/estilos-video/dual-editorial-red-es.jpg", videoEs: "assets/video/estilos-v2/dual-editorial-red-es.mp4" },
+    { nome: "Blur Drop Red", novo: true, img: "assets/img/estilos-novos/blur-drop-red.jpg", poster: "assets/img/estilos-video/blur-drop-red.jpg", video: "assets/video/estilos-v2/blur-drop-red.mp4", imgEn: "assets/img/estilos-novos/blur-drop-red-en.jpg", posterEn: "assets/img/estilos-video/blur-drop-red-en.jpg", videoEn: "assets/video/estilos-v2/blur-drop-red-en.mp4", imgEs: "assets/img/estilos-novos/blur-drop-red-es.jpg", posterEs: "assets/img/estilos-video/blur-drop-red-es.jpg", videoEs: "assets/video/estilos-v2/blur-drop-red-es.mp4" },
+    { nome: "Dynamic Bold", img: "assets/img/estilos-novos/dynamic-bold.jpg", poster: "assets/img/estilos-video/dynamic-bold.jpg", video: "assets/video/estilos-v2/dynamic-bold.mp4", imgEn: "assets/img/estilos-novos/dynamic-bold-en.jpg", posterEn: "assets/img/estilos-video/dynamic-bold-en.jpg", videoEn: "assets/video/estilos-v2/dynamic-bold-en.mp4", imgEs: "assets/img/estilos-novos/dynamic-bold-es.jpg", posterEs: "assets/img/estilos-video/dynamic-bold-es.jpg", videoEs: "assets/video/estilos-v2/dynamic-bold-es.mp4" },
+    { nome: "Smart Type", img: "assets/img/estilos-novos/smart-type.jpg", poster: "assets/img/estilos-video/smart-type.jpg", video: "assets/video/estilos-v2/smart-type.mp4", imgEn: "assets/img/estilos-novos/smart-type-en.jpg", posterEn: "assets/img/estilos-video/smart-type-en.jpg", videoEn: "assets/video/estilos-v2/smart-type-en.mp4", imgEs: "assets/img/estilos-novos/smart-type-es.jpg", posterEs: "assets/img/estilos-video/smart-type-es.jpg", videoEs: "assets/video/estilos-v2/smart-type-es.mp4" },
+    { nome: "Editorial Amarelo", img: "assets/img/estilos-novos/editorial-amarelo.jpg", poster: "assets/img/estilos-video/editorial-amarelo.jpg", video: "assets/video/estilos-v2/editorial-amarelo.mp4", imgEn: "assets/img/estilos-novos/editorial-amarelo-en.jpg", posterEn: "assets/img/estilos-video/editorial-amarelo-en.jpg", videoEn: "assets/video/estilos-v2/editorial-amarelo-en.mp4", imgEs: "assets/img/estilos-novos/editorial-amarelo-es.jpg", posterEs: "assets/img/estilos-video/editorial-amarelo-es.jpg", videoEs: "assets/video/estilos-v2/editorial-amarelo-es.mp4" },
+    { nome: "Frame Theory", img: "assets/img/estilos-novos/frame-theory.jpg", poster: "assets/img/estilos-video/frame-theory.jpg", video: "assets/video/estilos-v2/frame-theory.mp4", imgEn: "assets/img/estilos-novos/frame-theory-en.jpg", posterEn: "assets/img/estilos-video/frame-theory-en.jpg", videoEn: "assets/video/estilos-v2/frame-theory-en.mp4", imgEs: "assets/img/estilos-novos/frame-theory-es.jpg", posterEs: "assets/img/estilos-video/frame-theory-es.jpg", videoEs: "assets/video/estilos-v2/frame-theory-es.mp4" },
+    { nome: "Orange Punch", img: "assets/img/estilos-novos/orange-punch.jpg", poster: "assets/img/estilos-video/orange-punch.jpg", video: "assets/video/estilos-v2/orange-punch.mp4", imgEn: "assets/img/estilos-novos/orange-punch-en.jpg", posterEn: "assets/img/estilos-video/orange-punch-en.jpg", videoEn: "assets/video/estilos-v2/orange-punch-en.mp4", imgEs: "assets/img/estilos-novos/orange-punch-es.jpg", posterEs: "assets/img/estilos-video/orange-punch-es.jpg", videoEs: "assets/video/estilos-v2/orange-punch-es.mp4" },
+    { nome: "Motion Serif", img: "assets/img/estilos-novos/motion-serif.jpg", poster: "assets/img/estilos-video/motion-serif.jpg", video: "assets/video/estilos-v2/motion-serif.mp4", imgEn: "assets/img/estilos-novos/motion-serif-en.jpg", posterEn: "assets/img/estilos-video/motion-serif-en.jpg", videoEn: "assets/video/estilos-v2/motion-serif-en.mp4", imgEs: "assets/img/estilos-novos/motion-serif-es.jpg", posterEs: "assets/img/estilos-video/motion-serif-es.jpg", videoEs: "assets/video/estilos-v2/motion-serif-es.mp4" },
+    { nome: "Simple Shift", img: "assets/img/estilos-novos/simple-shift.jpg", poster: "assets/img/estilos-video/simple-shift.jpg", video: "assets/video/estilos-v2/simple-shift.mp4", imgEn: "assets/img/estilos-novos/simple-shift-en.jpg", posterEn: "assets/img/estilos-video/simple-shift-en.jpg", videoEn: "assets/video/estilos-v2/simple-shift-en.mp4", imgEs: "assets/img/estilos-novos/simple-shift-es.jpg", posterEs: "assets/img/estilos-video/simple-shift-es.jpg", videoEs: "assets/video/estilos-v2/simple-shift-es.mp4" },
+    { nome: "Delicate Palace", img: "assets/img/estilos-novos/delicate-palace.jpg", poster: "assets/img/estilos-video/delicate-palace.jpg", video: "assets/video/estilos-v2/delicate-palace.mp4", imgEn: "assets/img/estilos-novos/delicate-palace-en.jpg", posterEn: "assets/img/estilos-video/delicate-palace-en.jpg", videoEn: "assets/video/estilos-v2/delicate-palace-en.mp4", imgEs: "assets/img/estilos-novos/delicate-palace-es.jpg", posterEs: "assets/img/estilos-video/delicate-palace-es.jpg", videoEs: "assets/video/estilos-v2/delicate-palace-es.mp4" },
+    { nome: "Coolvetica Yellow Glow", img: "assets/img/estilos-novos/coolvetica.jpg", poster: "assets/img/estilos-video/coolvetica.jpg", video: "assets/video/estilos-v2/coolvetica.mp4", imgEn: "assets/img/estilos-novos/coolvetica-en.jpg", posterEn: "assets/img/estilos-video/coolvetica-en.jpg", videoEn: "assets/video/estilos-v2/coolvetica-en.mp4", imgEs: "assets/img/estilos-novos/coolvetica-es.jpg", posterEs: "assets/img/estilos-video/coolvetica-es.jpg", videoEs: "assets/video/estilos-v2/coolvetica-es.mp4" },
+    { nome: "Bounce Flow", img: "assets/img/estilos-novos/bounce-flow.jpg", poster: "assets/img/estilos-video/bounce-flow.jpg", video: "assets/video/estilos-v2/bounce-flow.mp4", imgEn: "assets/img/estilos-novos/bounce-flow-en.jpg", posterEn: "assets/img/estilos-video/bounce-flow-en.jpg", videoEn: "assets/video/estilos-v2/bounce-flow-en.mp4", imgEs: "assets/img/estilos-novos/bounce-flow-es.jpg", posterEs: "assets/img/estilos-video/bounce-flow-es.jpg", videoEs: "assets/video/estilos-v2/bounce-flow-es.mp4" },
+    { nome: "Kinetic Glow", img: "assets/img/estilos-novos/kinetic-glow.jpg", poster: "assets/img/estilos-video/kinetic-glow.jpg", video: "assets/video/estilos-v2/kinetic-glow.mp4", imgEn: "assets/img/estilos-novos/kinetic-glow-en.jpg", posterEn: "assets/img/estilos-video/kinetic-glow-en.jpg", videoEn: "assets/video/estilos-v2/kinetic-glow-en.mp4", imgEs: "assets/img/estilos-novos/kinetic-glow-es.jpg", posterEs: "assets/img/estilos-video/kinetic-glow-es.jpg", videoEs: "assets/video/estilos-v2/kinetic-glow-es.mp4" }
   ],
 
 
@@ -84,8 +99,8 @@ window.PACK_CONFIG = {
 
   // VÍDEO DO APP no bloco "Eu te mostro como instalar e como usar": ilustração, sempre sem som, em loop,
   // sem controles. Toca só enquanto está na tela. Vazio, o quadro some.
-  VIDEO_TRECHO_AULA: "https://aulas.basefl.com/trecho%20base%20cap.mp4",
-  CAPA_TRECHO_AULA: "assets/img/posters/trecho-app.webp",
+  VIDEO_TRECHO_AULA: "assets/video/aula-04-trecho.mp4",
+  CAPA_TRECHO_AULA: "assets/img/posters/aula-04.webp",
 
   // QUEM FEZ: uma linha a mais sobre o Fernando (só fatos). Vazia, não aparece.
   CREDENCIAL_FERNANDO: "",
@@ -107,3 +122,14 @@ window.PACK_CONFIG = {
   // Repassar UTMs/parâmetros da URL para o checkout (Utmify / rastreio)
   REPASSAR_PARAMETROS: true
 };
+
+/* PRÉVIA (nunca vale no site no ar): ?previa=completa mostra o vitalício, a cor e o áudio; ?previa=vitalicio mostra só o vitalício. */
+(function (c) {
+  if (/(^|\.)basefl\.com$/.test(location.hostname)) return;
+  var p = new URLSearchParams(location.search).get("previa");
+  if (p === "completa" || p === "vitalicio") c.PLANOS.vitalicio.ativo = true;
+  if (p === "completa") c.COR_E_AUDIO = true;
+})(window.PACK_CONFIG);
+
+/* Enquanto a versão nova não sai, a página não mostra os estilos que ainda não estão no app publicado. */
+(function (c) { if (!c.COR_E_AUDIO) c.ESTILOS = c.ESTILOS.filter(function (e) { return !e.novo; }); })(window.PACK_CONFIG);

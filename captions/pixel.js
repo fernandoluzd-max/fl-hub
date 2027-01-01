@@ -27,6 +27,7 @@
   })();
   var ID = '1933184040544551';
   if (window.FLPixel) return;
+  if (/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) return;   // prévia no computador não manda nada para a Meta
   var PRODUTOS = {
     'legendas': ['Títulos Dinâmicos', '195639'], 'efeitos-sonoros': ['Efeitos Sonoros', '195814'], 'luts': ['LUTs', '195812'], 'mood': ['Mood', '195947'], 'assets': ['Base FL Assets', '198176'],
     'kit-freelancer': ['Kit Freelancer', '195949'], 'gerador-de-briefing': ['Gerador de Briefing', '195949'], 'quanto-cobrar': ['Quanto Cobrar?', '195949'],
@@ -42,11 +43,11 @@
     if (dados) fbq('track', 'ViewContent', dados);
   } catch (e) {}
   var ultimo = 0;
-  function checkout() {       // uma vez por clique (alguns botões são links e também chamam esta função)
+  function checkout(a) {       // uma vez por clique (alguns botões são links e também chamam esta função)
     var agora = Date.now(); if (agora - ultimo < 1500) return; ultimo = agora;
-    try { if (dados) fbq('track', 'InitiateCheckout', dados); else fbq('track', 'InitiateCheckout'); } catch (e) {}
+    try { if (dados) { var v = a && a.getAttribute && parseFloat(a.getAttribute('data-valor')), d = {}, k; for (k in dados) d[k] = dados[k]; if (v > 0) { d.value = v; d.currency = 'BRL'; } fbq('track', 'InitiateCheckout', d); } else fbq('track', 'InitiateCheckout'); } catch (e) {}
   }
   // rede de segurança: qualquer link que aponte direto para o checkout
-  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="payfast.greenn.com.br"]'); if (a) checkout(); }, true);
+  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="payfast.greenn.com.br"]'); if (a) checkout(a); }, true);
   window.FLPixel = { id: ID, checkout: checkout };
 })();
