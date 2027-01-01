@@ -3,14 +3,14 @@
 // Regras:
 //  • O Base Captions e os Títulos Dinâmicos são produtos SEPARADOS. Ter um não libera o outro.
 //  • Quem tem a licença fl-captions ativa vê os botões de baixar. Quem não tem vê o cartão com cadeado e o convite de compra.
-//  • O preço do Base Captions é único para todos (R$ 47, acesso por 1 ano). Não existe "preço de aluno".
+//  • O preço do Base Captions é único para todos (R$ 97, acesso por 1 ano). Não existe "preço de aluno".
 //  • Os instaladores ficam num repositório público só de downloads, com nomes fixos de arquivo (nunca no fl-hub, cujas releases são do próprio Base FL).
 (function () {
   var BASE = 'https://github.com/fernandoluzd-max/base-captions-releases/releases/latest/download/';
   var APP = { pack: 'fl-captions', nome: 'Base Captions', icone: 'icones/captions.png', cor: '255,225,77',
     desc: 'Legendas automáticas para o CapCut Desktop. Ferramenta do Base FL: o programa é baixado à parte, em Mac ou Windows.',
     links: { mac: BASE + 'Base-Captions-Mac.dmg', win: BASE + 'Base-Captions-Windows.exe' } };
-  var PACK_TITULOS = 'fl-legendas', PRECO = 47;               // preço oficial do Base Captions (o mesmo da Greenn, produto 203539)
+  var PACK_TITULOS = 'fl-legendas', PRECO = 97;               // preço oficial do Base Captions (o mesmo da Greenn, produto 203539)
   var PAGINA = 'https://basefl.com/conheca/base-captions/?de=app';
   var CHAVE_AVISO = 'fl_apps_banner_v1';                     // guardado neste aparelho: depois que a pessoa fecha o banner, ele não volta
   var reais = function (n) { return 'R$ ' + String(Number(n)).replace('.', ','); };

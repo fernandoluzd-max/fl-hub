@@ -49,3 +49,14 @@ window.CATALOGO_OFERTA = function (tem) {
   try { new MutationObserver(troca).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', troca); else troca();
 })();
+
+// PREÇO DO BASE CAPTIONS (desde 01/01/2027: R$ 97). Os apps até o 0.10.33 têm R$ 47 escrito dentro deles; aqui o texto é trocado na tela.
+(function () {
+  if (typeof window === 'undefined' || !window.__TAURI__ || typeof document === 'undefined') return;
+  function preco() {
+    var n = document.querySelectorAll('#s-apps .k-captions .oferta b, #apps-banner .ab-tx p');
+    for (var i = 0; i < n.length; i++) if (/R\$ 47(?!\d)/.test(n[i].textContent)) n[i].textContent = n[i].textContent.replace(/R\$ 47(?!\d)/, 'R$$ 97');
+  }
+  try { new MutationObserver(preco).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preco); else preco();
+})();

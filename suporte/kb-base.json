@@ -104,7 +104,7 @@
       ],
       "desambiguar": "Se a pessoa falar em 'legenda automática', 'gerar legenda' ou 'app de legenda', é o Base Captions. 'Pack de legendas', 'legendas animadas' e títulos prontos são os Títulos Dinâmicos. Se ficar ambíguo, pergunte em uma frase: 'É a legenda automática (Base Captions) ou os títulos animados prontos (Títulos Dinâmicos)?'",
       "nao_inclui": [
-        "Base Captions (produto separado, R$ 47)"
+        "Base Captions (produto separado, R$ 97)"
       ]
     },
     "sons": {
@@ -296,11 +296,11 @@
     "captions": {
       "nome": "Base Captions",
       "tipo": "aplicativo",
-      "acesso": "12 meses (pagamento único, não é assinatura)",
+      "acesso": "1 ano (pagamento único, não é assinatura)",
       "gancho": "Legendas automáticas que chegam prontas e editáveis no CapCut",
       "resumo": "App para Windows e Mac (chip Apple ou Intel) que transcreve o vídeo e entrega um projeto editável no CapCut Desktop, com legendas em estilos prontos.",
-      "preco": 47,
-      "venda": "R$ 47 à vista ou 12x de R$ 4,83 no cartão. Acesso de 12 meses. Garantia de 7 dias.",
+      "preco": 97,
+      "venda": "R$ 97 à vista ou 12x de R$ 9,97 no cartão. Acesso de 1 ano. Garantia de 7 dias.",
       "pagina": "https://basefl.com/captions/?de=whatsapp",
       "pagina_compra": "https://basefl.com/captions/?de=whatsapp",
       "apelidos": [
@@ -325,7 +325,9 @@
         "so a legenda",
         "somente a legenda",
         "esse de 47",
-        "o de 47"
+        "o de 47",
+        "esse de 97",
+        "o de 97"
       ],
       "o_que_e": "App para Mac e Windows. A pessoa escolhe o video, o app transcreve a fala e cria um projeto no CapCut Desktop com as legendas ja no estilo escolhido (8 estilos). Na etapa Extras ele tambem corta as pausas de silencio (Corte Normal ou J-Cut) e faz zoom dinamico. Depois abre no CapCut e edita como qualquer projeto.",
       "inclui": [
@@ -1532,6 +1534,7 @@
     }
   ],
   "politicas_do_atendimento": [
+    "PREÇO ATUAL do Base Captions desde 01/01/2027: R$ 97 à vista ou 12x de R$ 9,97, 1 ano de acesso. O preço de R$ 47 acabou em 31/12/2026: se qualquer outro trecho das instruções disser R$ 47 para o Base Captions, está desatualizado, use R$ 97. Os Títulos Dinâmicos continuam a R$ 47.",
     "Nunca peça senha, código de verificação, dados de cartão ou documento. Só o e-mail da compra quando precisar conferir.",
     "Nunca diga que liberou acesso, fez reembolso, trocou e-mail ou conferiu pagamento sem uma confirmação do sistema. Quando depender de pessoa, encaminhe para a equipe.",
     "Reembolso: a garantia de 7 dias é um direito, nunca dificulte. Pergunte o motivo uma vez e tente resolver uma vez quando a base tiver a solução; se a pessoa confirmar que quer, encaminhe para a equipe sem questionar mais.",
@@ -1549,7 +1552,7 @@
     "Voz do atendimento do Base Captions: informal do sul ('tu'), curta, no máximo 1 emoji, nenhum emoji com aluno irritado.",
     "Comandos de PowerShell no WhatsApp: o sublinhado (_) é apagado pelo WhatsApp; os comandos desta base já estão escritos sem ele. Envie o comando exatamente como está, sem reescrever. Se o aluno colar o resultado no PowerShell em vez da conversa, não tem problema: explique de novo 'Ctrl+V aqui na conversa do WhatsApp'.",
     "Base Captions, quando passar para a equipe: o erro continua depois do que está escrito, o erro é diferente dos casos conhecidos (peça print da tela inteira, o texto do 'Ver detalhes' e se é Windows ou Mac; diga que vai confirmar com a equipe e quando ela atende; não invente causa), o aluno reclama do visual de um estilo, ou é reembolso, cobrança ou acesso à conta.",
-    "Link certo do Base Captions: https://basefl.com/captions/?de=whatsapp. Quando a pessoa pedir 'o link da legenda', 'a legenda automática' ou 'o de R$ 47', mande SEMPRE o do Base Captions. Nunca mande a página dos Títulos Dinâmicos nem a do Kit Freelancer nesses casos: legenda automática = Base Captions; Títulos Dinâmicos são estilos prontos e outro produto.",
+    "Link certo do Base Captions: https://basefl.com/captions/?de=whatsapp. Quando a pessoa pedir 'o link da legenda', 'a legenda automática' ou 'o de R$ 97', mande SEMPRE o do Base Captions. Nunca mande a página dos Títulos Dinâmicos nem a do Kit Freelancer nesses casos: legenda automática = Base Captions; Títulos Dinâmicos são estilos prontos e outro produto.",
     "Dispositivos: nunca diga quantos computadores a licença permite nem que é 'ilimitado' ou 'quantos tu quiser'. Pode dizer que dá para instalar de novo em outro computador entrando com o mesmo e-mail da compra; sobre a quantidade de máquinas, diga que vai confirmar com a equipe.",
     "Pré-venda do Base Captions: antes de mandar o link, confirme duas coisas, uma por vez: se a pessoa edita no CapCut do computador e, se for Mac, se é chip Apple (M1 ou mais novo) com macOS 13+. Mac Intel funciona com o instalador próprio, desde que o macOS seja o 12 (Monterey) ou mais novo; macOS 11 ou anterior não abre o app e não prometa solução. No Mac Intel a transcrição é mais lenta: avise antes de vender.",
     "Não registre nem ofereça cancelamento ou reembolso que a pessoa não pediu. Se ela disser que não quer cancelar, siga só com o que ela pediu. Se comprou o produto errado e quer outro, confirme o que ela quer e mande o link do produto certo.",
