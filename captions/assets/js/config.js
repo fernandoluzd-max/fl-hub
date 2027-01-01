@@ -6,7 +6,7 @@ window.PACK_CONFIG = {
   // AS DUAS OPÇÕES. Preço só com o número, sem "R$". Os botões de compra passam antes pelo aviso "só computador".
   // vitalicio.ativo: false = a página mostra só os 12 meses.
   PLANOS: {
-    anual:     { nome: "1 ano",  preco: "97",  url: "https://payfast.greenn.com.br/203539/offer/UcqxKE?ch_id=145200" },
+    anual:     { nome: "1 ano",  preco: "97",  url: "https://payfast.greenn.com.br/203539?ch_id=145200&b_id_1=195812&b_offer_1=4mBBtQ&b_id_2=195814&b_offer_2=ZxTsRT&b_id_3=198176&b_offer_3=LSLxch&b_id_4=195639&b_offer_4=NZxF1I" },
     vitalicio: { nome: "Vitalício", preco: "197", ativo: false, url: "https://payfast.greenn.com.br/203539/offer/nJmxw4?ch_id=145200" }
   },
 

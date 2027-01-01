@@ -5,7 +5,7 @@
    ========================================================================== */
 window.PACK_CONFIG = {
   // Link do checkout. Enquanto for "#", os botões levam até a oferta na própria página.
-  CHECKOUT_URL: "https://payfast.greenn.com.br/203539?ch_id=145200",
+  CHECKOUT_URL: "https://payfast.greenn.com.br/203539?ch_id=145200&b_id_1=195812&b_offer_1=4mBBtQ&b_id_2=195814&b_offer_2=ZxTsRT&b_id_3=198176&b_offer_3=LSLxch&b_id_4=195639&b_offer_4=NZxF1I",
 
   // Preço (só o número, sem "R$")
   PRECO: "67",
