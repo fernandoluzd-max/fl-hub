@@ -1,5 +1,5 @@
 {
- "versao": "2027-01-01.e1dae8fb",
+ "versao": "2027-01-01.949b6fdb",
  "gerado_em": "2027-01-01",
  "revisar_ate": "2027-02-15",
  "empresa": {
@@ -526,7 +526,7 @@
     }
    ],
    "onde_encontrar": "É uma ferramenta do Base FL com programa próprio. Quem comprou baixa pelo link de instalação do Base Captions ou pelo aplicativo Base FL (aviso no topo e cartão em 'Ferramentas novas', versão 0.10.32 ou mais nova) e entra com o mesmo e-mail da compra.",
-   "atualizar": "A versão atual é a 1.0.26. Quando sai uma versão nova, o próprio app avisa: aparece o botão de atualizar dentro do Base Captions. Se o aviso não aparecer (versões bem antigas), é só baixar o instalador atual na página oficial https://basefl.com/captions/obrigado/ e instalar por cima, sem desinstalar e sem limpar nada.",
+   "atualizar": "A versão atual é a 1.0.28. Quando sai uma versão nova, o próprio app avisa: aparece o botão de atualizar dentro do Base Captions. Se o aviso não aparecer (versões bem antigas), é só baixar o instalador atual na página oficial https://basefl.com/captions/obrigado/ e instalar por cima, sem desinstalar e sem limpar nada.",
    "instalar_windows": "https://basefl.com/captions/obrigado/",
    "instalar_windows_zip": "https://basefl.com/captions/obrigado/",
    "instalar_mac": "https://basefl.com/captions/obrigado/",
