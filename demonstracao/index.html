@@ -29,17 +29,13 @@
 <link rel="preload" href="../captions/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/capa.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="demo.css?v=1">
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <script src="/pixel.js"></script>
 <script src="https://metrics.basefl.com/t.js" data-key="pk_live_c3392e6c67a34797baf70e0604f3fa4f" data-endpoint="https://metrics.basefl.com" data-reserva="https://edge.central.automatizesolucoes.com" data-dominios="basefl.com,reelsacademy.com.br,ofernandoluz.com" data-endpoints="basefl.com=https://metrics.basefl.com,reelsacademy.com.br=https://metrics.reelsacademy.com.br,ofernandoluz.com=https://metrics.ofernandoluz.com" defer></script>
 </head>
 <body>
 
 <!-- fita de urgência (compacta): some sozinha quando o prazo acaba -->
-<div class="fita" data-prazo hidden>
-  <span class="fita-t"><i class="ponto"></i><b data-cfg="FAIXA_TITULO">ÚLTIMO MÊS DE PREÇO DE LANÇAMENTO</b></span>
-  <span class="fita-c" aria-hidden="true"><span data-p="d">00</span>d <span data-p="h">00</span>h <span data-p="m">00</span>m <span data-p="s">00</span>s</span>
-</div>
 
 <header class="topo">
   <a class="marca" href="/captions/" data-link-vendas aria-label="Base Captions">
@@ -134,33 +130,21 @@
     <h2 data-cfg="CONVERSAO_TITULO">Menos tempo editando. Mais tempo criando.</h2>
     <p class="conv-p" data-cfg="CONVERSAO_TEXTO">Crie legendas profissionais automaticamente e receba seu projeto totalmente editável no CapCut Desktop.</p>
     <a class="btn btn-xl btn-compra" id="cta" data-link-vendas data-cta="principal" href="/captions/">
-      <span data-cfg="CTA_TEXTO">QUERO APROVEITAR O PREÇO DE LANÇAMENTO</span>
+      <span data-cfg="CTA_TEXTO">QUERO O BASE CAPTIONS</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <p class="cta-nota" data-cfg="CTA_COMPLEMENTO">O preço de lançamento termina em 31/12.</p>
+    <p class="cta-nota" style="text-wrap:balance" data-cfg="CTA_COMPLEMENTO">12x de R$ 9,97 ou R$ 97 à vista · 1 ano de acesso · 7 dias de garantia</p>
   </section>
 
   <!-- ===================== FAIXA + CONTADOR ===================== -->
-  <section class="faixa" data-prazo hidden aria-label="Prazo do preço de lançamento">
-    <div class="faixa-txt">
-      <p class="faixa-k"><i class="ponto"></i><span data-cfg="FAIXA_TITULO">ÚLTIMO MÊS DE PREÇO DE LANÇAMENTO</span></p>
-      <p class="faixa-p" data-cfg="FAIXA_TEXTO">Dezembro é o último mês para adquirir o Base Captions pelo preço de lançamento.</p>
-    </div>
-    <div class="rel" role="timer" aria-label="Tempo restante do preço de lançamento">
-      <div class="rel-c"><span class="num" data-p="d">00</span><small>dias</small></div><i class="rel-sep">:</i>
-      <div class="rel-c"><span class="num" data-p="h">00</span><small>horas</small></div><i class="rel-sep">:</i>
-      <div class="rel-c"><span class="num" data-p="m">00</span><small>minutos</small></div><i class="rel-sep">:</i>
-      <div class="rel-c"><span class="num" data-p="s">00</span><small>segundos</small></div>
-    </div>
-  </section>
 </main>
 
 <footer class="rodape"><p>Base Captions · Base FL</p></footer>
 
 <!-- barra fixa de conversão (celular) -->
 <div class="barra-cta" id="barraCta" aria-hidden="true">
-  <p class="bc-t" data-prazo hidden><b>Preço de lançamento</b><span>acaba em <span data-p="d">00</span>d <span data-p="h">00</span>h <span data-p="m">00</span>m</span></p>
-  <a class="btn btn-compra" data-link-vendas data-cta="barra_fixa" href="/captions/" tabindex="-1"><span data-cfg="CTA_BARRA">QUERO APROVEITAR</span></a>
+  <p class="bc-t"><b>Base Captions</b><span>12x de R$ 9,97 ou R$ 97 à vista</span></p>
+  <a class="btn btn-compra" data-link-vendas data-cta="barra_fixa" href="/captions/" tabindex="-1"><span data-cfg="CTA_BARRA">QUERO O BASE CAPTIONS</span></a>
 </div>
 
 <script src="demo.js?v=1" defer></script>

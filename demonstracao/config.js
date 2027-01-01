@@ -12,9 +12,6 @@ window.DEMO_CONFIG = {
   // Página de vendas oficial. O botão leva para cá, repassando as UTMs de quem chegou.
   PAGINA_VENDAS: "https://basefl.com/captions/",
 
-  // Fim do preço de lançamento (horário de Brasília). Depois disso, faixa, contador e urgência somem sozinhos.
-  FIM_LANCAMENTO: "2026-12-31T23:59:59-03:00",
-
   // Textos
   SELO: "DEMONSTRAÇÃO OFICIAL",
   TITULO: "Conheça o Base Captions por dentro.",
@@ -24,13 +21,11 @@ window.DEMO_CONFIG = {
   GIRAR_TITULO: "Melhore sua experiência.",
   GIRAR_TEXTO: "Ative a tela cheia e vire seu celular para visualizar todos os detalhes da ferramenta.",
   GIRAR_BOTAO: "ASSISTIR EM TELA CHEIA",
-  FAIXA_TITULO: "ÚLTIMO MÊS DE PREÇO DE LANÇAMENTO",
-  FAIXA_TEXTO: "Dezembro é o último mês para adquirir o Base Captions pelo preço de lançamento.",
   CONVERSAO_TITULO: "Menos tempo editando. Mais tempo criando.",
   CONVERSAO_TEXTO: "Crie legendas profissionais automaticamente e receba seu projeto totalmente editável no CapCut Desktop.",
-  CTA_TEXTO: "QUERO APROVEITAR O PREÇO DE LANÇAMENTO",
-  CTA_COMPLEMENTO: "O preço de lançamento termina em 31/12.",
-  CTA_BARRA: "QUERO APROVEITAR",
+  CTA_TEXTO: "QUERO O BASE CAPTIONS",
+  CTA_COMPLEMENTO: "12x de R$ 9,97 ou R$ 97 à vista · 1 ano de acesso · 7 dias de garantia",
+  CTA_BARRA: "QUERO O BASE CAPTIONS",
 
   // Rastreio dos Stories (referência; o link oficial abaixo já traz estas UTMs). A página NUNCA inventa UTM de Stories:
   // repassa à página de vendas exatamente o que a pessoa trouxe. Outro canal mantém a origem real; sem UTM não é atribuído aos Stories.
