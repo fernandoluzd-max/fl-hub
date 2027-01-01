@@ -163,3 +163,41 @@
 .dois .planos{row-gap:38px}
 .dois .plano-vital{padding-top:42px}
 @media (min-width:760px){.dois .planos{margin-top:22px}.dois .plano-anual{padding-top:42px}}
+
+/* ---- card único (12 meses): versão premium. Com o vitalício ligado (.dois), volta ao par de cards. ---- */
+@property --pm-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.planos:has(.pm-placa){padding-top:20px}
+.of .plano-anual:has(.pm-placa){overflow:visible;padding:46px 24px 28px;border:0;border-radius:32px;isolation:isolate;
+  background:radial-gradient(90% 46% at 50% 0%,rgba(255,225,77,.26),transparent 72%),radial-gradient(70% 34% at 50% 100%,rgba(255,225,77,.1),transparent 75%),linear-gradient(180deg,#1b1a12,#0d0e0c 55%,#0b0c0b);
+  box-shadow:0 0 0 1px rgba(255,225,77,.16),0 0 110px -24px rgba(255,225,77,.5),0 50px 90px -40px #000}
+/* borda dourada com um brilho que dá a volta */
+.plano-anual:has(.pm-placa)::before{content:"";position:absolute;inset:0;z-index:0;padding:2px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--pm-a),#6d5a14 0deg,#ffe14d 40deg,#fffbe0 62deg,#ffe14d 84deg,#6d5a14 130deg,#3a3212 220deg,#a98c22 300deg,#6d5a14 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:pmGira 7s linear infinite}
+@keyframes pmGira{to{--pm-a:360deg}}
+.plano-anual:has(.pm-placa)::after{display:none}
+.plano-anual:has(.pm-placa)>*{position:relative;z-index:1}
+.plano.plano-anual .pm-placa{position:absolute;left:50%;top:0;z-index:2;width:max-content;padding:11px 22px;border-radius:99px;transform:translate(-50%,-50%);background:linear-gradient(180deg,#fff3a6,#ffe14d 45%,#e9c21c);color:#141615;font-size:15px;font-weight:800;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px -10px rgba(255,225,77,.6)}
+.pm-marca{display:flex;align-items:center;justify-content:center;gap:13px}
+.pm-marca img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,225,77,.35),0 12px 30px -8px rgba(255,225,77,.45)}
+.pm-marca b{font-family:var(--display);font-weight:800;font-stretch:88%;font-size:28px;line-height:1;color:var(--branco)}
+.pm-marca em{font-style:normal;color:var(--acc)}
+.plano-anual .pm-marca+.plano-tempo{width:max-content;max-width:100%;gap:8px;margin:16px auto 0;align-items:baseline}
+.plano-anual .pm-marca+.plano-tempo b{font-size:25px;color:var(--acc);font-stretch:100%}
+.plano-anual .pm-marca+.plano-tempo span{font-size:19px}
+.plano-anual .pm-marca+.plano-tempo br{display:none}
+.plano-anual:has(.pm-placa) .rev-por{align-items:baseline;gap:11px;margin-top:22px;padding-top:24px;border-top:1px solid rgba(255,225,77,.2)}
+.plano-anual:has(.pm-placa) .rev-por span{font-size:23px;line-height:1;color:var(--branco)}
+.plano-anual:has(.pm-placa) .rev-por b{padding-bottom:.1em;font-size:clamp(84px,25vw,112px);line-height:.9;background:linear-gradient(180deg,#fffce6 8%,#ffe96f 42%,#f2c81c 72%,#c99c0c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(255,225,77,.28))}
+.plano-anual:has(.pm-placa) .of-pg{margin-top:4px;font-size:17px;color:var(--prata)}
+.plano-anual:has(.pm-placa) .plano-l{gap:13px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(244,240,228,.1)}
+.plano-anual:has(.pm-placa) .plano-l li{gap:12px;align-items:start;font-size:16px;color:var(--branco)}
+.plano-anual:has(.pm-placa) .plano-l svg{width:23px;height:23px;margin:0;padding:5px;border-radius:50%;background:var(--acc);color:#141615}
+.of .plano-anual:has(.pm-placa) .btn{overflow:hidden;min-height:70px;margin-top:28px;font-size:18px}
+.plano-anual:has(.pm-placa) .btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:pmLuz 4.5s ease-in-out infinite}
+@keyframes pmLuz{0%,55%{left:-40%}85%,100%{left:125%}}
+.pm-gar{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;font-size:14px;color:var(--muted)}
+.pm-gar svg{flex:none;width:15px;height:15px;color:var(--acc)}
+@media (max-width:359px){.of .plano-anual:has(.pm-placa){padding-inline:18px}.plano-anual:has(.pm-placa) .rev-por span{font-size:19px}.plano-anual:has(.pm-placa) .rev-por b{font-size:76px}.of .plano-anual:has(.pm-placa) .btn{font-size:14.5px;padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){.plano-anual:has(.pm-placa)::before,.plano-anual:has(.pm-placa) .btn::after{animation:none}}
