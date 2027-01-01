@@ -22,6 +22,7 @@
     var str = fmt(v);
     if (atual === null) { monta(str); el.hidden = false; topo.classList.add("com-alunos"); setTimeout(function () { mostra(str, true); }, 350); }
     else if (v !== atual) { if (fmt(atual).length !== str.length) { monta(str); mostra(str, false); } else mostra(str, false); if (v > atual && mais) { mais.textContent = "+" + (v - atual); el.classList.remove("sobe"); void el.offsetWidth; el.classList.add("sobe"); } }
+    document.querySelectorAll("[data-alunos-n]").forEach(function (x) { x.textContent = fmt(v); });
     atual = v; el.setAttribute("aria-label", fmt(v) + " alunos na Base FL");
   }
   function busca() {

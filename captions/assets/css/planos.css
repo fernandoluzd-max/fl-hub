@@ -59,7 +59,6 @@
 #bfl-av .msg-ok{margin:12px 0 0;text-align:center;color:#7bd88f}
 
 .topo-alunos .al-rot,.autor-n b{white-space:nowrap}
-@media (max-width:599px){.topo-alunos{display:none}}
 
 /* os 15 estilos: no computador a lista quebra em linhas; no celular continua deslizando para o lado */
 @media (min-width:900px){.ev-lista{flex-wrap:wrap;gap:22px 14px;max-width:720px;margin-inline:auto}}
@@ -205,3 +204,19 @@
 .tres[data-m="cor"] .tl-clipes .s{flex-grow:0;opacity:0;margin:0 -1px;animation:none}
 @media (max-width:389px){.of .plano-anual:has(.pm-placa) .btn{font-size:16px;padding-inline:12px}}
 @media (max-width:359px){.of .plano-anual:has(.pm-placa) .btn{font-size:14.5px}}
+
+/* extras: a lista inteira do app; rola dentro da janela */
+.bcd-cor{overflow:hidden}.bcd-rol{display:flex;flex-direction:column;gap:8px;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.bcd-rol>.bcd-row:first-child{padding:0 0 8px;border-bottom:1px solid var(--ln)}.bcd-rol .bcd-row.on~.bcd-opc{opacity:1}
+.bcd-rol .on .bcd-som i{background:var(--cor);animation:bcdSom .8s ease-in-out infinite}
+.bcd-rol .bcd-antes img{filter:grayscale(.75) brightness(1.15) contrast(.72);animation:none!important;transition:filter .7s}.bcd-rol .on .bcd-antes img{filter:none}
+.breve{display:inline-block;font:700 8.5px/1 var(--mono);font-style:normal;letter-spacing:.02em;padding:3px 5px;border-radius:5px;background:var(--vermelho);color:#141615;white-space:nowrap}
+.bcd-row .breve{margin-left:3px;vertical-align:1px;font-size:8px}
+.ev-t-capa{position:relative}.ev-t-capa .breve{position:absolute;left:50%;top:6px;transform:translateX(-50%)}
+[data-ev-nome]{white-space:nowrap}
+.bcd-grade li{position:relative}.bcd-grade .breve{position:absolute;right:2px;top:2px;font-size:6px;padding:2px 3px}
+
+/* topo: só o contador, no centro; o aviso do CapCut fica à direita no computador */
+.topo-in{justify-content:center;position:relative}
+@media (min-width:640px){.topo-in.com-alunos .topo-st{position:absolute;right:var(--gut,20px);top:50%;transform:translateY(-50%)}}
+.topo-alunos .al-rot{max-width:none}

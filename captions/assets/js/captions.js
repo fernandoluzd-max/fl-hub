@@ -110,7 +110,8 @@
     if (!/^https?:/i.test(url)) return "#oferta";
     try {
       var u = new URL(url), inc = new URLSearchParams(location.search);
-      var de = inc.get("de") || "pagina"; inc.delete("de"); inc.delete("previa");
+      var de = inc.get("de") || "pagina"; inc.delete("de"); inc.delete("previa"); inc.delete("t1"); inc.delete("bct");
+      if (window.BC_T1) { inc.delete("src"); u.searchParams.set("src", "basefl-t1-" + window.BC_T1); }      // teste atual x curta: a venda volta com a versão que a pessoa viu
       if (CFG.REPASSAR_PARAMETROS) inc.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
       if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "basefl");
       if (!u.searchParams.has("utm_medium")) u.searchParams.set("utm_medium", de);
@@ -139,7 +140,9 @@
       a.addEventListener("click", function () { evento("cta_checkout", { posicao: a.getAttribute("data-cta"), plano: id }); registra("checkout"); mede("checkout", id); });
     });
     $$("[data-preco]").forEach(function (el) { var p = PL[el.getAttribute("data-preco")]; if (p) el.textContent = p.preco; });
-    $$("[data-n-estilos]").forEach(function (el) { el.textContent = (CFG.ESTILOS || []).length; });
+    $$("[data-n-estilos]").forEach(function (el) { el.textContent = (CFG.ESTILOS || []).filter(function (e) { return !e.breve; }).length; });
+    if (CFG.COR_E_AUDIO || CFG.ESTILOS_NOVOS) $$("[data-mais-estilos]").forEach(function (el) { el.remove(); });
+    if (CFG.COR_E_AUDIO) $$("[data-mais-breve]").forEach(function (el) { el.remove(); });
     if (CFG.QUANTIDADE_DE_PRESETS) $$("[data-qtd]").forEach(function (el) { el.textContent = CFG.QUANTIDADE_DE_PRESETS; });
     if (CFG.QUANTIDADE_EXATA) $$("[data-mais]").forEach(function (el) { el.remove(); });
     var gar = $("#garantia");
@@ -210,7 +213,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "ev-t"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", k === 0 ? "true" : "false"); b.tabIndex = k === 0 ? 0 : -1;
       b.setAttribute("aria-label", "Estilo " + (k + 1) + " de " + E.length + ": " + e.nome);
-      b.innerHTML = '<i class="ev-t-capa"><img src="' + (e.poster || e.img) + '" alt="" loading="lazy" decoding="async"></i><span>' + pad(k + 1) + "</span><small>" + e.nome + "</small>";   /* [21/11] capas/vídeos em PT ou EN: ver idioma() */
+      b.innerHTML = '<i class="ev-t-capa"><img src="' + (e.poster || e.img) + '" alt="" loading="lazy" decoding="async">' + (e.breve ? '<em class="breve">Em breve</em>' : "") + '</i><span>' + pad(k + 1) + "</span><small>" + e.nome + "</small>";   /* [21/11] capas/vídeos em PT ou EN: ver idioma() */
       b.addEventListener("click", function () { vai(k, true); });
       lista.appendChild(b);
     });
@@ -279,7 +282,7 @@
       if (box.classList.contains("bloqueado")) mostraPrevia(k);
       if (manual) { auto = false; box.classList.add("parado"); clearTimeout(timer); evento("estilo", { estilo: k + 1, nome: E[k].nome }); }
       toca(k);
-      num.textContent = pad(k + 1); nome.textContent = E[k].nome;
+      num.textContent = pad(k + 1); nome.textContent = E[k].nome + (E[k].breve ? " · em breve" : "");
       botoesT.forEach(function (b, n) { b.setAttribute("aria-selected", n === k ? "true" : "false"); b.tabIndex = n === k ? 0 : -1; });
       var bt = botoesT[k], alvo = bt.offsetLeft - (lista.clientWidth - bt.offsetWidth) / 2;
       if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: alvo, behavior: calmoG ? "auto" : "smooth" });
@@ -796,8 +799,9 @@
     var win = $(".bcd-win", box), v = $(".bcd-cv video", box), cur = $(".bcd-cur", box), file = $(".bcd-file", box);
     var drop = $(".bcd-drop", box), cont = $(".bcd-cont", box), tiles = $$(".bcd-grade li", box), nav = $$(".bcd-nav li", box), passos = $$(".bcd-passos button", box);
     var nome = $(".bcd-nome", box), lLeg = $(".bcd-leg .bcd-row", box), lCor = $(".bcd-cor .bcd-row", box), opc = $$(".bcd-opc li", box), ext = $$(".bcd-cor .bcd-xr", box);
-    if (!CFG.COR_E_AUDIO) { tiles.forEach(function (t) { if (t.hasAttribute("data-novo")) t.remove(); }); tiles = $$(".bcd-grade li", box); }      // estilos da versão nova
-    var DUR = [3700, 8600, 5200, 5600, 3600, 3400], NOMES = tiles.map(function (t) { return $("b", t).textContent; });
+    tiles.forEach(function (t) { if (!CFG.COR_E_AUDIO && !CFG.ESTILOS_NOVOS && t.hasAttribute("data-novo")) { t.insertAdjacentHTML("beforeend", '<em class="breve">Em breve</em>'); t.parentNode.appendChild(t); } }); tiles = $$(".bcd-grade li", box);      // os da próxima versão vão para o fim
+    if (CFG.COR_E_AUDIO) $$("[data-breve]", box).forEach(function (x) { x.remove(); });
+    var DUR = [3700, 8600, 9000, 5600, 3600, 3400], NOMES = tiles.map(function (t) { return $("b", t).textContent; });
     var pr = $$(".bcd-pr li", box), pct = $(".bcd-pct", box), pPT = $('.bcd-lang i[data-l="pt"]', box), pEN = $('.bcd-lang i[data-l="en"]', box), pES = $('.bcd-lang i[data-l="es"]', box), PCTS = ["8%", "30%", "55%", "80%", "100%"];
     function idioma(l) {          /* PT / EN: a mesma troca do app (as amostras dos estilos mudam de idioma) */
       liga(pPT, l === "pt"); liga(pEN, l === "en"); liga(pES, l === "es");
@@ -820,13 +824,18 @@
     function foco(i) { tiles.forEach(function (x, k) { x.classList.toggle("foco", k === i); }); }
     function escolhe(i) { tiles.forEach(function (x, k) { x.classList.toggle("sel", k === i); }); }
     function marca(n) { nav.forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("feito", i < n); }); }
+    var rol = $(".bcd-rol", box);
+    function rola(x) {                // leva a lista de Extras até o item; sem item, volta ao começo
+      if (!rol) return; var alt = rol.parentNode.clientHeight, max = Math.max(0, rol.offsetHeight - alt);
+      rol.style.transform = "translateY(" + (x ? -Math.max(0, Math.min(max, x.offsetTop + x.offsetHeight - alt + 6)) : 0) + "px)";
+    }
     function estado(n) {             // o que as etapas anteriores já deixaram feito
       box.classList.toggle("solto", n >= 1); box.classList.toggle("lido", n >= 1); box.classList.remove("clique", "arrasta");
       liga(lLeg, n >= 2); foco(-1); escolhe(n >= 2 ? 0 : -1);
       if (n >= 2) mostra(0); else nome.classList.remove("on");
       liga(lCor, n >= 3); box.classList.toggle("cortou", n >= 3);
       opc[0].classList.toggle("sel", n < 3); opc[1].classList.toggle("sel", n >= 3);
-      ext.forEach(function (x) { liga(x, n >= 3); });
+      ext.forEach(function (x) { liga(x, n >= 3); }); if (n !== 3) rola(null);
       pr.forEach(function (x) { x.classList.remove("run"); x.classList.toggle("ok", n > 3); }); if (pct) pct.textContent = n > 3 ? "100%" : "0%";
       if (n !== 1) idioma("pt");
     }
@@ -858,8 +867,11 @@
       if (n === 2) {                   // Extras: liga os cortes de silêncio (os silêncios somem da onda), escolhe o J-Cut e liga o zoom dinâmico
         clica($(".tg", lCor), 100, function () { liga(lCor, true); box.classList.add("cortou"); });
         clica(opc[1], 1300, function () { opc[0].classList.remove("sel"); opc[1].classList.add("sel"); });
-        clica($(".tg", ext[0]), 2500, function () { liga(ext[0], true); });
-        clica(cont, 4000);
+        ext.forEach(function (x, k) {                                        // zoom, efeito sonoro, cor e áudio: a lista rola até cada um, como no app
+          depois(2250 + k * 1250, function () { rola(x); });
+          clica($(".tg", x), 2600 + k * 1250, function () { liga(x, true); });
+        });
+        clica(cont, 7700);
       }
       if (n === 3) {                   // Processar: as etapas acendem uma a uma e a barra enche
         pr.forEach(function (x, k) { depois(350 + k * 900, function () { if (k) { pr[k - 1].classList.remove("run"); pr[k - 1].classList.add("ok"); } x.classList.add("run"); if (pct) pct.textContent = PCTS[k]; }); });

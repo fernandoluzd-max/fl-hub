@@ -14,6 +14,10 @@ window.PACK_CONFIG = {
   // versão com eles estiver disponível para download. Eles aparecem com o aviso "no Mac".
   COR_E_AUDIO: false,
 
+  // OS 3 ESTILOS NOVOS (Inter Black Motion, Dual Editorial Red, Blur Drop Red). false = aparecem com "Em breve".
+  // Mudar para true no dia em que a versão 1.0.27 estiver disponível para download.
+  ESTILOS_NOVOS: false,
+
   // MEDIÇÃO NOVA (aparelho, opção escolhida, onde a pessoa para). Só mude para true depois de criar a função captions_mede no Supabase.
   MEDICAO_NOVA: false,
 
@@ -64,7 +68,7 @@ window.PACK_CONFIG = {
 
   // OS 15 ESTILOS DO APP. img = capa neutra do app (cartões pequenos); poster/video = o estilo aplicado no vídeo do Fernando pelo motor do app.
   // Sem sufixo = português, En = inglês, Es = espanhol. Só carrega o vídeo do estilo que está na tela.
-  // novo: true = chega com a versão 1.0.27: só aparece quando COR_E_AUDIO for true (é a mesma versão).
+  // novo: true = chega com a versão 1.0.27: com ESTILOS_NOVOS false, aparece no fim com "Em breve".
   ESTILOS: [
     { nome: "Fernando Luz Style", img: "assets/img/estilos-novos/fernando-luz-style.jpg", poster: "assets/img/estilos-video/fernando-luz-style.jpg", video: "assets/video/estilos-v2/fernando-luz-style.mp4", imgEn: "assets/img/estilos-novos/fernando-luz-style-en.jpg", posterEn: "assets/img/estilos-video/fernando-luz-style-en.jpg", videoEn: "assets/video/estilos-v2/fernando-luz-style-en.mp4", imgEs: "assets/img/estilos-novos/fernando-luz-style-es.jpg", posterEs: "assets/img/estilos-video/fernando-luz-style-es.jpg", videoEs: "assets/video/estilos-v2/fernando-luz-style-es.mp4" },
     { nome: "Inter Black Motion", novo: true, img: "assets/img/estilos-novos/inter-black-motion.jpg", poster: "assets/img/estilos-video/inter-black-motion.jpg", video: "assets/video/estilos-v2/inter-black-motion.mp4", imgEn: "assets/img/estilos-novos/inter-black-motion-en.jpg", posterEn: "assets/img/estilos-video/inter-black-motion-en.jpg", videoEn: "assets/video/estilos-v2/inter-black-motion-en.mp4", imgEs: "assets/img/estilos-novos/inter-black-motion-es.jpg", posterEs: "assets/img/estilos-video/inter-black-motion-es.jpg", videoEs: "assets/video/estilos-v2/inter-black-motion-es.mp4" },
@@ -131,5 +135,5 @@ window.PACK_CONFIG = {
   if (p === "completa") c.COR_E_AUDIO = true;
 })(window.PACK_CONFIG);
 
-/* Enquanto a versão nova não sai, a página não mostra os estilos que ainda não estão no app publicado. */
-(function (c) { if (!c.COR_E_AUDIO) c.ESTILOS = c.ESTILOS.filter(function (e) { return !e.novo; }); })(window.PACK_CONFIG);
+/* Enquanto a versão nova não sai, os estilos que ainda não estão no app publicado vão para o fim, com o aviso "Em breve". */
+(function (c) { if (c.COR_E_AUDIO || c.ESTILOS_NOVOS) return; var n = c.ESTILOS.filter(function (e) { return e.novo; }); n.forEach(function (e) { e.breve = true; }); c.ESTILOS = c.ESTILOS.filter(function (e) { return !e.novo; }).concat(n); })(window.PACK_CONFIG);
